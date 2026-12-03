@@ -16,9 +16,11 @@ results in plain language.
 
 ## Sources
 
-1. **Reddit comments** via the Arctic Shift API (filmmaking, photography,
-   cinematography and editing subreddits). Each comment linking a YouTube video
-   counts as one recommendation, dated by the comment's timestamp.
+1. **Reddit posts and comments** via the Arctic Shift API. Each post/comment
+   linking a YouTube video counts as one recommendation, dated by its timestamp.
+   Subreddits: r/Filmmakers, r/cinematography, r/editors, r/photography,
+   r/videography, r/AskPhotography, r/postproduction, r/VideoEditing,
+   r/colorists, r/Screenwriting.
 2. **Owner's YouTube playlist**: hand-picked videos, fetched with the YouTube
    Data API.
 3. **Society Google Form**: member recommendations, exported as CSV from the
@@ -49,9 +51,13 @@ collection scripts.
 Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
 
 1. **Collect** → `data/raw/`
-   - Reddit: query Arctic Shift for comments containing YouTube links in the
-     chosen subreddits; save raw JSON.
-   - Playlist: fetch all items from the owner's playlist via YouTube Data API.
+   - Reddit (`01_fetch_reddit.py`): page through every post and comment of each
+     subreddit, keep only those containing youtube.com / youtu.be, save to
+     `data/raw/reddit/<sub>_<posts|comments>.jsonl`. Resumable (state in
+     `data/raw/reddit/state/`). Arctic Shift's text search times out on busy
+     subreddits, so filtering happens locally.
+   - Playlist (`02_fetch_playlist.py`): fetch all items from the owner's
+     playlist via YouTube Data API into `data/raw/playlist.jsonl`.
    - Form: place the exported CSV at `data/raw/form_responses.csv`.
 2. **Extract** → `data/processed/mentions.csv`
    - Pull YouTube video IDs out of every link format (`watch?v=`, `youtu.be/`,
