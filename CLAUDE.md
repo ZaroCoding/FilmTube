@@ -55,7 +55,14 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
      subreddit, keep only those containing youtube.com / youtu.be, save to
      `data/raw/reddit/<sub>_<posts|comments>.jsonl`. Resumable (state in
      `data/raw/reddit/state/`). Arctic Shift's text search times out on busy
-     subreddits, so filtering happens locally.
+     subreddits, so filtering happens locally. Used for r/colorists and
+     r/postproduction.
+   - Big subreddits (`03_import_reddit_downloads.py`): the owner downloads
+     `r_<sub>_<posts|comments>.jsonl` from the Arctic Shift download tool into
+     `data/raw/`. The script reports which files are finished / still
+     downloading (`.crswap` present) / stuck, streams finished ones line by
+     line, and writes YouTube-linking rows to `data/raw/reddit/` in the same
+     format. Re-running skips files already imported.
    - Playlist (`02_fetch_playlist.py`): fetch all items from the owner's
      playlist via YouTube Data API into `data/raw/playlist.jsonl`.
    - Form: place the exported CSV at `data/raw/form_responses.csv`.

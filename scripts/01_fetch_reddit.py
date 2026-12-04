@@ -220,7 +220,8 @@ def summary(subs):
             counts.append(n)
             st = load_json(STATE_DIR / f"{sub}_{kind}.json", None)
             status.append("done" if st and st["done"] else
-                          f"at {day(st['cursor'])}" if st and st["cursor"] else "not started")
+                          f"at {day(st['cursor'])}" if st and st["cursor"] else
+                          "imported" if path.exists() else "not started")
         rng = f"{day(min(dates))}..{day(max(dates))}" if dates else "-"
         grand += sum(counts)
         print(f"{sub:16}{counts[0]:>8,}{counts[1]:>10,}{sum(counts):>8,}   {rng:22}"
