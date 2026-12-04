@@ -30,6 +30,7 @@ dropped.)
 ```
 FilmTube/
 ├── CLAUDE.md          this file
+├── PLAN.md            the owner's stage-by-stage build plan and its status
 ├── README.md          short human-facing overview
 ├── requirements.txt   Python dependencies
 ├── .env.example       names of required secrets (no real values)
@@ -38,7 +39,7 @@ FilmTube/
 │   ├── raw/           untouched downloads: Reddit JSON
 │   └── processed/     cleaned, merged, scored tables produced by scripts
 ├── scripts/           Python pipeline scripts, numbered by phase
-└── site/              the static website (HTML/CSS/JS) built from processed data
+└── site/              the website (Astro + Tailwind, static output)
 ```
 
 `data/raw/` is not committed: it is very large (many GB) and holds
@@ -46,6 +47,11 @@ Reddit usernames. Everything in it must be re-creatable by running the
 collection scripts.
 
 ## Pipeline phases
+
+**[PLAN.md](PLAN.md) is the owner's build plan (stages 0-8) and is
+authoritative.** Run its stages one at a time, in order; after each, show
+results and wait for the owner's go-ahead. Keep each stage's status in PLAN.md
+current. The phases below summarise the data side of it.
 
 Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
 
@@ -62,27 +68,26 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
      downloading (`.crswap` present) / stuck, streams finished ones line by
      line, and writes YouTube-linking rows to `data/raw/reddit/` in the same
      format. Re-running skips files already imported.
-2. **Extract** → `data/processed/mentions.csv`
+2. **Extract and classify** → `data/processed/mentions.csv` (PLAN stage 2)
    - Pull YouTube video IDs out of every link format (`watch?v=`, `youtu.be/`,
-     `shorts/`, `embed/`, `live/`), one row per (video, source, author, date).
-   - Drop playlist/channel links that don't point to a single video.
-3. **Enrich** → `data/processed/videos.csv`
-   - Look up each unique video ID with the YouTube Data API: title, channel,
-     duration, view count, publish date, availability. Cache responses so the
-     API quota isn't spent twice.
-4. **Filter**
-   - Remove deleted/private videos, music videos, trailers and off-topic
-     content. Keep only filmmaking, photography, cinematography and editing.
-5. **Score** → `data/processed/scored.csv`
-   - Primary score: number of **distinct calendar months** with at least one
-     recommendation (HackerTube style). Tie-breakers: distinct recommenders,
-     then total mentions.
-6. **Select** → `data/processed/top1000.csv`
-   - Take exactly 1000 videos. If filtering leaves fewer, report the shortfall
-     instead of padding with weak picks.
-7. **Build site** → `site/`
-   - Generate a static site from `top1000.csv`: rank, thumbnail, title, channel,
-     score, category, and links to the original recommendations.
+     `shorts/`, `embed/`, `live/`). Drop playlist/channel links that don't
+     point to a single video.
+   - Drop deleted authors, bots, mentions under 60 characters of own text, and
+     self-promotion. Label each mention with Sonnet (strong_recommendation,
+     recommendation, neutral, joke, criticism, self_promo). Cache labels.
+3. **Score and enrich** → `data/processed/candidates.csv` (PLAN stage 3)
+   - Score with the owner's formula (PLAN section 3d; until supplied: distinct
+     calendar months with a recommendation, then distinct recommenders, then
+     total mentions). Gate: at least 2 distinct recommending authors.
+   - Look up videos with the YouTube Data API (cached). Remove private,
+     deleted, non-embeddable, Shorts, non-English and off-topic videos.
+   - Sonnet adds track, level, why-watch and tags to the top 3,000; the top
+     1,300 become candidates.
+4. **Curate** → `site/src/data/videos.json` (PLAN stage 4)
+   - The owner's society reviews a sheet of candidates; a script turns the
+     finished sheet into exactly 1000 videos, checking per-track quotas. If
+     fewer are kept, report the shortfall instead of padding with weak picks.
+5. **Design, build, critique, deploy** → `site/` (PLAN stages 5-8)
 
 ## Rules
 
