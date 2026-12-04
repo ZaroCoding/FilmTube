@@ -2,7 +2,7 @@
 
 ## Goal
 
-FilmTube is a website listing **exactly 500 must-watch YouTube videos** on
+FilmTube is a website listing **exactly 1000 must-watch YouTube videos** on
 **filmmaking, photography, cinematography and editing**, built for the
 filmmaking society at IIT Kharagpur.
 
@@ -14,17 +14,16 @@ that went viral in a single thread.
 The owner does not write code. Claude writes and runs everything, and explains
 results in plain language.
 
-## Sources
+## Source
 
-1. **Reddit posts and comments** via the Arctic Shift API. Each post/comment
-   linking a YouTube video counts as one recommendation, dated by its timestamp.
-   Subreddits: r/Filmmakers, r/cinematography, r/editors, r/photography,
-   r/videography, r/AskPhotography, r/postproduction, r/VideoEditing,
-   r/colorists, r/Screenwriting.
-2. **Owner's YouTube playlist**: hand-picked videos, fetched with the YouTube
-   Data API.
-3. **Society Google Form**: member recommendations, exported as CSV from the
-   form's response sheet.
+**Reddit posts and comments only**, via the Arctic Shift API. Each post/comment
+linking a YouTube video counts as one recommendation, dated by its timestamp.
+Subreddits: r/Filmmakers, r/cinematography, r/editors, r/photography,
+r/videography, r/AskPhotography, r/postproduction, r/VideoEditing,
+r/colorists, r/Screenwriting.
+
+(The owner's YouTube playlist and a society Google Form were considered and
+dropped.)
 
 ## Folder layout
 
@@ -36,14 +35,14 @@ FilmTube/
 ├── .env.example       names of required secrets (no real values)
 ├── .env               real secrets (never committed)
 ├── data/
-│   ├── raw/           untouched downloads: Reddit JSON, playlist JSON, form CSV
+│   ├── raw/           untouched downloads: Reddit JSON
 │   └── processed/     cleaned, merged, scored tables produced by scripts
 ├── scripts/           Python pipeline scripts, numbered by phase
 └── site/              the static website (HTML/CSS/JS) built from processed data
 ```
 
-`data/raw/` is not committed: it can be large and the form export contains
-members' personal details. Everything in it must be re-creatable by running the
+`data/raw/` is not committed: it is very large (many GB) and holds
+Reddit usernames. Everything in it must be re-creatable by running the
 collection scripts.
 
 ## Pipeline phases
@@ -63,9 +62,6 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
      downloading (`.crswap` present) / stuck, streams finished ones line by
      line, and writes YouTube-linking rows to `data/raw/reddit/` in the same
      format. Re-running skips files already imported.
-   - Playlist (`02_fetch_playlist.py`): fetch all items from the owner's
-     playlist via YouTube Data API into `data/raw/playlist.jsonl`.
-   - Form: place the exported CSV at `data/raw/form_responses.csv`.
 2. **Extract** → `data/processed/mentions.csv`
    - Pull YouTube video IDs out of every link format (`watch?v=`, `youtu.be/`,
      `shorts/`, `embed/`, `live/`), one row per (video, source, author, date).
@@ -81,14 +77,11 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
    - Primary score: number of **distinct calendar months** with at least one
      recommendation (HackerTube style). Tie-breakers: distinct recommenders,
      then total mentions.
-   - How the playlist and form are weighted against Reddit is an open decision
-     for the owner (e.g. bonus months, or guaranteed inclusion). Record the
-     chosen rule here once decided.
-6. **Select** → `data/processed/top500.csv`
-   - Take exactly 500 videos. If filtering leaves fewer, report the shortfall
+6. **Select** → `data/processed/top1000.csv`
+   - Take exactly 1000 videos. If filtering leaves fewer, report the shortfall
      instead of padding with weak picks.
 7. **Build site** → `site/`
-   - Generate a static site from `top500.csv`: rank, thumbnail, title, channel,
+   - Generate a static site from `top1000.csv`: rank, thumbnail, title, channel,
      score, category, and links to the original recommendations.
 
 ## Rules

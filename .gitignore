@@ -8,7 +8,7 @@
 __pycache__/
 *.pyc
 
-# Raw data (large, and the form export holds personal details)
+# Raw data (many GB, and holds Reddit usernames)
 data/raw/*
 !data/raw/.gitkeep
 
