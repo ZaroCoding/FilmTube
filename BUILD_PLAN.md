@@ -9,8 +9,9 @@ launch. Nothing in it has been built. The points table is **not yet approved**.
   suggested removals are in `data/processed/suggested_drops.csv` (Claude would
   remove 161) with the reason for each.
 - Step 2 (site without accounts): built.
-- Step 3 (online): on GitHub (ZaroCoding/FilmTube, public on 2026-12-07);
-  Cloudflare Pages not set up yet.
+- Step 3 (online): done. On GitHub (ZaroCoding/FilmTube, public on
+  2026-12-07) and published by Cloudflare Workers (not Pages), settings in
+  `site/wrangler.jsonc`; every upload to `main` goes live by itself.
 - Step 5: own lists work on the device; syncing waits for sign-in.
 - Steps 4, 6, 7: database rules written in `database/schema.sql` and tested
   locally (`npm --prefix database test`). Still to do once the Supabase project
