@@ -7,6 +7,8 @@ Stages marked *Plan mode* start with a written plan the owner approves first.
 
 ## Current decisions (override anything older)
 
+- **Removed 161 weak videos: 822 at launch** (owner, 2026-12-07), listed in
+  `data/processed/suggested_drops.csv`.
 - **Build with the 983 videos we have** (owner, 2026-12-07). Replaces the
   "at least 1000" launch target below; the per-channel cap stays at 8.
 - **At least 1000 videos on the site at launch, Reddit and other sources

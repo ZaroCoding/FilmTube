@@ -2,7 +2,7 @@
 
 ## Goal
 
-FilmTube is a website listing **must-watch YouTube videos** (983 at launch) on
+FilmTube is a website listing **must-watch YouTube videos** (822 at launch) on
 **filmmaking, photography, cinematography and editing** that actually teach
 something, built for the filmmaking society at IIT Kharagpur, picked from
 Reddit recommendations and other sources together (no fixed split). Members sign in (name,
@@ -95,7 +95,8 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
    - Selected automatically by the criteria (no society review); a script turns
      the finished sheet into the site list (`09_build_site_list.py`): every
      video that passes, no fixed Reddit/other split. The owner chose to launch
-     with the 983 that passed; never pad with weak picks.
+     with the videos that passed (822 after removing 161
+     weak ones listed in `data/processed/suggested_drops.csv`); never pad with weak picks.
 5. **Design, build, critique, deploy** → `site/` (PLAN stages 5-8). Member
    accounts and recommendations live in a hosted database, never in git.
 

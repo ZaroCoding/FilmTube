@@ -2,7 +2,8 @@
 
 Reads data/processed/candidates_reddit.csv and candidates_other.csv, merges
 videos found in both (keeping all their evidence), and writes
-site/src/data/videos.json.
+site/src/data/videos.json. Videos marked "remove" in
+data/processed/suggested_drops.csv (approved by the owner) are left out.
 
 Order within a track uses the same idea as 06_shortlist_other.py:
 score = number of independent sources (Reddit is one more) + the video's best
@@ -47,6 +48,11 @@ def load_details():
         for vid, j in json.loads((SCRIPTS / name).read_text(encoding="utf-8")).items():
             if j.get("qualifies") and j.get("why_watch"):
                 details[vid] = j
+    # Gemini only fills the gaps, and never moves a video to another track
+    gemini = json.loads((SCRIPTS / "10_gemini_judgments.json").read_text(encoding="utf-8"))
+    for vid, j in gemini.items():
+        if j.get("qualifies") and j.get("why_watch"):
+            details.setdefault(vid, {**j, "track": None})
     return details
 
 
@@ -94,6 +100,11 @@ def main():
         v = videos.setdefault(row["video_id"], record(row))
         v["strength"] = max(v["strength"], (i + 1) / len(reddit))
         add(v, "Reddit", text(row["evidence"]), links(row["evidence_links"]))
+
+    drops = pd.read_csv(PROC / "suggested_drops.csv")
+    removed = {u.rsplit("/", 1)[1] for u in drops[drops.claude_says == "remove"].url}
+    videos = {vid: v for vid, v in videos.items() if vid not in removed}
+    print(f"left out, removal approved by the owner: {len(removed)}")
 
     details = load_details()
     for vid, v in videos.items():

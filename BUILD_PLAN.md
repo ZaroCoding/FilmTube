@@ -4,9 +4,13 @@ Written 2026-12-07, updated the same day with your new features and invite-only
 launch. Nothing in it has been built. The points table is **not yet approved**.
 
 **Status (2026-12-07):**
-- Step 1 (Gemini descriptions): running; drops still to be reviewed.
+- Step 1 (Gemini descriptions): done. The owner approved removing 161 weak
+  videos, leaving 822 (815 with a Gemini or Claude description). The 168
+  suggested removals are in `data/processed/suggested_drops.csv` (Claude would
+  remove 161) with the reason for each.
 - Step 2 (site without accounts): built.
-- Step 3 (online): committed locally; waiting for the owner's GitHub sign-in.
+- Step 3 (online): on GitHub (ZaroCoding/FilmTube, public on 2026-12-07);
+  Cloudflare Pages not set up yet.
 - Step 5: own lists work on the device; syncing waits for sign-in.
 - Steps 4, 6, 7: database rules written in `database/schema.sql` and tested
   locally (`npm --prefix database test`). Still to do once the Supabase project

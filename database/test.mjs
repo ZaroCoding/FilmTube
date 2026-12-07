@@ -140,7 +140,7 @@ await refused('a removed person cannot ask for removal', () => as(id.gus, `inser
 try {
   await admin('select 1');
   await db.exec(readFileSync(new URL('./seed.sql', import.meta.url), 'utf8'));
-  ok((await admin('select count(*)::int n from videos'))[0].n > 980, 'launch videos load');
+  ok((await admin('select count(*)::int n from videos'))[0].n > 800, 'launch videos load');
 } catch (error) {
   if (error.code === 'ENOENT') console.log('(seed.sql not generated: run scripts/11_make_database_seed.py)');
   else failures.push(`seed.sql: ${error.message}`);
