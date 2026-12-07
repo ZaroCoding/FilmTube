@@ -23,7 +23,10 @@ const why = v.why_watch || v.note;
       <div class="row">
         {[['like', '♥ Like'], ['dislike', '👎 Dislike'], ['seen', '✓ Watched'], ['later', '＋ Watch later']].map(([act, label]) => (
           <button type="button" class="btn" data-act={act} data-id={v.id} aria-pressed="false">{label}</button>
-        ))}      </div>
+        ))}
+        <select class="field" id="add-to" aria-label="Add to list"></select>
+      </div>
+      <p class="meta" id="added" aria-live="polite"></p>
 
       <h2>Why it's here</h2>
       <p class="serif">{why}</p>
@@ -48,7 +51,30 @@ const why = v.why_watch || v.note;
     </aside>
   </div>
   <script>
-    import { visited } from '../../lib/store.js';
-    visited(document.querySelector<HTMLElement>('[data-video]').dataset.video);
+    import { esc } from '../../lib/card.js';
+    import { visited, read, createList, changeList } from '../../lib/store.js';
+
+    const id = document.querySelector<HTMLElement>('[data-video]').dataset.video;
+    visited(id);
+
+    const select = document.getElementById('add-to') as HTMLSelectElement;
+    const fill = () => {
+      select.innerHTML = '<option value="">Add to list…</option>'
+        + read().lists.map((l) => `<option value="${esc(l.key)}">${l.ids.includes(id) ? '✓ ' : ''}${esc(l.name)}</option>`).join('')
+        + '<option value="new">＋ New list…</option>';
+    };
+    fill();
+    select.addEventListener('change', () => {
+      let key = select.value;
+      if (key === 'new') {
+        const name = prompt('Name your new list')?.trim();
+        key = name ? createList(name) : '';
+      }
+      if (key) {
+        changeList(key, (l) => ({ ids: l.ids.includes(id) ? l.ids : [...l.ids, id] }));
+        document.getElementById('added').textContent = `Added to “${read().lists.find((l) => l.key === key).name}”.`;
+      }
+      fill();
+    });
   </script>
 </Base>

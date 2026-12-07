@@ -1,0 +1,331 @@
+-- FilmTube database for Supabase. Every rule is enforced here, not in the browser.
+-- Run once in the Supabase SQL editor, then run seed.sql.
+
+-- ---------------------------------------------------------------- tables
+create table settings (
+  id boolean primary key default true check (id),
+  votes_needed int not null default 5 check (votes_needed between 1 and 50)
+);
+insert into settings default values;
+
+create table invites (
+  email text primary key check (email = lower(email)),
+  invited_at timestamptz not null default now()
+);
+
+create table moderators (user_id uuid primary key references auth.users on delete cascade);
+
+create table profiles (
+  id uuid primary key references auth.users on delete cascade,
+  full_name text not null check (char_length(full_name) between 2 and 80),
+  nickname text not null check (char_length(nickname) between 2 and 30),
+  passing_year int not null check (passing_year between 1950 and 2100),
+  joined_at timestamptz not null default now()
+);
+
+create table videos (
+  id text primary key check (id ~ '^[A-Za-z0-9_-]{11}$'),
+  title text not null,
+  channel text not null default '',
+  topic text not null,
+  duration_sec int,                    -- unknown for member-added videos until first played
+  added_by uuid references auth.users on delete set null,   -- null = part of the launch list
+  added_at timestamptz,
+  added_points int not null default 0,
+  hidden boolean not null default false
+);
+
+create table reactions (
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  video_id text not null references videos on delete cascade,
+  kind text not null check (kind in ('like', 'dislike')),
+  primary key (user_id, video_id)
+);
+
+create table saves (
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  video_id text not null references videos on delete cascade,
+  kind text not null check (kind in ('later', 'seen')),
+  saved_at timestamptz not null default now(),
+  primary key (user_id, video_id, kind)
+);
+
+create table watches (
+  user_id uuid not null references auth.users on delete cascade,
+  video_id text not null references videos on delete cascade,
+  played_sec int not null default 0,
+  completed_at timestamptz,
+  primary key (user_id, video_id)
+);
+create table watch_clock (
+  user_id uuid primary key references auth.users on delete cascade,
+  last_ping timestamptz not null
+);
+
+create table posts (
+  id bigint generated always as identity primary key,
+  video_id text not null references videos on delete cascade,
+  user_id uuid not null default auth.uid() references profiles on delete cascade,
+  kind text not null check (kind in ('note', 'comment')),
+  body text not null check (char_length(btrim(body)) between 1 and 1000),
+  hidden boolean not null default false,
+  created_at timestamptz not null default now(),
+  check (kind = 'comment' or char_length(body) <= 200)
+);
+
+create table reports (
+  post_id bigint not null references posts on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (post_id, user_id)
+);
+
+create table lists (
+  id bigint generated always as identity primary key,
+  owner uuid not null default auth.uid() references profiles on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 60),
+  created_at timestamptz not null default now()
+);
+create table list_items (
+  list_id bigint not null references lists on delete cascade,
+  video_id text not null references videos on delete cascade,
+  added_at timestamptz not null default now(),
+  primary key (list_id, video_id)
+);
+
+create table suggestions (
+  id bigint generated always as identity primary key,
+  video_id text not null check (video_id ~ '^[A-Za-z0-9_-]{11}$'),
+  title text not null,
+  channel text not null default '',
+  topic text not null,
+  why text not null default '' check (char_length(why) <= 200),
+  suggested_by uuid not null references profiles on delete cascade,
+  created_at timestamptz not null default now(),
+  added_at timestamptz
+);
+create unique index one_open_suggestion on suggestions (video_id) where added_at is null;
+
+create table suggestion_votes (
+  suggestion_id bigint not null references suggestions on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  primary key (suggestion_id, user_id)
+);
+
+create table removal_requests (
+  video_id text not null references videos on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  primary key (video_id, user_id)
+);
+
+-- ---------------------------------------------------------------- who is who
+create function is_member() returns boolean language sql stable security definer set search_path = public as
+$$ select exists (select 1 from auth.users u join invites i on i.email = lower(u.email) where u.id = auth.uid()) $$;
+
+create function is_moderator() returns boolean language sql stable security definer set search_path = public as
+$$ select is_member() and exists (select 1 from moderators where user_id = auth.uid()) $$;
+
+-- Sign-up is refused unless the email was invited.
+create function require_invite() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from invites where email = lower(new.email)) then
+    raise exception 'FilmTube is invite only';
+  end if;
+  return new;
+end $$;
+create trigger invite_only before insert on auth.users for each row execute function require_invite();
+
+-- Full names: only your own, or anyone's for moderators.
+create function profile_with_name(who uuid default auth.uid()) returns setof profiles
+language sql stable security definer set search_path = public as
+$$ select * from profiles where id = who and is_member() and (who = auth.uid() or is_moderator()) $$;
+
+-- ---------------------------------------------------------------- votes
+-- Checked before the vote is stored (the row rules below still apply to it).
+create function check_vote() returns trigger language plpgsql security definer set search_path = public as $$
+declare s suggestions;
+begin
+  select * into s from suggestions where id = new.suggestion_id for update;
+  if s.added_at is not null then raise exception 'Already added'; end if;
+  if s.suggested_by = new.user_id then raise exception 'You cannot vote for your own suggestion'; end if;
+  return new;
+end $$;
+create trigger check_vote before insert on suggestion_votes for each row execute function check_vote();
+
+create function count_vote() returns trigger language plpgsql security definer set search_path = public as $$
+declare s suggestions; thin boolean;
+begin
+  select * into s from suggestions where id = new.suggestion_id;
+  if (select count(*) from suggestion_votes where suggestion_id = s.id) >= (select votes_needed from settings) then
+    select count(*) < 50 into thin from videos where topic = s.topic and not hidden;
+    insert into videos (id, title, channel, topic, added_by, added_at, added_points)
+    values (s.video_id, s.title, s.channel, s.topic, s.suggested_by, now(), case when thin then 20 else 10 end)
+    on conflict (id) do nothing;
+    update suggestions set added_at = now() where id = s.id;
+  end if;
+  return null;
+end $$;
+create trigger count_vote after insert on suggestion_votes for each row execute function count_vote();
+
+create function count_removal() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform 1 from videos where id = new.video_id for update;
+  if (select count(*) from removal_requests where video_id = new.video_id) >= (select votes_needed from settings) then
+    update videos set hidden = true where id = new.video_id;
+  end if;
+  return null;
+end $$;
+create trigger count_removal after insert on removal_requests for each row execute function count_removal();
+
+-- Called only by the server function that has checked the link with YouTube.
+create function suggest(who uuid, video text, video_title text, video_channel text, video_topic text, reason text)
+returns bigint language plpgsql security definer set search_path = public as $$
+declare new_id bigint;
+begin
+  if exists (select 1 from videos where id = video) then raise exception 'Already on FilmTube'; end if;
+  if not exists (select 1 from videos where topic = video_topic) then raise exception 'Unknown topic'; end if;
+  insert into suggestions (video_id, title, channel, topic, why, suggested_by)
+  values (video, video_title, video_channel, video_topic, coalesce(reason, ''), who) returning id into new_id;
+  return new_id;
+end $$;
+
+-- ---------------------------------------------------------------- watching
+-- The player calls this when it starts and about every 30 seconds while playing.
+-- Time is credited no faster than twice real time, across all videos at once.
+create function ping_watch(video text, seconds int, length_sec int default null) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); before timestamptz; credit int; need int; w watches;
+begin
+  if not is_member() then raise exception 'Members only'; end if;
+  select last_ping into before from watch_clock where user_id = me for update;
+  insert into watch_clock values (me, now()) on conflict (user_id) do update set last_ping = now();
+  credit := greatest(0, least(seconds, 60, coalesce(floor(extract(epoch from now() - before) * 2), 0)));
+  update videos set duration_sec = greatest(length_sec, 180) where id = video and duration_sec is null and length_sec is not null;
+  insert into watches (user_id, video_id, played_sec) values (me, video, credit)
+  on conflict (user_id, video_id) do update set played_sec = watches.played_sec + excluded.played_sec
+  returning * into w;
+  select ceil(duration_sec * 0.8) into need from videos where id = video;
+  if w.completed_at is null and need is not null and w.played_sec >= need then
+    update watches set completed_at = now() where user_id = me and video_id = video;
+    insert into saves (user_id, video_id, kind) values (me, video, 'seen') on conflict do nothing;
+    return true;
+  end if;
+  return w.completed_at is not null;
+end $$;
+
+-- ---------------------------------------------------------------- counts and leaderboard
+create function like_count(video text) returns bigint language sql stable security definer set search_path = public as
+$$ select count(*) from reactions where video_id = video and kind = 'like' and is_member() $$;
+
+create function dislike_count(video text) returns bigint language sql stable security definer set search_path = public as
+$$ select count(*) from reactions where video_id = video and kind = 'dislike' and is_moderator() $$;
+
+create function leaderboard(since timestamptz default '-infinity')
+returns table (user_id uuid, nickname text, passing_year int, watched bigint, commented bigint, added bigint, points bigint)
+language sql stable security definer set search_path = public as $$
+  with w as (
+    select w.user_id, count(*) n,
+           sum(case when v.duration_sec < 1200 then 1 when v.duration_sec <= 3600 then 2 else 3 end) p
+    from watches w join videos v on v.id = w.video_id
+    where w.completed_at >= since group by w.user_id),
+  c as (   -- once per video: the first visible note or comment of 30 characters or more
+    select t.user_id, count(*) n, count(*) * 2 p
+    from (select p.user_id, p.video_id, min(p.created_at) first_at from posts p
+          where not p.hidden and char_length(btrim(p.body)) >= 30 group by p.user_id, p.video_id) t
+    where t.first_at >= since group by t.user_id),
+  a as (
+    select added_by user_id, count(*) n, sum(added_points) p from videos
+    where added_by is not null and not hidden and added_at >= since group by added_by)
+  select pr.id, pr.nickname, pr.passing_year,
+         coalesce(w.n, 0), coalesce(c.n, 0), coalesce(a.n, 0),
+         (coalesce(w.p, 0) + coalesce(c.p, 0) + coalesce(a.p, 0))::bigint
+  from profiles pr
+  left join w on w.user_id = pr.id left join c on c.user_id = pr.id left join a on a.user_id = pr.id
+  where is_member() and coalesce(w.p, 0) + coalesce(c.p, 0) + coalesce(a.p, 0) > 0
+  order by 7 desc, pr.nickname
+$$;
+
+-- ---------------------------------------------------------------- moderator actions
+create function set_post_hidden(post bigint, hide boolean) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not is_moderator() then raise exception 'Moderators only'; end if;
+  update posts set hidden = hide where id = post;
+end $$;
+
+create function restore_video(video text) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not is_moderator() then raise exception 'Moderators only'; end if;
+  delete from removal_requests where video_id = video;
+  update videos set hidden = false where id = video;
+end $$;
+
+-- ---------------------------------------------------------------- permissions
+-- Start from nothing, then grant exactly what members need.
+revoke all on all tables in schema public from anon, authenticated;
+revoke execute on all functions in schema public from public, anon, authenticated;
+
+do $$ declare t text; begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    execute format('alter table %I enable row level security', t);
+  end loop;
+end $$;
+
+grant execute on function is_member(), is_moderator(), profile_with_name(uuid), ping_watch(text, int, int),
+  like_count(text), dislike_count(text), leaderboard(timestamptz), set_post_hidden(bigint, boolean),
+  restore_video(text) to authenticated;
+grant execute on function suggest(uuid, text, text, text, text, text) to service_role;
+
+grant select on settings, videos, posts, reports, lists, list_items, suggestions, suggestion_votes,
+  removal_requests, reactions, saves, watches, invites, moderators to authenticated;
+grant select (id, nickname, passing_year, joined_at) on profiles to authenticated;
+grant insert (id, full_name, nickname, passing_year), update (full_name, nickname, passing_year) on profiles to authenticated;
+grant insert (video_id, kind), update (kind), delete on reactions to authenticated;
+grant insert (video_id, kind), delete on saves to authenticated;
+grant insert (video_id, kind, body), update (body), delete on posts to authenticated;
+grant insert (post_id) on reports to authenticated;
+grant insert (name), update (name), delete on lists to authenticated;
+grant insert (list_id, video_id), delete on list_items to authenticated;
+grant insert (suggestion_id), delete on suggestion_votes to authenticated;
+grant insert (video_id) on removal_requests to authenticated;
+grant insert (email), delete on invites to authenticated;
+
+create policy read on settings for select to authenticated using (is_member());
+create policy read on videos for select to authenticated using (is_member());
+
+create policy read on profiles for select to authenticated using (is_member());
+create policy own_new on profiles for insert to authenticated with check (is_member() and id = auth.uid());
+create policy own_edit on profiles for update to authenticated using (is_member() and id = auth.uid()) with check (id = auth.uid());
+
+create policy own on reactions for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
+create policy own on saves for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
+create policy own_read on watches for select to authenticated using (is_member() and user_id = auth.uid());
+
+create policy read on posts for select to authenticated using (is_member() and (not hidden or user_id = auth.uid() or is_moderator()));
+create policy own_new on posts for insert to authenticated with check (is_member() and user_id = auth.uid());
+create policy own_edit on posts for update to authenticated using (is_member() and user_id = auth.uid()) with check (user_id = auth.uid());
+create policy own_or_mod_delete on posts for delete to authenticated using (is_member() and (user_id = auth.uid() or is_moderator()));
+
+create policy report on reports for insert to authenticated with check (is_member() and user_id = auth.uid());
+create policy mod_read on reports for select to authenticated using (is_moderator() or user_id = auth.uid());
+
+create policy read on lists for select to authenticated using (is_member());
+create policy own_new on lists for insert to authenticated with check (is_member() and owner = auth.uid());
+create policy own_edit on lists for update to authenticated using (is_member() and owner = auth.uid()) with check (owner = auth.uid());
+create policy own_delete on lists for delete to authenticated using (is_member() and (owner = auth.uid() or is_moderator()));
+
+create policy read on list_items for select to authenticated using (is_member());
+create policy own_new on list_items for insert to authenticated
+  with check (is_member() and exists (select 1 from lists l where l.id = list_id and l.owner = auth.uid()));
+create policy own_delete on list_items for delete to authenticated
+  using (is_member() and exists (select 1 from lists l where l.id = list_id and l.owner = auth.uid()));
+
+create policy read on suggestions for select to authenticated using (is_member());
+create policy read on suggestion_votes for select to authenticated using (is_member());
+create policy own_new on suggestion_votes for insert to authenticated with check (is_member() and user_id = auth.uid());
+create policy own_delete on suggestion_votes for delete to authenticated using (is_member() and user_id = auth.uid());
+
+create policy read on removal_requests for select to authenticated using (is_member());
+create policy own_new on removal_requests for insert to authenticated with check (is_member() and user_id = auth.uid());
+
+create policy mods on invites for all to authenticated using (is_moderator()) with check (is_moderator());
+create policy mod_read on moderators for select to authenticated using (is_moderator() or user_id = auth.uid());

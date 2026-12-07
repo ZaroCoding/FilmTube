@@ -113,6 +113,16 @@ likes etc. on the device until sign-in exists. Build order and rules:
 npm --prefix site run dev
 ```
 
+## Database (`database/`)
+
+`schema.sql` holds every member rule (invites, votes, removal, points) for
+Supabase; `scripts/11_make_database_seed.py` writes `seed.sql` (launch videos,
+not committed). Change a rule only together with its test:
+
+```powershell
+npm --prefix database test
+```
+
 ## Rules
 
 - **Python for all data work.** Scripts live in `scripts/`, run inside the

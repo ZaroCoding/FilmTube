@@ -36,3 +36,4 @@ site/.astro/
 graphify-out/
 site/mockups/shots/
 pass.tmp
+database/seed.sql

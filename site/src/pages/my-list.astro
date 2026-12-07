@@ -1,0 +1,49 @@
+---
+// One of your own lists, chosen by ?id= (it exists only on your device).
+import Base from '../layouts/Base.astro';
+---
+<Base title="Your list" section="lists">
+  <h1 id="name"></h1>
+  <div class="row" id="tools" style="margin:8px 0 18px">
+    <button type="button" class="btn" id="rename">Rename</button>
+    <button type="button" class="btn" id="delete">Delete list</button>
+  </div>
+  <p id="empty" hidden>Nothing here yet. Open any video and use “Add to list”.</p>
+  <div class="wall" id="wall"></div>
+  <script>
+    import { card } from '../lib/card.js';
+    import { read, changeList, deleteList, paint } from '../lib/store.js';
+
+    const key = new URLSearchParams(location.search).get('id');
+    const el = (id: string) => document.getElementById(id);
+    const byId = new Map((await (await fetch('/videos-index.json')).json()).map((v) => [v.id, v]));
+    const current = () => read().lists.find((l) => l.key === key);
+
+    function draw() {
+      const list = current();
+      el('name').textContent = list ? list.name : 'That list is not on this device';
+      el('tools').hidden = !list;
+      const videos = (list?.ids ?? []).map((id) => byId.get(id)).filter(Boolean);
+      el('empty').hidden = !list || videos.length > 0;
+      el('wall').innerHTML = videos.map((v, i) => `<div>${card(v, { rank: i + 1, meta: false })}<button type="button" class="btn meta" data-remove="${v.id}" style="width:100%;margin-top:4px">Remove from list</button></div>`).join('');
+      paint(el('wall'));
+    }
+    draw();
+
+    el('wall').addEventListener('click', (e) => {
+      const id = (e.target as HTMLElement).dataset.remove;
+      if (!id) return;
+      changeList(key, (l) => ({ ids: l.ids.filter((x) => x !== id) }));
+      draw();
+    });
+    el('rename').addEventListener('click', () => {
+      const name = prompt('New name', current().name)?.trim();
+      if (name) { changeList(key, () => ({ name: name.slice(0, 60) })); draw(); }
+    });
+    el('delete').addEventListener('click', () => {
+      if (!confirm(`Delete the list “${current().name}”? The videos stay on FilmTube.`)) return;
+      deleteList(key);
+      location.href = '/lists/';
+    });
+  </script>
+</Base>

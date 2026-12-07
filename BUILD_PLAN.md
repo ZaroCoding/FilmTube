@@ -3,8 +3,15 @@
 Written 2026-12-07, updated the same day with your new features and invite-only
 launch. Nothing in it has been built. The points table is **not yet approved**.
 
-**Status:** step 2 (site without accounts) built 2026-12-07, awaiting the
-owner's look. Step 1 (Gemini descriptions) running.
+**Status (2026-12-07):**
+- Step 1 (Gemini descriptions): running; drops still to be reviewed.
+- Step 2 (site without accounts): built.
+- Step 3 (online): committed locally; waiting for the owner's GitHub sign-in.
+- Step 5: own lists work on the device; syncing waits for sign-in.
+- Steps 4, 6, 7: database rules written in `database/schema.sql` and tested
+  locally (`npm --prefix database test`). Still to do once the Supabase project
+  exists: run the SQL, connect sign-in, build the member screens, write the
+  server function that checks suggested links, and repeat the safety tests live.
 
 ## What you get
 

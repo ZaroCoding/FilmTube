@@ -1,6 +1,6 @@
 // Likes, watched, watch later and history, kept on this device until sign-in exists.
 const KEY = 'filmtube';
-const EMPTY = { like: [], dislike: [], later: [], seen: [], history: [] };
+const EMPTY = { like: [], dislike: [], later: [], seen: [], history: [], lists: [] };
 
 export function read() {
   try {
@@ -29,6 +29,27 @@ export function toggle(list, id) {
 export function visited(id) {
   const state = read();
   state.history = [id, ...state.history.filter((x) => x !== id)].slice(0, 200);
+  write(state);
+}
+
+/** Your own lists: [{ key, name, ids }]. */
+export function createList(name, firstId) {
+  const state = read();
+  const key = Date.now().toString(36);
+  state.lists = [...state.lists, { key, name: name.trim().slice(0, 60), ids: firstId ? [firstId] : [] }];
+  write(state);
+  return key;
+}
+
+export function changeList(key, change) {
+  const state = read();
+  state.lists = state.lists.map((l) => (l.key === key ? { ...l, ...change(l) } : l));
+  write(state);
+}
+
+export function deleteList(key) {
+  const state = read();
+  state.lists = state.lists.filter((l) => l.key !== key);
   write(state);
 }
 

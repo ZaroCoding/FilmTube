@@ -6,6 +6,14 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
 ---
 <Base title="Lists" section="lists">
   <h1>Lists</h1>
+  <h2>Your lists</h2>
+  <form id="new-list" class="row" style="margin:0 0 16px">
+    <input class="field" name="name" required maxlength="60" placeholder="Name a new list, e.g. Watch before your first film" aria-label="New list name" style="flex:1;max-width:420px" />
+    <button class="btn">Create list</button>
+  </form>
+  <p class="meta">Saved on this device. Sharing them with other members comes with sign-in.</p>
+  <div class="lists" id="mine"></div>
+  <h2>By topic</h2>
   <div class="lists">
     {lists.map(({ track, videos }) => (
       <a href={`/lists/${slug(track)}/`} data-progress={videos.map((v) => v.id).join(' ')}>
@@ -15,4 +23,26 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
       </a>
     ))}
   </div>
+  <script>
+    import { esc, thumb } from '../../lib/card.js';
+    import { read, createList, paint } from '../../lib/store.js';
+
+    const mine = document.getElementById('mine');
+    function draw() {
+      mine.innerHTML = read().lists.map((l) => `<a href="/my-list/?id=${esc(l.key)}" data-progress="${esc(l.ids.join(' '))}">
+        <div class="stack">${l.ids.slice(0, 3).map((id) => `<img src="${thumb(esc(id))}" alt="" loading="lazy">`).join('')}</div>
+        <h3>${esc(l.name)}</h3><div class="meta">${l.ids.length} videos · <span data-count></span></div></a>`).join('');
+      paint(mine);
+    }
+    draw();
+    const form = document.getElementById('new-list') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+      if (!name) return;
+      createList(name);
+      form.reset();
+      draw();
+    });
+  </script>
 </Base>

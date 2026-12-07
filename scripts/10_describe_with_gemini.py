@@ -31,7 +31,7 @@ OUT = SCRIPTS / "10_gemini_judgments.json"
 TEST_OUT = ROOT / "data" / "processed" / "gemini_test.csv"
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 OPUS_FILES = ["04f_judgments.json", "08_rejudge_judgments.json", "07_reddit_judgments.json"]
-BATCH = 20
+BATCH = 8
 FIELDS = ("qualifies", "kind", "track", "level", "why_watch", "tags", "reason")
 
 
