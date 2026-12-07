@@ -1,0 +1,1009 @@
+{
+ "-ibFanS5GC4": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Long studio-lighting class covering the essential principles of lights, modifiers and backgrounds."
+ },
+ "0EEDwt89f6Y": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to apply and adjust transitions in DaVinci Resolve step by step."
+ },
+ "0JU-eHpk97Y": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Demonstrates view-camera movements (tilt, shift, swing) and how they control focus plane and perspective."
+ },
+ "0QhsmuYa6uQ": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains how distance, focal length and aperture create background blur even with a kit lens."
+ },
+ "0ZeO0IQaJ-A": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "0h1rBtsqm4A": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "0j5AHzAGaFk": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Explains flash sync speed, flash duration and shutter speed and how they interact."
+ },
+ "0mgpbD0IFvw": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "0s4t3QrZmHY": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "0v8X108uEto": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Teaches soft proofing photos for print (and geotagging) in a photo workflow."
+ },
+ "18Ib1mhvjOA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to set up and use back-button focus and why it helps."
+ },
+ "1Oa2YHMxxoE": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Teaches split toning in Camera Raw/Photoshop to colour highlights and shadows."
+ },
+ "1YIvvXxsR5Y": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains the history and optical science of lenses: focal length, aperture and lens design."
+ },
+ "1nYs9RjxiFk": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Walks through using After Effects Rotobrush 2 to isolate subjects for compositing."
+ },
+ "1sODml0PBlo": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Start-to-finish edit in Blender's video editor including transitions and titles."
+ },
+ "2KafnrXxcIs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "2qzfX_NsMgo": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "3CgrMsjGk7k": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains the history and reasons behind cinema aspect ratios and how they shape composition."
+ },
+ "3K9n0q9j3r0": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Step-by-step retro/vintage colour grade of a photo in Photoshop."
+ },
+ "3VoUZ8AbxPo": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "3glZrvAFVUU": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Profile of Michael Kenna explaining his long-exposure, minimalist landscape technique."
+ },
+ "3ihw0RWKUI8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Practical travel-photography tips including packing and carrying camera gear."
+ },
+ "3y2xl2lHVnQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "4T0hz5Upk7o": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to set up and cut a multicam edit in DaVinci Resolve."
+ },
+ "5PGkWjqAZ9s": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "After Effects tutorial building a radial RGB-split effect."
+ },
+ "68Y5kCf9AVQ": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains dynamic range and the exposure and processing techniques to use it."
+ },
+ "6QnaRRuezqw": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "6XMk9jFcnlA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Clears up depth of field, crop factor and speedbooster misconceptions with worked examples."
+ },
+ "6ZimFwQOZ0U": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Shows how to convert a PNG CLUT into a .cube LUT for use in grading software."
+ },
+ "6d9ZD_pDhEU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "7CsyS2Gd9lY": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Demonstrates dodge and burn retouching in Photoshop."
+ },
+ "7OuIfowv8U8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to remove ghosting when merging bracketed HDR exposures."
+ },
+ "7zE50jCUPhM": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Teaches the DotTune method for autofocus micro-adjustment."
+ },
+ "867ysQfh4sU": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Official Lightroom tutorial on importing and organising images."
+ },
+ "89ZHtI0dsnc": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Demonstrates rim lighting setups for dramatic low-key portraits."
+ },
+ "8A5GEk83NJk": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "8O0qOJM0K4g": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Shows how to build a diffuser to soften pop-up flash light."
+ },
+ "8S4QfzryTRU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "8oMoHaI-ki0": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Four practical tips for shooting in overcast light."
+ },
+ "8r1CZTLk-Gk": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "9LudX0GmLZQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "9foi342LXQE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "9wlORsLWE_0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "AxvpEXlQgVs": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to add a faux matte border to a digital print in Photoshop."
+ },
+ "B-Sw0qiXhi0": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Photoshop tutorial recreating a cross-processed vintage colour look."
+ },
+ "BDcuMiglyyg": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "CBa-lOY5zEM": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "CYpWjzqnGmU": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Teaches fixing mixed-lighting white balance with local adjustments in ACR/Lightroom."
+ },
+ "CmjeCchGRQo": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "DI3v5TK4sYM": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to make a custom gradient (luma) wipe transition."
+ },
+ "DcylVx2ex78": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains how to plan, shoot and assemble a hyperlapse with basic gear."
+ },
+ "De5N9IjUkNo": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "DmcV4TI0JVQ": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Teaches several methods to change specific colours with qualifiers in DaVinci Resolve."
+ },
+ "Dp1KCkItmf4": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Du83Tn8ZEg8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to turn a star-trail sequence into a timelapse with Lightroom, StarStax and LRTimelapse."
+ },
+ "EDsx3-FWfwk": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Joe McNally demonstrates a camera-holding technique for sharper handheld shots."
+ },
+ "EJJQminBmQs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "F-CyKSbeN-g": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "FTCHnbRt7YE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Fk9EBOOAYiU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Fm45A4yjmvo": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Fqjv_CKgLlI": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "GP0OyqECAS4": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains colour theory and how to use colour harmony in photographs."
+ },
+ "GbMX20YoNTw": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "After Effects tutorial animating a handwriting/write-on effect."
+ },
+ "Ghv9yev_AYk": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains DSLR movie-mode settings (frame rate, exposure, picture control) for shooting video."
+ },
+ "H2nNxaBA6ss": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Long class on lighting photos with conventional and found light sources."
+ },
+ "H49-h0-fv4Y": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains the depth-of-field preview button and what it shows about focus."
+ },
+ "IBKG_34M6wE": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Demonstrates three ways to retrieve a 35mm film leader from a canister."
+ },
+ "IiZFDXBH86g": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to composite a burst into an action-sequence photo in Photoshop."
+ },
+ "IymXunwspUA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Walks through developing 35mm black-and-white film."
+ },
+ "J4qI8RC7QrM": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "JDGn4VzEOlU": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Shows how to light a grey background to get different tones and looks."
+ },
+ "KTaBp-W7isE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "KZYlQ4Wv8lE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Ko8dhR7e2rg": {
+  "teaches": false,
+  "reason": "duplicate upload of the Profoto 'Joe McNally Explains TTL' video"
+ },
+ "LTtTfCwkIW0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "LaBhFj0Rc2I": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to trim the leader and load film in a screw-mount Leica."
+ },
+ "Lcu8SdcsYnY": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to shoot an in-camera multiple exposure."
+ },
+ "MF0V19TBs60": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Joe McNally explains how TTL flash metering works in practice."
+ },
+ "N2vARzvWxwY": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "N4V6uxM79RY": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Step-by-step tour of making black-and-white prints in a darkroom."
+ },
+ "NH0aEp1oDOI": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "NPOHYxhVBm4": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "NUDCcq6WcJU": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to make cross-fades and transitions in Shotcut."
+ },
+ "Ne7cB0sXgK8": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Nt67pIsHE8E": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Retouching tutorial removing glare from eyeglasses in GIMP."
+ },
+ "NzE7qj20Xwo": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains how smartphone camera sensors and computational photography work."
+ },
+ "OhT05YQD4DM": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Demonstrates how circular polarizers cut reflections and how to use them."
+ },
+ "OtgzYGBd1pc": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to build a realistic product reflection in Photoshop."
+ },
+ "P-KnyfcGW9E": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "PH2zj1sTUak": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Shows a photographer's colour-grading workflow for portraits in Photoshop."
+ },
+ "PnaayF8nosk": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains manual exposure in DSLR movie mode, including aperture control with old lenses."
+ },
+ "Pw1Up9fpi3w": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to load a screw-mount Leica without cutting the film leader."
+ },
+ "PwfhRcn5l90": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "QGsXxDiH17M": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Qo6iBmYnqh8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Teaches frequency-separation skin retouching in Photoshop."
+ },
+ "QqBi3Gk5nzY": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Qqk7IAPqsQ0": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Explains how to use the Set Matte effect for mattes in After Effects."
+ },
+ "R6MlUcmOul8": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "RAkfp3UpZNc": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "RM0byiIcTJ0": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Full real-time professional skin-retouching session showing every step."
+ },
+ "RwXIHRWuvN4": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "SQggDnScsvI": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "SVKcY4IZ5Ag": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Sg9EQh4LN4o": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to remove sensor dust spots with Lightroom's spot removal."
+ },
+ "TgzISuPAd3E": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Gregory Heisler gives concrete advice on approach and lighting for portrait photographers."
+ },
+ "U7rrEQxjHmA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Bryan Peterson shows how to use close-up lenses for macro shots."
+ },
+ "UfhKtwbqbfc": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains phase-detection versus contrast-detection autofocus and hybrid AF."
+ },
+ "UsMnRxmeJ74": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains the Brenizer method of stitching shallow-focus panoramas."
+ },
+ "VIZDuHvAyZ4": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "VViYphLJWOk": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "VbHqIDLa39I": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "VeeWGSdSHPM": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Shows how to recolour objects with qualifiers in DaVinci Resolve."
+ },
+ "WHvfVc_8eMc": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Shows how to match tone and colour to a reference look in Photoshop."
+ },
+ "WUMmdnJiUms": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains what depth of field is, what controls it and how to calculate it."
+ },
+ "WUYpkPnHAFQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "WvT8vWlciD0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "X7_wL0ZZi6k": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "XLLJBfRzXIQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "XOIz8irPuGo": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to remove chromatic aberration manually when automatic correction fails."
+ },
+ "XOWzn64bOU8": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "VFX artist explains his Blender visual-effects workflow on feature films."
+ },
+ "XrJi5YpGLJ0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Y2415wV8mE4": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Zack Arias explains the gear, space and exposure for lighting a white seamless backdrop."
+ },
+ "YRYhQw-RJgk": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "YdHTlUGN1zw": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Walt Disney explains how the multiplane camera creates depth in animation."
+ },
+ "Yh1_wHdUx3Y": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Yh_086XUK_o": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "Z8-gNkDT3HU": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to make a blurred-background fill for vertical clips in DaVinci Resolve."
+ },
+ "ZJTaCeUFKaM": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Demonstrates five After Effects effects techniques for video."
+ },
+ "ZKVAQNVta9s": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "ZeEXY2kIpVo": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "In-depth tutorial on four dodging and burning techniques in Photoshop."
+ },
+ "_4FtIKNmNXw": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "_5-bo8a4zU0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "_IesAvesFUo": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains what lens flare is and how it became a film-making style."
+ },
+ "_wpGGJ1uBbE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "_zcoJq5sE30": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Photoshop product manager shows how to add and remove lens flare."
+ },
+ "aKty_gZGpKs": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Tutorial adding realistic anamorphic lens flares in After Effects."
+ },
+ "aZPiuNjaeRg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how and when to use continuous shooting mode on a Nikon DSLR."
+ },
+ "baSysYLjJVc": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "bawBXIhMxsM": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Explains editing and VFX timelines in HitFilm."
+ },
+ "bh7xbdKG-oc": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "btViXvIDsi0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "cIWWu3OzlQI": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Karl Taylor shows how to use alternating flash heads to shoot fast sequences."
+ },
+ "cXGpxHEqXHg": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "cgcyJxk017M": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "dNVtMmLlnoE": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains rolling shutter and why cameras distort fast motion."
+ },
+ "dYJG7Pj3ZXM": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Explains the practical differences between LED and conventional lights for video."
+ },
+ "d_Ar5ZPuKUM": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Tells how Ansel Adams made Moon over Hernandez, covering exposure and printing decisions."
+ },
+ "djNI6GqMYDs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "eG0ODIugSFI": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "eP-svi0XQks": {
+  "teaches": true,
+  "track": "video production",
+  "reason": "Explains green-screen setup (what to buy, how to light) and chroma keying in iMovie."
+ },
+ "eypaRHcriAs": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Final Cut Pro tutorial building a card-flip animation."
+ },
+ "f5zN6NVx-hY": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Explains why aperture is multiplied by crop factor when comparing lenses."
+ },
+ "fJiEw4VCcYU": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Short guide to shooting and merging a focus stack for macro."
+ },
+ "gAbJ6huQlgo": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to composite an action sequence from a burst in free GIMP."
+ },
+ "gDprjGU9U64": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "gE9Omyg6gIE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "gnTAbBSUHZk": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "gpfcEebrBSs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "h1C92wiIkNI": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Blender tutorial creating an old-TV style intro effect."
+ },
+ "hAwmUBlqZmc": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "hCXQmYgBxeI": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Explains managing Motion templates and media with Final Cut projects."
+ },
+ "hFLHrrjylSY": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains why primes are usually preferred over zooms for DSLR filmmaking."
+ },
+ "hOdu1Zl1lic": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Shows how to build and use a cheap snorricam body-mounted rig."
+ },
+ "i5ea1Kw0_pg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Compares HDR and flash for interior property photos with practical guidance."
+ },
+ "jEPm2FPMZI8": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Explains how keyframe animation works in HitFilm."
+ },
+ "jGNctntIOx8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Teaches the Orton glow technique in Photoshop."
+ },
+ "kPdGU3CeLy0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "kcu2ONECf_8": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "lAWv1XFrrTQ": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "After Effects 3D camera tracking used to remove objects from a moving shot."
+ },
+ "lMu_m203YaY": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "lRQX0e5jULQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "lYKzz2a5Mts": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Official Lightroom tutorial on importing images from a camera."
+ },
+ "ldhG9fmgC7o": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Teaches frequency-separation retouching in Photoshop."
+ },
+ "m-ZU0_Tg2nU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "n-EdUHNK9UI": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "nAuQWfS3pLg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to fake a long exposure by stacking many short exposures."
+ },
+ "nIoXOplUvAw": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "nMpdPEKIPLU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "nU8zqn091rM": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to stabilise shaky footage with Blender's motion tracking."
+ },
+ "nZwc-QBkOfg": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Part 2 of lighting a white seamless: strobe setups and getting clean white."
+ },
+ "nawbpZOKpD8": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "VFX breakdown showing how the film's composited shots were built layer by layer."
+ },
+ "nb6rSMAooDs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "oRP5K5YxvxA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to load film correctly into a Canon AE-1."
+ },
+ "oZRSCj0M414": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows a raw edit in darktable, including correcting architectural perspective."
+ },
+ "onom8tpiof8": {
+  "teaches": true,
+  "track": "colour",
+  "reason": "Shows how to use a colour chart to auto-match colour in DaVinci Resolve."
+ },
+ "pVSYrd1VJMQ": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "pXcRKoxTPVg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Every step of photographing and stacking the Andromeda Galaxy with basic gear."
+ },
+ "pdJ7yPqNWyw": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Master printer demonstrates the platinum printing process."
+ },
+ "pdriF_ATiX8": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "plOsuoh0eFg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows a three-step method to remove glare from glasses in Photoshop."
+ },
+ "pzpHh1PQAEM": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "r6Rp-uo6HmI": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Explains interframe compression and why some footage breaks down on YouTube."
+ },
+ "rZY6OZvlpZc": {
+  "teaches": true,
+  "track": "video production",
+  "reason": "Short walkthrough of chroma keying a green-screen clip in iMovie."
+ },
+ "rnkib7FZ8S8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Demonstrates manual focusing with a split-prism viewfinder."
+ },
+ "rvEPNcc90KU": {
+  "teaches": true,
+  "track": "lighting",
+  "reason": "Shows how to make a DIY diffuser for a pop-up flash."
+ },
+ "sAPGw0SD1DE": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "t4RoqHof_JQ": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Shows how to create and edit chapter markers in PowerDirector."
+ },
+ "t6tQP5GAfb8": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "tWSAc03vPe8": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Photoshop tutorial creating a digital-painting effect on portraits."
+ },
+ "u7JVwSX1iAg": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to composite a meteor-shower photo and align the meteors correctly."
+ },
+ "um2b7R2F7yA": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Shows how to scan film negatives on a flatbed scanner."
+ },
+ "up8K_xd_iwU": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "uv0n52-ncmg": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "vOjCiJN7T2E": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "vnj4pNQRkn8": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Explains parfocal versus varifocal lenses and why it matters for video."
+ },
+ "w6brdwY-dvU": {
+  "teaches": true,
+  "track": "video production",
+  "reason": "Explains chroma key: green-screen materials, lighting and keying."
+ },
+ "w8BzeZEGEYY": {
+  "teaches": true,
+  "track": "cinematography",
+  "reason": "Beginner introduction to DSLR filmmaking: settings, frame rates, shutter and gear."
+ },
+ "wqRn3at0H60": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Introduction to high-magnification macro photography techniques for insects."
+ },
+ "x0p9gwKMSqk": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Tutorial extruding 3D text with Element 3D in After Effects."
+ },
+ "x3ytZrGJ1ZQ": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Walkthrough of Blender's video sequence editor and a simple effect."
+ },
+ "xYgfDUnA1Ys": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Demonstrates rotoscoping with Rotobrush in After Effects."
+ },
+ "xbEoAbTDPeo": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Bryan Peterson explains choosing exposure for scenes with high dynamic range."
+ },
+ "xm5KwHjI0bY": {
+  "teaches": true,
+  "track": "photography",
+  "reason": "Complete tutorial on shooting and processing day-to-night 'holy grail' timelapses."
+ },
+ "yHdJoUxJfyk": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "After Effects tutorial on creating a vignette and edge blur."
+ },
+ "yfYC_CBNtiM": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "z3Nf0rg7wG0": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "zNLcSh8Diow": {
+  "teaches": true,
+  "track": "editing",
+  "reason": "Complete After Effects tutorial on designing and animating lower thirds."
+ },
+ "zcqZHYo7ONs": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ },
+ "zvMv6WiWMHA": {
+  "teaches": false,
+  "reason": "not a lesson: gear review/demo, repair, entertainment, promo or off-topic"
+ }
+}

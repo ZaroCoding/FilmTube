@@ -1,3 +1,6 @@
 requests
 pandas
 python-dotenv
+yt-dlp
+openpyxl
+youtube-transcript-api

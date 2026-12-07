@@ -1,0 +1,5120 @@
+{
+ "-4NXxY4maYc": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear technical explainer of video file fundamentals every editor needs.",
+  "tags": [
+   "codecs",
+   "containers",
+   "compression",
+   "prores"
+  ],
+  "track": "editing",
+  "why_watch": "Explains the difference between video formats, codecs and containers, and between intraframe and interframe compression, so you can pick the right files for shooting and editing."
+ },
+ "-Db-B7AcTQw": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Introduces a fundamental compositing technique.",
+  "tags": [
+   "motion tracking",
+   "after effects",
+   "compositing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches how 2D motion tracking works in After Effects so you can attach text or elements to moving footage."
+ },
+ "-LFjRvoTvxM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short single tip with limited depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "-PWcMjIjCbI": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains and proves the reasoning behind correct log conversion.",
+  "tags": [
+   "log footage",
+   "colour accuracy",
+   "luts",
+   "grading mistakes"
+  ],
+  "track": "colour",
+  "why_watch": "Demonstrates with charts why manual contrast and saturation can't accurately convert log footage and how to grade it properly."
+ },
+ "-b8VtZX62XA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical workflow lesson explaining proxies and how to use them.",
+  "tags": [
+   "proxies",
+   "premiere pro",
+   "workflow",
+   "4k"
+  ],
+  "track": "editing",
+  "why_watch": "Teaches what proxy files are and how to set up a proxy workflow so you can edit high-resolution footage smoothly on any computer."
+ },
+ "-dwLs9juzWw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Comedy short parodying codec confusion; does not teach.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "-nHOXh1VvoQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software interface overview rather than craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0358lJ7Zhbo": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Long masterclass from a major screenwriter on his method.",
+  "tags": [
+   "screenwriting",
+   "masterclass",
+   "theme",
+   "character"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Paul Schrader explains how he finds the personal problem behind a script and turns it into story, as with Taxi Driver."
+ },
+ "06McYVB8v-Y": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick transition effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0LV7WBEEXWo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Social media trend effect in a phone app.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0MBAjW32NyY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single motion-graphics effect tutorial with sponsor focus.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0RLtHuu5jV4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short product tutorial for one tool's stylisation effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0ToPGhr_muI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short one-effect After Effects tracking clip that copies steps.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0VT3ODb8vsA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Introduces a core VFX technique with explanation.",
+  "tags": [
+   "rotoscoping",
+   "masks",
+   "after effects",
+   "compositing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches the basics of rotoscoping in After Effects so you can separate subjects from their background by hand."
+ },
+ "0ZjEYTBJO7g": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Video essay analysing an editor's subtitle craft and timing.",
+  "tags": [
+   "subtitles",
+   "comedic timing",
+   "typography",
+   "video essay"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how hand-animated subtitles can carry comic timing and voice, so you see text and timing as part of editing craft."
+ },
+ "0bUghCx9iso": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "PC building guide, off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "0uHrlYOji5g": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches a concrete rewriting practice from an experienced instructor.",
+  "tags": [
+   "script testing",
+   "rewriting",
+   "feedback"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Corey Mandell explains how to test a script with readers to find what is and is not working before rewriting."
+ },
+ "0wqUWYx3UrY": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical lighting lesson focused on technique over gear.",
+  "tags": [
+   "lighting",
+   "light placement",
+   "budget",
+   "interview setup"
+  ],
+  "track": "lighting",
+  "why_watch": "Shows how light placement, not the camera, makes a cheap camera look professional, so you can light simple setups better."
+ },
+ "160BtAcg03Y": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Extended beginner grading tutorial with explanations.",
+  "tags": [
+   "color grading",
+   "davinci resolve",
+   "workflow",
+   "beginner"
+  ],
+  "track": "colour",
+  "why_watch": "A long walkthrough of grading in DaVinci Resolve from correction to look, giving beginners a full working process."
+ },
+ "1D_o17JWGh4": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Long, explained VFX breakdown that teaches compositing concepts, not just button presses.",
+  "tags": [
+   "compositing",
+   "tracking",
+   "rotoscoping",
+   "after effects"
+  ],
+  "track": "visual effects",
+  "why_watch": "Shows how tracking, rotoscoping and the puppet tool combine in After Effects to build a convincing face replacement, so you understand how a compositing shot is put together."
+ },
+ "1GXv2C7vwX0": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Every Frame a Painting analysis of structure in a classic film.",
+  "tags": [
+   "video essay",
+   "structure",
+   "orson welles",
+   "documentary"
+  ],
+  "track": "editing",
+  "why_watch": "Uses Orson Welles' F for Fake to show how an essay film is structured, so you can shape your own video essays and documentaries."
+ },
+ "1Jwo5qc78QU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "About copyright law and YouTube policy, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "1Mk7rZhq5Wk": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Long-form lecture by working writer-directors on their craft.",
+  "tags": [
+   "bafta lecture",
+   "comedy writing",
+   "rewriting",
+   "process"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Phil Lord and Chris Miller explain how they develop, rewrite and pitch comedy features, giving a working view of the screenwriting process and the business around it."
+ },
+ "1P-SgxQYke4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect After Effects tutorial with course advertising.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "1QlnhlO6Gu8": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth technical tutorial on colour management and gamma tagging.",
+  "tags": [
+   "color management",
+   "gamma shift",
+   "quicktime",
+   "delivery"
+  ],
+  "track": "colour",
+  "why_watch": "Walks through where the QuickTime gamma shift comes from across apps and operating systems and how to set up exports so your grade looks the same everywhere."
+ },
+ "1Xf1DfvVJbs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software how-to for joining files, no filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "1ovaAasCKp0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic Photoshop timeline feature tour.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "1zLDtppEG-E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Sponsored stock-footage trailer exercise; unclear it builds real understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "26OfvGXGezw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Mostly a button-by-button tour of a hardware controller rather than editing craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "2BcbtVKt69U": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single title-effect tutorial tied to a product promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "2DU0Sim_BJ4": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Thorough workflow covering both shooting and post with reasons.",
+  "tags": [
+   "cinemagraph",
+   "photoshop",
+   "looping",
+   "masking"
+  ],
+  "track": "photography",
+  "why_watch": "Teaches how to shoot and then build a cinemagraph, from tripod and shutter choices in camera to looping and masking in Photoshop."
+ },
+ "2O3I5ggy8ME": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Panel of top colourists explaining professional practice.",
+  "tags": [
+   "colorist",
+   "vfx",
+   "television",
+   "workflow"
+  ],
+  "track": "colour",
+  "why_watch": "Company 3 colourists discuss how high-end series are graded and how colour and VFX work together, showing how professional finishing really works."
+ },
+ "2W2sRPqZRCs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short manufacturer product demo for a specific colour chart.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "2_RllynGJO4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short feature tips video from an asset marketplace.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "2jkf31w7fwU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Experiment-based explanation of a core exposure concept.",
+  "tags": [
+   "iso",
+   "noise",
+   "exposure",
+   "sensor"
+  ],
+  "track": "photography",
+  "why_watch": "Explains through experiments that noise comes from how little light reaches the sensor rather than ISO itself, changing how you set exposure."
+ },
+ "3FOzD4Sfgag": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Classic Every Frame a Painting analysis of a director's visual comedy craft.",
+  "tags": [
+   "comedy",
+   "edgar wright",
+   "rhythm",
+   "visual storytelling"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how Edgar Wright uses framing, camera movement, cutting and sound to make jokes land visually, so you start seeing comedy as a matter of craft."
+ },
+ "3NFmpJNvd4k": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Tech-channel resolution discussion, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3NhSZ6RTQgk": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth lecture by a master screenwriter on the craft.",
+  "tags": [
+   "screenwriting",
+   "paul schrader",
+   "lecture",
+   "story"
+  ],
+  "track": "screenwriting",
+  "why_watch": "The writer of Taxi Driver explains why story comes first and how he moves between writing and directing."
+ },
+ "3Ploi723hg4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Launch showcase of Corridor's own keying tool; centred on the product rather than teaching keying craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3Q-Gld9UX6E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3Q3eITC01Fg": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Celebrated video essay on the editor's thought process.",
+  "tags": [
+   "when to cut",
+   "rhythm",
+   "intuition",
+   "every frame a painting"
+  ],
+  "track": "editing",
+  "why_watch": "Explains how an editor decides when to cut by thinking and feeling through a scene, so you start trusting rhythm and instinct in your own edits."
+ },
+ "3Rc0dNDzbuM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: one-effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3T9HvHBsKBY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect step-by-step tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3VTsIju1dLI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "General talk on attention and creativity, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3ZYkFkK3Htw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick parallax photo effect tutorial without deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "3s4Z8lotrVw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect tutorial with course promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "42osCqiNaUQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single music-video effect tutorial in one program.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "43NwBvCT1gk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Vendor product walkthrough for one specific monitor and software.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "458I2hkaqjk": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches a shooting technique with the reasoning behind matching movements.",
+  "tags": [
+   "transitions",
+   "camera movement",
+   "shot planning",
+   "handheld"
+  ],
+  "track": "cinematography",
+  "why_watch": "Shows how to plan and shoot camera moves that hide cuts, so you can build seamless in-camera transitions on set rather than in the edit."
+ },
+ "45z60vnPOBw": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Detailed grading lesson on the components of a film look.",
+  "tags": [
+   "film emulation",
+   "davinci resolve",
+   "grain",
+   "colour grading"
+  ],
+  "track": "colour",
+  "why_watch": "Walks through emulating 16mm and 35mm film in DaVinci Resolve, covering the qualities of film such as grain, halation and colour response."
+ },
+ "4OKiDPjj1Ms": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software how-to for syncing audio.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "4Tc5oWug7Bw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Meme-making tutorial with no craft depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "4hepINkxlkc": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Solid beginner screenwriting lesson recommended by several writers.",
+  "tags": [
+   "screenplay format",
+   "beginners",
+   "script reading",
+   "feedback"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Gives a beginner a grounding in screenplay format, where to read real scripts and how to develop an idea and get feedback."
+ },
+ "52vK5mzl1jQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Fast button tour of an old Resolve version.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "58d2mLt6V2U": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic camera-specific colour preset steps.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "5DOCwc62w_0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single gimmick effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "5gpZqF-UVzM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single VHS effect recipe, marked obsolete by its author.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "63Ln33O4p4c": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Generic software beginner tutorial with course advert.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "6EEUfvE_akA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software feature how-to for templates.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "6h4mpYdQQMk": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Deep colour-science lesson from an industry engineer.",
+  "tags": [
+   "color science",
+   "scene referred",
+   "gamut",
+   "image pipeline"
+  ],
+  "track": "colour",
+  "why_watch": "A FilmLight image engineer explains additive light mixing in scene-referred images and why preserving out-of-gamut values matters in a grading pipeline."
+ },
+ "6tR3fpv4Aco": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software basics overview.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "6xNU5YTDUOo": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Thorough explanation of a calibrated grading-display workflow and its reasons.",
+  "tags": [
+   "monitor calibration",
+   "3d lut",
+   "displaycal",
+   "grading setup"
+  ],
+  "track": "colour",
+  "why_watch": "Explains why grading needs a calibrated display and how to build a 3D LUT with free tools, so you can grade accurately on a budget."
+ },
+ "6x__NthInRs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short preset-driven voice processing clip with product plug.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "71ebKrT2XlY": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Detailed, reasoned grading workflow.",
+  "tags": [
+   "camera matching",
+   "log footage",
+   "colour checker",
+   "node grading"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to match different camera brands with a colour checker and grade log footage step by step without relying on a LUT."
+ },
+ "78CLmV1lUKs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect tutorial with product promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "7D2ViTH4obo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: monitor gear test.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "7EUxhkO3fpg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "7E_mi_xNYOk": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains the perceptual reason behind an editing technique.",
+  "tags": [
+   "rhythm",
+   "cutting to music",
+   "perception",
+   "timing"
+  ],
+  "track": "editing",
+  "why_watch": "Explains why cutting a frame ahead of the beat feels more natural, so your music edits land with the rhythm."
+ },
+ "7JYZDnenaGc": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear explanation of a core technical concept.",
+  "tags": [
+   "chroma subsampling",
+   "codecs",
+   "video formats",
+   "image quality"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what 4:4:4, 4:2:2 and 4:2:0 chroma subsampling mean and why they matter for keying and grading."
+ },
+ "7P9t0eU_drQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Music video shown without explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "7W46DjoFlGE": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical introduction to a core sound workflow.",
+  "tags": [
+   "adr",
+   "dialogue",
+   "sound recording",
+   "post-production"
+  ],
+  "track": "sound",
+  "why_watch": "Shows how to record ADR so replaced dialogue matches the performance and the scene's sound."
+ },
+ "7X1ogQfpQQM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "7rXWTJzmbZ8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic software intro for an outdated free editor.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "8KN6AYy3b1M": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical, explained workflow for moving between editing and grading.",
+  "tags": [
+   "xml",
+   "round trip",
+   "premiere pro",
+   "davinci resolve"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how to send an edit from Premiere Pro to DaVinci Resolve with XML for grading, so you can use each tool for what it does best."
+ },
+ "8NGI4etbgBU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short, outdated single-feature tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "8Q07y1JFeEE": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Long in-depth interview with a leading story teacher.",
+  "tags": [
+   "story structure",
+   "john truby",
+   "character",
+   "interview"
+  ],
+  "track": "screenwriting",
+  "why_watch": "John Truby explains his approach to story structure, character and moral argument, deepening how you think about building a story."
+ },
+ "8Rrahi2k0yE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Narrow camera-specific procedure for one model, little lasting understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "8eDsvKwM40U": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Comprehensive structured editing course from an Adobe master trainer.",
+  "tags": [
+   "premiere pro",
+   "editing workflow",
+   "masterclass",
+   "beginners"
+  ],
+  "track": "editing",
+  "why_watch": "Takes you through Premiere Pro from import to export, giving a complete working editing workflow in one sitting."
+ },
+ "8geDbNpH5cI": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional colourist explains the why of colour-space-aware grading.",
+  "tags": [
+   "colour management",
+   "timeline colour space",
+   "davinci resolve",
+   "grading tools"
+  ],
+  "track": "colour",
+  "why_watch": "A broadcast colourist explains timeline colour space and colour-space-aware tools in Resolve, so your grading controls behave predictably."
+ },
+ "8pjXZkmpIzU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short basic software feature tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "8qJ7i9b28Lo": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Respected colourist teaching grading technique with reasoning.",
+  "tags": [
+   "log footage",
+   "davinci resolve",
+   "grading",
+   "node order"
+  ],
+  "track": "colour",
+  "why_watch": "Shows two techniques that make grading log footage easier and explains why they work better than grading after a LUT."
+ },
+ "8swaS6H5OiU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Hardware tech video, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "9CjlKQclsWo": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear, practical lesson on a core screenwriting skill.",
+  "tags": [
+   "screenplay format",
+   "sluglines",
+   "dialogue",
+   "action lines"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Walks through the eight basic rules of screenplay formatting so your scripts read the way industry readers expect."
+ },
+ "9QqfFYEXleo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single stylised effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "A2OLQNSIJgU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains why a common technique fails and how to do it correctly.",
+  "tags": [
+   "film emulation",
+   "luts",
+   "kodak 2383",
+   "cineon"
+  ],
+  "track": "colour",
+  "why_watch": "Shows the common mistake when applying film print LUTs like Kodak 2383 and how to feed them the right gamma so they look right."
+ },
+ "A6mSdlfpYLU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Master screenwriter teaching story structure.",
+  "tags": [
+   "story structure",
+   "act one",
+   "inciting incident",
+   "pixar"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Toy Story 3 writer Michael Arndt explains how a story's opening sets up the hero's world and the event that sets it in motion."
+ },
+ "A74a_yZU9sU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "AAeZKZ5feGA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear foundational explanation of colour management.",
+  "tags": [
+   "colour management",
+   "aces",
+   "cst",
+   "camera matching"
+  ],
+  "track": "colour",
+  "why_watch": "A broadcast colourist explains every colour management option in Resolve, including CSTs and ACES, and why you would choose each."
+ },
+ "AEMdmnNbCZA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: tape-hardware history, not editing craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "AQ_Vo9oD-Ro": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches a fundamental secondary grading technique.",
+  "tags": [
+   "power windows",
+   "tracking",
+   "masks",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how to draw and track masks in Resolve so you can grade one part of a moving shot."
+ },
+ "ASOidFbPvLI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "AulHEVz75lY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short film shown without explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Axa38beTBvo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software tool tips without deeper craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "B3AqxXYBm28": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick clone-effect trick with preset promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "BON6mrQLeIo": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains the RAW processing pipeline and its trade-offs clearly.",
+  "tags": [
+   "raw",
+   "white balance",
+   "image pipeline",
+   "codecs"
+  ],
+  "track": "colour",
+  "why_watch": "Shows what RAW actually stores and how it is developed, so you know when shooting RAW helps and when it does not."
+ },
+ "BYWGWATVWVI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-technique tutorial with course advert.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "BZqe9jXgPLg": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional colourist teaching practical technique with reasoning.",
+  "tags": [
+   "8-bit",
+   "phone footage",
+   "colour management",
+   "keying"
+  ],
+  "track": "colour",
+  "why_watch": "A broadcast colourist shows how to grade 8-bit phone and Rec.709 footage, which colour management to use and where its limits are."
+ },
+ "B_RXqO6qFgQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Trendy transition copy-the-steps tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "BgcXkXyIPuQ": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth interview with a leading colour scientist.",
+  "tags": [
+   "color science",
+   "feature film",
+   "workflow",
+   "interview"
+  ],
+  "track": "colour",
+  "why_watch": "The colour scientist behind Dune and Oppenheimer explains how feature-film colour workflows are designed, deepening your understanding of colour science in practice."
+ },
+ "BlyEqz4JSNQ": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Rare professional breakdown of a major film's colour work.",
+  "tags": [
+   "the revenant",
+   "colour grading",
+   "relighting",
+   "feature film"
+  ],
+  "track": "colour",
+  "why_watch": "Colorist Steven J. Scott shows how The Revenant was relit and graded in post, revealing how much a feature's look is shaped in the grade."
+ },
+ "C4PyyQoz6eo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Technical archival deinterlacing setup, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "C561OeNewME": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches a real professional post-production handoff workflow.",
+  "tags": [
+   "conform",
+   "xml",
+   "round trip",
+   "post workflow"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how to conform a Premiere edit in Resolve via XML and fix common problems, so you can hand projects between editing and grading cleanly."
+ },
+ "CHuOT_KVaLE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "CVPcT0dJmoY": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Long, thorough introduction to a core VFX technique with explanation of the principles.",
+  "tags": [
+   "camera tracking",
+   "blender",
+   "compositing",
+   "3d integration"
+  ],
+  "track": "visual effects",
+  "why_watch": "Walks through camera tracking from scratch in Blender so you understand how a 3D camera is solved from real footage and how to place CG elements into a shot."
+ },
+ "CoZlH6c18XA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short basic button-level tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "CtSBVKmHkjU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Clear technical lesson on colour space transforms from a working colourist.",
+  "tags": [
+   "cst",
+   "color space",
+   "davinci resolve",
+   "node tree"
+  ],
+  "track": "colour",
+  "why_watch": "Answers where a Color Space Transform belongs in a node tree and how it compares with colour-managed projects, so you can build a correct pipeline."
+ },
+ "D1PdjGLbK5E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Two-minute single-effect recipe with no deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "DFHtmmuEpHA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Demo of free After Effects scripts; tool list rather than craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "DGY14ygjpLU": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear tutorial on colour management fundamentals.",
+  "tags": [
+   "color management",
+   "log to rec709",
+   "davinci resolve",
+   "workflow"
+  ],
+  "track": "colour",
+  "why_watch": "Explains the fundamentals of a colour-managed workflow in Resolve, so you can convert log footage to Rec.709 correctly and consistently."
+ },
+ "DI1BjkmVhTg": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Tested, reasoned explanation of how compression affects delivered video quality.",
+  "tags": [
+   "compression",
+   "delivery",
+   "export settings",
+   "banding"
+  ],
+  "track": "editing",
+  "why_watch": "Explains with side-by-side tests what causes banding and blockiness in YouTube uploads and how export settings, grain and resolution affect final quality."
+ },
+ "DQ8orIurGxw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Programming project for auto-cutting silence, off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "DbjJ9RUHzn4": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains the professional editorial media pipeline and why it works.",
+  "tags": [
+   "proxies",
+   "transcoding",
+   "post pipeline",
+   "codecs"
+  ],
+  "track": "editing",
+  "why_watch": "A Hollywood editor explains why some files play badly and how professionals use mezzanine formats and proxies to edit smoothly on ordinary computers."
+ },
+ "DcylVx2ex78": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches a complete shooting technique, not just a software effect.",
+  "tags": [
+   "hyperlapse",
+   "time-lapse",
+   "camera movement",
+   "stills"
+  ],
+  "track": "cinematography",
+  "why_watch": "Shows how to plan, shoot and assemble a hyperlapse with basic gear, so you can make moving time-lapses yourself."
+ },
+ "DiDmUg8aRnE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "File conversion utility how-to, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "E-6xk4W6N20": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Fan mashup shown without explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "EGh9DS4VqPs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software settings tip for performance; not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "EYkqC9uI8Nc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick one-effect glitch recipe in After Effects.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "EsHKoLvQ32k": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Clickbait software-update clip tied to product sales.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Ex5_pwWEOnM": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "General roto technique that transfers beyond one effect.",
+  "tags": [
+   "rotoscoping",
+   "masking",
+   "compositing",
+   "after effects"
+  ],
+  "track": "visual effects",
+  "why_watch": "Gives practical rotoscoping habits, such as how to place and animate mask points, that make roto work faster and cleaner in any compositing tool."
+ },
+ "F1tO_zx4LA8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick fix for one technical problem.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "F5CkXgcafB0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Manufacturer product introduction for a film stock.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "FCLKe_STz7M": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect After Effects recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "FW2yLx7-r7w": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software-feature demo from Adobe without broader understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "FY0_lMq_2Zg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Trendy transition copy tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Fcej7hDihW8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: tied to one software version.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Fd94ci0Nb8A": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Respected colorist explains the reasoning behind LUT use.",
+  "tags": [
+   "luts",
+   "colour grading",
+   "davinci resolve",
+   "colour management"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what a LUT actually is, its main drawback and where it genuinely helps, so you use LUTs deliberately instead of as a shortcut."
+ },
+ "FnG5M5xJ-hg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single glitch-effect recipe for music-video style.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GC00484WyWE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick one-effect tracking clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GFMyMxMYDNk": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Classic video essay on the power of editing decisions.",
+  "tags": [
+   "star wars",
+   "story structure",
+   "recutting",
+   "pacing"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how Star Wars was restructured in the edit, so you see how editing can rescue a film's story and pacing."
+ },
+ "GOGru_4z1Vc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: duplicate of the Vonnegut talk already listed (oP3c1h8v2ZQ).",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GQht1vTv3O0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short reference demo of one software node.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GR-bEGYi8D4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic keyframing button tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GWRwuilpbGw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Laptop review, off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GYud_W7Ou9E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick 'cinematic look' recipe without depth, with LUT pack promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GasdNpuI470": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth technical grading technique with explanation.",
+  "tags": [
+   "luma",
+   "chroma",
+   "node structure",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how to split footage into luminance and colour components in Resolve so you can grade contrast and colour independently."
+ },
+ "GhWki9a7s18": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "General tech explainer, too brief and not filmmaking-specific.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "GsojLuJpe_0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: map-making for YouTube explainers, not film craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "H7JRmfYehOg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-feature audio ducking tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "H8aoUXjSfsI": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Educational history of compositing that explains the craft's origins.",
+  "tags": [
+   "greenscreen",
+   "compositing",
+   "film history",
+   "mattes"
+  ],
+  "track": "visual effects",
+  "why_watch": "Traces travelling mattes from early cinema to modern chroma key, so you understand why greenscreen works the way it does."
+ },
+ "HFES-nHS-js": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Respected colourist teaches principled look building.",
+  "tags": [
+   "look development",
+   "contrast",
+   "split toning",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how to build a creative look from scratch by protecting exposure and shaping contrast and split toning, so you grade from intent rather than presets."
+ },
+ "HFY58XxqJJA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Keyboard shortcut tips, shallow.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "HcFPJOLTFP0": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Technique taught with the underlying theory.",
+  "tags": [
+   "skin tones",
+   "colour grading",
+   "davinci resolve",
+   "vectorscope"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches a reliable way to balance skin tones in Resolve and the colour theory behind why it works."
+ },
+ "Hgd5opjklrg": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Full real-world edit with detailed commentary on technique and reasoning.",
+  "tags": [
+   "premiere pro",
+   "workflow",
+   "keyboard shortcuts",
+   "pacing"
+  ],
+  "track": "editing",
+  "why_watch": "Follow a professional editor cut a full YouTube episode from start to finish with commentary on every decision, so you learn a fast, organised editing workflow."
+ },
+ "Hls3Tp7JS8E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software overview without deeper craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Hp2wiEUhV08": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick file-conversion fix.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "HsdLuiVWN7E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Collection of camera-shake effect recipes.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "I-rGQVFyjTs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single VFX shot recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "I56XZ_xKRtw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect software tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "I7e2xKKrKXU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Motion-graphics audio-react effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "I9w5aunGJs0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Lyric-video effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "IK2IAEO-FUI": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches a fundamental directing and shooting practice.",
+  "tags": [
+   "coverage",
+   "shot list",
+   "dialogue scenes",
+   "blocking"
+  ],
+  "track": "directing",
+  "why_watch": "Explains how to shoot coverage for a scene so you have the angles you need to cut a conversation smoothly in the edit."
+ },
+ "IXe3rEWrDVg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short surface-level lighting tips with course advert.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Ip-qANnA0Js": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Rambling let's-play editing session, off-topic for film craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "J-ArAsATd8M": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Covers transferable grading theory and scopes, as recommenders note.",
+  "tags": [
+   "colour correction",
+   "scopes",
+   "three-way corrector",
+   "final cut"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches colour correction basics using video scopes and a three-way corrector, ideas that carry over to any grading software."
+ },
+ "JASSFWJHwbw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software troubleshooting for one editor.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "JR4KHfqw-oE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Curiosity experiment about YouTube compression, not a craft lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "JYbgjCR8PMI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect build, mostly step copying.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Je3AIp-nwPw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Novelty effect with sponsor promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Jo3qPkh5BKo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single tracking effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Jv1jdXZFqiQ": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical, reasoned lesson on lighting and composing interviews.",
+  "tags": [
+   "interviews",
+   "lighting",
+   "framing",
+   "documentary"
+  ],
+  "track": "cinematography",
+  "why_watch": "Walks through framing, lighting, background and camera choices for an interview, so you can set up a polished sit-down shot step by step."
+ },
+ "K3nWw9aX5kw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "File recovery utility, not craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "KQyuJ-EL3DA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Vendor-specific monitor calibration procedure, not craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "KTWdqIdpG9Q": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Leading colour educator teaching a professional pipeline in depth.",
+  "tags": [
+   "davinci wide gamut",
+   "scene-referred",
+   "color management",
+   "look design"
+  ],
+  "track": "colour",
+  "why_watch": "Sets up a scene-referred DaVinci Wide Gamut pipeline and explains why, so you can grade like a professional colourist."
+ },
+ "Kb45QHlD9lM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Three-minute single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "KxDwieKpawg": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Renowned filmmaker sharing deep storytelling principles.",
+  "tags": [
+   "storytelling",
+   "pixar",
+   "character",
+   "audience"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Andrew Stanton explains the principles behind Pixar stories, such as making the audience care and promising that the story is going somewhere."
+ },
+ "LBip1k30YNw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect photo animation recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "LYWKtpwzN_o": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short effect tutorial with preset sales.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "LdCLQ2DQ0NY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Simple blurred-background trick for vertical footage.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Lgh3aAE9YZ4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic button-level software how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "LsYXPQwbBjY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect After Effects clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Lur1oQfK_Gs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software workflow tip for lower thirds.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "MCDVcQIA3UM": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Comprehensive structured course on a core editing tool.",
+  "tags": [
+   "davinci resolve",
+   "editing workflow",
+   "colour page",
+   "fairlight"
+  ],
+  "track": "editing",
+  "why_watch": "A full five-hour course through every page of DaVinci Resolve, so you can edit, grade, mix and deliver a project in one free program."
+ },
+ "MPV7JXTWPWI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Command-line encoding tool tutorial, more programming than craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "MUjigkZTlaY": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth compositing workflow explaining the separation and depth techniques.",
+  "tags": [
+   "2.5d parallax",
+   "displacement map",
+   "compositing",
+   "photoshop"
+  ],
+  "track": "visual effects",
+  "why_watch": "Shows how to cut a subject from a still, fill the background and build a displacement map so a single photo gains believable depth and perspective."
+ },
+ "MYcp3qqPdDg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single write-on effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "M_LE96nGqik": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: plugin test.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "McYkvSOi4P4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick shortcut version of an effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Mkz6BACqFjg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single motion-graphics background recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Mnc8o257Yzg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Compilation of short motivational soundbites rather than in-depth teaching.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "NAI5Iywk6Wg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick one-effect software clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "NJ6_a0oRcL0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short one-effect Premiere tutorial with no real explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "NSS6yAMZF78": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains the principle behind a compositing technique rather than just copying steps.",
+  "tags": [
+   "compositing",
+   "blend modes",
+   "motion",
+   "frame differencing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Shows how inverting and time-offsetting a copy of a clip reveals only what moves, so you understand frame differencing as a compositing idea."
+ },
+ "NiN9zkpyfjM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software tip on making subclips.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "NlMSh254Jlk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect After Effects tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "NzhUzeNUBuM": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Expert webinar giving deep technical understanding of display colour standards.",
+  "tags": [
+   "srgb",
+   "display standards",
+   "gamma",
+   "color science"
+  ],
+  "track": "colour",
+  "why_watch": "An image engineer explains how the sRGB standard really works and why its display gamma matters, so you understand what viewers see on computer monitors."
+ },
+ "O6ERELse_QY": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Long, detailed professional editing walkthrough with explanations.",
+  "tags": [
+   "premiere pro",
+   "workflow",
+   "youtube editing",
+   "efficiency"
+  ],
+  "track": "editing",
+  "why_watch": "Follows a professional editor cutting a full episode with commentary, so you learn real-world workflow, speed techniques and editorial decisions."
+ },
+ "OAH0MoAv2CI": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Solid foundational lesson on editing grammar with examples.",
+  "tags": [
+   "cuts",
+   "transitions",
+   "j-cut",
+   "film language"
+  ],
+  "track": "editing",
+  "why_watch": "Defines the main types of cuts and transitions with film examples, so you can choose them deliberately in your own edits."
+ },
+ "OH8TWTt51W8": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Thorough start-to-finish lesson on green screen shooting and keying.",
+  "tags": [
+   "green screen",
+   "chroma key",
+   "lighting",
+   "compositing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Walks through lighting the screen and the subject separately, shooting and keying, so you can plan a clean green screen shot from start to finish."
+ },
+ "OUMve8N4mj8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Step-by-step recreation of a single morph effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "OZUkrbaLf4A": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Long professional training on colour management and node workflow.",
+  "tags": [
+   "colour management",
+   "davinci resolve",
+   "node tree",
+   "aces"
+  ],
+  "track": "colour",
+  "why_watch": "Walks through setting up a colour-managed pipeline and a feature-film node structure in Resolve, so you avoid common colour-space mistakes."
+ },
+ "OzAkb7Cw0uM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very basic software feature introduction.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "P3ggUb9ZLKM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single colour-accent effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "P4xCHkFqg-4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short demo of one software feature.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "P7QSXjJ7Yy8": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Cullen Kelly explains the components of a film look and why they work.",
+  "tags": [
+   "film emulation",
+   "look development",
+   "davinci resolve",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Breaks film emulation into its core parts so you can build a film-like look yourself in Resolve's colour page without relying on LUTs."
+ },
+ "PDdh6IYNpDk": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains the reasoning behind a grading technique and its pitfalls.",
+  "tags": [
+   "grading",
+   "highlights",
+   "shadows",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Explains why a common way of balancing highlights and shadows damages your image and what to do instead."
+ },
+ "PLB93k9UYWc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Hardware display calibration guide, not a craft lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "PWPY1_-pCHo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software filter demo for an audio visualiser.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "PhkJLF3oyI8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "PC hardware build guide.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "PqeRfaJuWLo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "OBS recording settings for streamers, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Q1eSqwV8cMg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect audio spectrum tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Q7B4OHEj1mM": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Substantial compositing lesson covering a complete common VFX task.",
+  "tags": [
+   "fusion",
+   "screen replacement",
+   "keying",
+   "tracking",
+   "compositing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches a full phone screen replacement in Fusion, covering keying, tracking, corner pinning and integration so the composite sits believably in the shot."
+ },
+ "QCRVwkhxDzw": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains colour pipeline choices with reasons from a pro.",
+  "tags": [
+   "color management",
+   "cst",
+   "davinci resolve",
+   "pipeline"
+  ],
+  "track": "colour",
+  "why_watch": "A professional colourist compares colour space transforms with Resolve Colour Management and shows the approach he prefers, so you can set up a sound grading pipeline."
+ },
+ "QDDY4B-D15g": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Professional colorist breaks down the grading decisions on a major series.",
+  "tags": [
+   "mindhunter",
+   "david fincher",
+   "look development",
+   "colorist"
+  ],
+  "track": "colour",
+  "why_watch": "Colorist Eric Weidt walks through how he and David Fincher built the look of Mindhunter, scene by scene, so you see how a show's grade serves its story."
+ },
+ "QImFyV5MR1s": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains why a saturation technique looks better, not just which knob to turn.",
+  "tags": [
+   "saturation",
+   "film look",
+   "hsv",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how adjusting saturation in HSV mode gives denser, more film-like colour than a plain saturation boost."
+ },
+ "Qk7UAwb1Dfo": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Fundamentals of colour correction from a respected author in the field.",
+  "tags": [
+   "color correction",
+   "balancing",
+   "scopes",
+   "fundamentals"
+  ],
+  "track": "colour",
+  "why_watch": "A veteran colourist walks through the basics of balancing a shot, giving you a foundation for correcting footage before grading it."
+ },
+ "Qm0gDwyQ6yU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick Blender animation effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "QpjDIkHqBeI": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth talk by a FilmLight image engineer on perception behind colour grading.",
+  "tags": [
+   "visual perception",
+   "adaptation",
+   "colour science",
+   "hdr",
+   "deliverables"
+  ],
+  "track": "colour",
+  "why_watch": "Explains how the eye adapts to brightness and surroundings, so you understand why a grade looks different on different screens and how to judge colour reliably."
+ },
+ "QuGUuKUlV_k": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Music-video effect recreation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "R9IZ6PZazdw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Lower-third graphic template tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "RAQNu5Sy0qU": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth lecture from an Oscar-winning screenwriter on the craft.",
+  "tags": [
+   "bafta",
+   "screenwriting",
+   "writer's block",
+   "career"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Screenwriter Brian Helgeland shares how he approaches writing, collaboration and setbacks across a career that includes L.A. Confidential and Mystic River."
+ },
+ "RAvimKB8-6M": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Cullen Kelly explains advanced tools for real grading problems.",
+  "tags": [
+   "saturation",
+   "gamut compression",
+   "davinci resolve",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to handle problem colours like saturated lights using gamut compression and advanced saturation tools in Resolve."
+ },
+ "RQPwWZuyzZk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Three-minute single-effect clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "RnAPxkS64HE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic intro-animation template tutorial without much depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Rp-6F8SWFSY": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches the concept of loudness normalisation and how to apply it.",
+  "tags": [
+   "loudness",
+   "lufs",
+   "mixing",
+   "fairlight"
+  ],
+  "track": "sound",
+  "why_watch": "Explains loudness (LUFS) and true peak, and how to mix your video to consistent levels for YouTube in Resolve's Fairlight page."
+ },
+ "RuLxkboYMS4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single text-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "RywH1W5KSTc": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches a rigorous evaluation method and why LUTs fail.",
+  "tags": [
+   "luts",
+   "quality control",
+   "banding",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how to use a test image to expose banding, colour shifts and artefacts in LUTs, so you can judge any LUT before trusting it."
+ },
+ "RzwQ1Miyjbc": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains the judgement behind noise reduction, not just the settings.",
+  "tags": [
+   "noise reduction",
+   "image quality",
+   "davinci resolve",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to judge how much noise reduction an image needs and what to watch for so it helps rather than harms the picture."
+ },
+ "S9RtSOrbfiM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick look-effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "SAlvDJcrBRU": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Structured lesson comparing the main tracking methods.",
+  "tags": [
+   "motion tracking",
+   "after effects",
+   "compositing",
+   "3d tracking"
+  ],
+  "track": "visual effects",
+  "why_watch": "Covers single-point, two-point, corner-pin and 3D tracking so you know which kind of motion track fits which shot."
+ },
+ "SD_DWJSAGJY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short setup clip for printer-light hotkeys with product promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "SOWML0CLATc": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Well-regarded grading tutorial that teaches underlying principles.",
+  "tags": [
+   "look design",
+   "teal and orange",
+   "davinci resolve",
+   "log grading"
+  ],
+  "track": "colour",
+  "why_watch": "Builds a blockbuster look with a two-node subtractive setup and explains the principles, so you can design looks rather than copy presets."
+ },
+ "Sr-KHIxJ0Lw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Commercial plugin walkthrough by its maker; product demo.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "SsViAvVYoMQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect muzzle flash tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "SyWFLS4VWvA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains loudness concepts and why they matter, not just the steps.",
+  "tags": [
+   "loudness",
+   "lufs",
+   "mixing",
+   "davinci resolve"
+  ],
+  "track": "sound",
+  "why_watch": "Explains what loudness is and how to measure it in LUFS, so your mixes sound consistent once uploaded to YouTube."
+ },
+ "T-oYDNbnVXQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: TV calibration setup, hardware.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "T31lBQymEPs": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Expert colourist explains why and how to change the raw decode pipeline.",
+  "tags": [
+   "raw",
+   "cinemadng",
+   "davinci resolve",
+   "colour management"
+  ],
+  "track": "colour",
+  "why_watch": "Explains a better starting point for grading raw CinemaDNG footage so you keep its full dynamic range and colour."
+ },
+ "TigdRlFxMZA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-feature how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "TjAv2vRlvqE": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Covers both shooting and editing sides of a transition technique.",
+  "tags": [
+   "whip pan",
+   "transitions",
+   "camera movement",
+   "post production"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how to plan and shoot whip-pan transitions in camera and how to fake them convincingly in post."
+ },
+ "Tr1YIX_SZW4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software feature demo with template promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "TxCGR_gNTME": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Clear conceptual lesson on colour management choices.",
+  "tags": [
+   "color management",
+   "aces",
+   "davinci wide gamut",
+   "workflow"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what colour management solves and how to choose and set up DaVinci Wide Gamut or ACES for your projects."
+ },
+ "U8RGkiwFVls": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Vendor product feature promo.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "UGtSx5kYuOk": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Practical end-to-end lesson on a shooting technique.",
+  "tags": [
+   "time-lapse",
+   "camera settings",
+   "intervals",
+   "shooting"
+  ],
+  "track": "cinematography",
+  "why_watch": "Walks through planning, shooting and assembling a time-lapse, including intervals and settings, so you can make your own."
+ },
+ "UKmhWnFnlh4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Music-video glitch effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "URGRaZRVA_0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short basic software walkthrough with little depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "UVltNQBOsT8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Promotes a transition preset; shallow effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "UYRYxH6LRmg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short quick-fix tip without much depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Ure3c6DdiVc": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Foundational lesson that builds real understanding of grading structure.",
+  "tags": [
+   "node tree",
+   "davinci resolve",
+   "grading workflow",
+   "nodes"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to think about nodes in Resolve, when to add them, and how serial, parallel and outside nodes interact."
+ },
+ "V-ZKrBZ2nCU": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Complete professional editing workflow explained step by step.",
+  "tags": [
+   "multicam",
+   "proxy workflow",
+   "premiere pro",
+   "offline editing"
+  ],
+  "track": "editing",
+  "why_watch": "Shows a full multi-camera and proxy editing workflow, from making proxies to syncing angles and relinking to the originals."
+ },
+ "V4DqzMFoQ50": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Transition effect tutorial tied to a preset pack.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "V5yUAQMAJ6s": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Three-minute resolution spec explainer; trivia rather than craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "VJA5hQWBfiQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Lower-third graphic tutorial with course advert.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "VKnl7_HVXHk": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Deep dive into a professional grading tool and its concepts.",
+  "tags": [
+   "drt",
+   "dctl",
+   "look development",
+   "tone mapping"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what a display rendering transform does and how to use and tune the 2499 DRT for look development."
+ },
+ "VPrh4VaSAGY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic software how-to for an outdated tool.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "VUBFHrMkQLE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "One-effect background removal trick in Premiere.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "WADuXiMZxq4": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Clear science explainer that deepens understanding of a core camera setting.",
+  "tags": [
+   "white balance",
+   "colour science",
+   "chromatic adaptation",
+   "perception"
+  ],
+  "track": "cinematography",
+  "why_watch": "Explains how human chromatic adaptation differs from camera white balance and why setting white balance correctly is harder than it looks."
+ },
+ "WKAEtl0E4T8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick file-conversion fix.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "WYC75_EUixk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software list overview.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "WmEcxGghzHE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single parallax effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "WxfZkMm3wcg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short film/vlog shown without explanation of the craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "X0vnu6qbn7U": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Freeze-frame title effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "XdYEzui3Ttc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect Photoshop tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Xv_p_fzudM4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Feature demo of one software tool.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "XxXRXFFqyWg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "File format conversion how-to with no craft content.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "XyHVcEuJvBw": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Long, structured lesson covering the main tracking methods and when to use each.",
+  "tags": [
+   "motion tracking",
+   "after effects",
+   "mocha",
+   "3d camera tracker"
+  ],
+  "track": "visual effects",
+  "why_watch": "Walks through point, corner-pin, planar and 3D camera tracking in After Effects so you know which kind of track suits which shot."
+ },
+ "YCZ3MqXOfYQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-effect tutorial for slit scan.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "YNmSnN5YuAs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "YouTube upload quality tips, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "YQ96fLCGFRw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Tech-channel hardware video, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Ya3jOt9K1Qk": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth interview with a major screenwriter about his process.",
+  "tags": [
+   "aaron sorkin",
+   "dialogue",
+   "interview",
+   "the social network"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Aaron Sorkin talks at length about how he wrote The Social Network, giving you insight into his approach to dialogue and structure."
+ },
+ "Yk4PLxewy5I": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick speed ramp effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Z-YC1DmrqXQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Plugin-specific particle effect tutorial from a plugin store.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Z2dTgRbN-3E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Copy-a-commercial effect tutorial with step-by-step recipe and course adverts.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Z9dklBxKzVM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: same gamma-shift topic covered better by CineD's video.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ZC5Zr3NC2PY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Tape digitising hardware hack, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ZQ8VY9aWUfE": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Detailed explanation of a common colour pipeline problem and its causes.",
+  "tags": [
+   "gamma shift",
+   "quicktime",
+   "color management",
+   "delivery"
+  ],
+  "track": "colour",
+  "why_watch": "Explains why exported video colours shift between the timeline and players, so you can diagnose and manage the QuickTime gamma problem."
+ },
+ "ZVrYyX3bHI8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short one-effect recipe for the 2.5D parallax look without much deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ZdFeCaStTbw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short OBS settings tutorial for streaming software.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ZmmTA9N5ySw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick one-effect After Effects tip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ZqAyS2AMvG4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software rotoscoping how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "Zsqz_s0Br9A": {
+  "kind": "understanding",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Expert industry panel on the thinking behind documentary colour.",
+  "tags": [
+   "look development",
+   "documentary",
+   "colour science",
+   "panel"
+  ],
+  "track": "colour",
+  "why_watch": "Professional colourists and image engineers discuss how documentary looks are designed and how far grading should depart from reality."
+ },
+ "_7KFuCN8oz0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Export settings tutorial with no lasting craft understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "_7ZvRz_yaZQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: one-effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "_EJ7lA0bSzo": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth talk by a respected colourist on core grading theory.",
+  "tags": [
+   "colour management",
+   "scopes",
+   "colour spaces",
+   "grading pipeline"
+  ],
+  "track": "colour",
+  "why_watch": "Explains colour management in three levels of depth and the common misconceptions colourists hold, so you can build a sound grading pipeline."
+ },
+ "_RaYeuuslXA": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Pro colourist teaching balancing technique with reasoning.",
+  "tags": [
+   "color balance",
+   "problem footage",
+   "davinci resolve",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how a professional colourist balances difficult footage, like shots under strong coloured light, and why the methods work."
+ },
+ "_RhX2fZYK6E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single clone-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "_WJne_5qxXs": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains the tools and the reasoning behind them, not just clicks.",
+  "tags": [
+   "lumetri",
+   "color correction",
+   "premiere pro",
+   "grading basics"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what each Lumetri control actually does, so you can correct and grade footage on purpose instead of guessing."
+ },
+ "_bwfAPXlFu8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Flashy transition tricks with little underlying craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "_taWSzIaBYg": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Writer-director explains her own script revisions with concrete examples.",
+  "tags": [
+   "rewriting",
+   "drafts",
+   "the farewell",
+   "bilingual script"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Lulu Wang compares early and final drafts of The Farewell, showing how a script changes through rewriting."
+ },
+ "aJEslTo_cms": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single trick-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "aJF2sAjRsy0": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches a colour-managed VFX workflow and the reasons behind it.",
+  "tags": [
+   "aces",
+   "color management",
+   "compositing",
+   "blender"
+  ],
+  "track": "visual effects",
+  "why_watch": "Explains why log and raw footage need a managed colour workflow and how ACES lets CG elements match real camera footage."
+ },
+ "aOrAsQgJvtQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "OBS streaming audio setup for gamers, off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "acKYYwcxpGk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "About machine-learning de-pixelation, off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ak3LWX-7BMc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "YouTube compression and bitrate explainer from a gaming channel, off the craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "alkLvbWxvqU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software feature walkthrough for Fusion shapes.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ax1ML6VDXMY": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Working screenwriters explain their story decisions in depth.",
+  "tags": [
+   "franchise writing",
+   "character arcs",
+   "structure",
+   "marvel"
+  ],
+  "track": "screenwriting",
+  "why_watch": "The Marvel writers explain with film examples how they built character arcs and continuity across many connected films."
+ },
+ "ayxE2mVaW-4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick rolling credits how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "b3WkZl541rU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Novelty 3D photo effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "bAAjyNHDpyo": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional colourist explains saturation in depth.",
+  "tags": [
+   "saturation",
+   "color density",
+   "davinci resolve",
+   "film look"
+  ],
+  "track": "colour",
+  "why_watch": "Shows why the default saturation tool looks digital and how to get denser, filmic colour in Resolve."
+ },
+ "bc9HmaS1a68": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Teaches the theory and practice of film texture emulation.",
+  "tags": [
+   "film emulation",
+   "mtf",
+   "frequency separation",
+   "texture"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what the MTF curve is and why film looks soft, then shows how to recreate that texture in Resolve."
+ },
+ "brPPM05NK_0": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Deep look-development breakdown from a respected colourist.",
+  "tags": [
+   "film emulation",
+   "kodak 2383",
+   "powergrade",
+   "look development"
+  ],
+  "track": "colour",
+  "why_watch": "Rebuilds the Kodak 2383 film print LUT from scratch in Resolve, showing what a print emulation actually does to contrast and colour."
+ },
+ "c4AVwVdKTHc": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Professional colourist explains the why of colour management for beginners.",
+  "tags": [
+   "color management",
+   "davinci resolve",
+   "log",
+   "workflow"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what Resolve Color Management does and why to use it, so you can set up projects that handle log footage correctly."
+ },
+ "cM7XqjL_eCg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic tracker tool walkthrough, mostly step copying.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "cMMmWVMic1Y": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short clickbait Premiere shortcut tip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "cRT-arfdJHY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Comparison of grading monitors; mostly gear evaluation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "cWTprEe5AJg": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Pro colourist covers the why and the how of a common look.",
+  "tags": [
+   "teal and orange",
+   "look design",
+   "grading",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Explains what the teal and orange look really is, when it suits a project, and three clean ways to build it."
+ },
+ "ca6Y7ojesdk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic software crop and pan how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "d4rLvpkBlnQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Outdated technical setup guide for deinterlacing tools.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "dWAaO1cpOh4": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Teaches a core grading concept with clear reasoning.",
+  "tags": [
+   "contrast",
+   "tonal adjustments",
+   "grading",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Shows that grading is mostly contrast work and teaches how to shape tonal contrast so images gain depth."
+ },
+ "dbXDJe01-3o": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Trendy transition effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "djFymNOGMA4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single clone-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "dkmRv6os6GI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software button walkthrough for Unreal Composure.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "eDapOB6cyN0": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches the maths and reasoning behind a core grading control.",
+  "tags": [
+   "saturation",
+   "davinci resolve",
+   "luminance",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Explains how saturation is calculated in Resolve, so you can use it deliberately rather than just pushing a slider."
+ },
+ "eO0Di-Iczuo": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Well-researched video essay explaining a landmark VFX technique and why it worked.",
+  "tags": [
+   "stop motion",
+   "compositing",
+   "vfx history",
+   "harryhausen"
+  ],
+  "track": "visual effects",
+  "why_watch": "Explains how Ray Harryhausen combined stop-motion with live action through rear projection and split mattes, giving the historical roots of modern compositing."
+ },
+ "eRfXcWT_oFs": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Major screenwriter's lecture on the craft and philosophy of writing.",
+  "tags": [
+   "screenwriting",
+   "lecture",
+   "voice",
+   "storytelling"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Charlie Kaufman talks about writing honestly and personally, challenging formula-driven screenwriting."
+ },
+ "eS0VZ-NkSjs": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Colourist explains the reasoning behind correct grading practice.",
+  "tags": [
+   "log footage",
+   "colour management",
+   "grading mistakes",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Explains a common mistake in how log footage is graded online and the correct colour-managed approach."
+ },
+ "eXe458D3Kow": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single tool how-to for noise reduction.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "esP3HWXwKm4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Music visualiser effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "evjh34J5yZw": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Widely recommended lesson on the components of a film look.",
+  "tags": [
+   "film emulation",
+   "halation",
+   "grain",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Builds a film emulation grade step by step, including halation and grain, so you understand what makes footage feel like film."
+ },
+ "eyH-a964kAs": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains a fundamental editing technique with film examples.",
+  "tags": [
+   "j cut",
+   "l cut",
+   "sound editing",
+   "transitions"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how editors lead or trail sound across a cut to make scenes flow, so you see why J and L cuts feel seamless."
+ },
+ "f6EsPs9QPbY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Social media effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "f6r6UX5gWsw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick one-transition effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "fOQ7VA7nwxM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Tutorial promoting a subtitle plugin; no craft depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "fOi5P1qxrM4": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Respected in-depth motion graphics lesson.",
+  "tags": [
+   "kinetic typography",
+   "motion graphics",
+   "after effects",
+   "animation"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches kinetic typography animation in After Effects, including timing and camera moves that make type feel alive."
+ },
+ "fmJ74774RO8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Entertainment-style competition video with sponsor focus rather than a roto lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ftl33M9rOjY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Computer hardware setup, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "g7cQK8jFPzo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Hardware benchmark video.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "g8ecJNJsnn8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software troubleshooting tip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "gF-f25dRbo8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Screen-recording utility script, off the craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "gRTbAOmL94Q": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Concrete screenwriting lesson from a professional writer.",
+  "tags": [
+   "scene writing",
+   "rewriting",
+   "tension",
+   "screenwriting"
+  ],
+  "track": "screenwriting",
+  "why_watch": "A working screenwriter rewrites a scene opening live to show how entering late creates tension and impact."
+ },
+ "gV5vlD6Psv0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick glitch effect recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "gjN500LQqek": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Copy-cat recreation of a music video effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "h9MrEaELl2M": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software interface walkthrough rather than craft teaching.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "h9j89L8eQQk": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Concise explainer of bit depth and compression limits relevant to grading and delivery.",
+  "tags": [
+   "bit depth",
+   "compression",
+   "banding",
+   "dark scenes"
+  ],
+  "track": "colour",
+  "why_watch": "Explains why dark scenes turn blocky online because of 8-bit colour and compression, so you can light, grade and export dark scenes with that in mind."
+ },
+ "hEgsIV98ZmU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Video essay teaching concrete principles of writing dialogue.",
+  "tags": [
+   "dialogue",
+   "subtext",
+   "on the nose",
+   "character voice"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Breaks great dialogue into subtext, purpose and realism using film examples, so you can spot and fix on-the-nose lines in your own scripts."
+ },
+ "hO-tjy94WVQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Motion graphics style recipe in After Effects; not filmmaking craft depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "hV7ixU2AmLE": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Clear technical explanation of exposure decisions and why they matter.",
+  "tags": [
+   "exposure",
+   "ettr",
+   "raw vs prores",
+   "dynamic range"
+  ],
+  "track": "cinematography",
+  "why_watch": "Explains exposing to the right versus middle grey, what highlight recovery does, and how codec choice affects image quality."
+ },
+ "hbNj3ULAlvE": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Hands-on demo of a core VFX technique that recommenders cite for its method.",
+  "tags": [
+   "rotoscoping",
+   "planar tracking",
+   "mocha",
+   "after effects"
+  ],
+  "track": "visual effects",
+  "why_watch": "Demonstrates planar tracking combined with rotoscoping in Mocha, so you can cut roto time by letting tracks drive your shapes."
+ },
+ "hgVqUATQSMg": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Practical, well-explained colour management lesson from an expert.",
+  "tags": [
+   "color management",
+   "davinci resolve",
+   "camera color space",
+   "setup"
+  ],
+  "track": "colour",
+  "why_watch": "Gives a clear method for setting up colour management in Resolve correctly for your camera, so your grades start from a sound base."
+ },
+ "iECU_A2ocUA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software project transfer how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iFtt1rsm_Tg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Gaming channel's workflow for Let's Play videos; off-topic.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iJimO9Oftqo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Motion graphics effect recipe, not filmmaking depth.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iLd-5x5KhyA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single animation effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iSRDYfg2guk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Brief gaming-oriented audio fix, shallow.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "idgFCsnxa5U": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Covers keying fundamentals like edges and spill, not just one button.",
+  "tags": [
+   "keying",
+   "green screen",
+   "spill suppression",
+   "after effects"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches how to pull a clean key, keep hair detail and suppress green spill, so your composites hold up."
+ },
+ "ijTlM3L3L44": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic blur-tracking how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iqMTmfVbcaE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Meme-style effect recipe, shallow.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "iuQ7FWQeH9E": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short node-recipe film look with download plug.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "izhQpZynjtU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Stabilisation tool walkthrough.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jMuEFVW9S-w": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic Vegas audio feature tour.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jT5evXGylEc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Step-by-step recipe for one transition effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jVkLVRt6c1U": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Design-industry talk on getting paid; not about filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jX45Yi1spY4": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Thorough talk teaching the reasoning behind scope-based colour correction.",
+  "tags": [
+   "scopes",
+   "colour correction",
+   "waveform",
+   "vectorscope"
+  ],
+  "track": "colour",
+  "why_watch": "Explains how to read waveform and vectorscope so you can correct colour by measurement instead of trusting your eyes or monitor."
+ },
+ "jgYg0LfFUI4": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Walks through a real edit explaining how and why sound is layered.",
+  "tags": [
+   "sound design",
+   "b-roll",
+   "layering",
+   "music editing"
+  ],
+  "track": "sound",
+  "why_watch": "Shows how layering sound effects and editing music under b-roll makes simple footage feel immersive."
+ },
+ "jo0YcNRlrNA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Official in-depth training on grading fundamentals and why they matter.",
+  "tags": [
+   "color grading",
+   "scopes",
+   "davinci resolve",
+   "secondaries"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches primary and secondary grading, reading scopes and balancing shots, so you can make informed colour decisions in Resolve."
+ },
+ "josO1SIKzaw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Step-by-step effect recipe for a VHS look.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jpL2nDAKuuI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Imprecise calibration hack, not a sound technique.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jrmmJK9QwPo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick look-preset tutorial with shop plug.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "jvv_YLNgXX0": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Comprehensive lesson covering the why, when and how of spectral audio editing.",
+  "tags": [
+   "spectral editing",
+   "audio repair",
+   "denoise",
+   "audition"
+  ],
+  "track": "sound",
+  "why_watch": "Teaches when and why to use the spectral frequency display to find and remove noise and problem sounds in dialogue."
+ },
+ "k3Q7MSUjMLQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short how-to for copying one trendy transition.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "k9onhTx7Y-M": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Recipe for a stylised distortion effect.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "kHpXle4NqWI": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth video essay on an artist's evolving craft and sensibility.",
+  "tags": [
+   "animation",
+   "comedy",
+   "character",
+   "every frame a painting"
+  ],
+  "track": "film analysis",
+  "why_watch": "Traces how Chuck Jones refined his characters and the rules of their world, showing how constraints sharpen comedy and storytelling."
+ },
+ "kPT6m-SThA0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single-effect tutorial tied to a product promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "kdTMRQP_V7E": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional colourist explains a structured grading approach.",
+  "tags": [
+   "node tree",
+   "davinci resolve",
+   "consistency",
+   "broadcast grading"
+  ],
+  "track": "colour",
+  "why_watch": "Walks through a broadcast colourist's node tree and the purpose of each node, so you can grade consistently across cameras."
+ },
+ "kmFmyXWaQHM": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Brief, dated button walkthrough of a software feature.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "kmfjITxh1sg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic tool walkthrough without deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "kv3DcXIUaRw": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Substantive lecture by a major screenwriter on his craft.",
+  "tags": [
+   "screenwriting",
+   "bafta lecture",
+   "creativity",
+   "original screenplay"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Tony Gilroy explains how he generates and pushes original story ideas, giving you a working writer's view of creativity under pressure."
+ },
+ "kzpt05IdGns": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software promo tutorial for one tool.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "l3rOObH74TE": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional walkthrough of shot matching, a core grading skill.",
+  "tags": [
+   "shot matching",
+   "balancing",
+   "nodes",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "A broadcast colourist shows his node setup and method for balancing and matching shots across a scene, so you can make cuts feel continuous."
+ },
+ "l5-tc_aUOSY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Template-style motion graphics effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "l9gBczOFn-s": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick single-effect trick.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "lCwLkdscYVI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Text animation effect tutorial with product promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "lY8Ol2n4o4A": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Practical VFX workflow lesson from a respected indie filmmaker.",
+  "tags": [
+   "motion tracking",
+   "blender",
+   "compositing",
+   "indie vfx"
+  ],
+  "track": "visual effects",
+  "why_watch": "Shows how to camera-track live footage in Blender and replace a real room with a digital environment on an indie budget."
+ },
+ "mBPu8NrKhJI": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Top writers discuss their craft in depth.",
+  "tags": [
+   "tv writing",
+   "dialogue",
+   "screenwriters",
+   "pacing"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Leading British TV writers explain how they started and how they approach dialogue, pacing and writing a show."
+ },
+ "mDQv9JYqKgg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short novelty effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "mF8lyTyPkHE": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Professional colourist explaining the reasoning behind his grading system.",
+  "tags": [
+   "node tree",
+   "colour workflow",
+   "davinci resolve",
+   "cullen kelly"
+  ],
+  "track": "colour",
+  "why_watch": "Explains how a professional colourist structures a node tree and grading workflow, and why each stage sits where it does."
+ },
+ "miMFE95G0kU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Overruled on review: hardware question.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "mj5IV23g-fE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short rant clip, not a craft lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "mjYjFEp9Yx0": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear history explaining why a core technical standard exists.",
+  "tags": [
+   "frame rate",
+   "film history",
+   "24fps",
+   "broadcast"
+  ],
+  "track": "cinematography",
+  "why_watch": "Explains how 24 fps and broadcast frame rates came about, so you understand why your camera offers the settings it does."
+ },
+ "mzqDiSr4jY4": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Lessons from the Screenplay analysis of why a film's writing works.",
+  "tags": [
+   "comedy",
+   "character arc",
+   "edgar wright",
+   "structure"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Shows how Shaun of the Dead builds its comedy on character arcs rather than gags, so you learn to ground jokes in who your characters are."
+ },
+ "n7lXiPCHaHI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick button-level how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "n9eVnr2grWQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very basic keyframe walkthrough from a non-specialist channel.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "nYuQU0ORmws": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic single-tool tracking tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "nZeWOAliA6Y": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Substantive talk on how indie filmmaking and producing actually work.",
+  "tags": [
+   "independent film",
+   "micro-budget",
+   "career",
+   "distribution"
+  ],
+  "track": "producing",
+  "why_watch": "Mark Duplass explains how independent filmmakers can make micro-budget films and build a career without waiting for permission."
+ },
+ "nZyopLhG3nk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Simple effect tutorial without deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "niMcUQ0Bkxg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single transition effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "oF0tfqIx4cc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Flashy transition recipes.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "p3Jb3UPAw-w": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Thorough, widely recommended guide to mixing frame rates.",
+  "tags": [
+   "frame rates",
+   "stutter",
+   "frame sampling",
+   "timelines"
+  ],
+  "track": "editing",
+  "why_watch": "Explains how frames are sampled when footage and timeline frame rates differ, so you can avoid stutter and choose the right conversion."
+ },
+ "p7Pdk8euHqk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short basic tracking how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "pUU00qGJvbc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software-feature hack.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "pV-M6FW5BsI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short basic button walkthrough.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "pdd9BytJ5ow": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Free preset pack promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "pitDwJfx6LI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short basic software how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "pla_pd1uatg": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Behind-the-scenes look explaining a turning point in colour grading.",
+  "tags": [
+   "digital intermediate",
+   "roger deakins",
+   "colour history",
+   "coen brothers"
+  ],
+  "track": "colour",
+  "why_watch": "Shows how O Brother, Where Art Thou became the first fully digitally graded feature and why that changed how films are coloured."
+ },
+ "ptJuI1XovaU": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth guide to exposure tools and picture profiles.",
+  "tags": [
+   "exposure",
+   "log",
+   "false color",
+   "waveform",
+   "noise"
+  ],
+  "track": "cinematography",
+  "why_watch": "Teaches how to expose log and HLG footage with false colour, waveforms and zebras so your images come out clean with low noise."
+ },
+ "q2lzMKkq_cg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "q7dsEtp4I8g": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional colourist teaching look design principles.",
+  "tags": [
+   "look design",
+   "hue",
+   "colour density",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to shape a look's colour palette with hue rotations and density, and why those choices make an image feel cinematic."
+ },
+ "qAVfIQ2G7Io": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear explanation of frame-rate interactions with examples.",
+  "tags": [
+   "frame rates",
+   "timelines",
+   "motion cadence",
+   "panning"
+  ],
+  "track": "editing",
+  "why_watch": "Compares what happens when 24, 30 and 60 fps footage meet on different timelines, so you can plan shooting and editing frame rates."
+ },
+ "qDHnCFMZ9HA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Comprehensive beginner course from an experienced Resolve teacher.",
+  "tags": [
+   "davinci resolve",
+   "full course",
+   "editing basics",
+   "post production"
+  ],
+  "track": "editing",
+  "why_watch": "Takes you through every page of DaVinci Resolve with project media, so you can edit, grade, mix and deliver a project yourself."
+ },
+ "qPNWgaZKplk": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Story-structure analysis of a film explaining why its emotional moments work.",
+  "tags": [
+   "setup and payoff",
+   "structure",
+   "two-act",
+   "tone"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Shows how Life Is Beautiful uses setup and payoff to tie a comic first act to a tragic second act, so you can plant and pay off details in your own scripts."
+ },
+ "qbGQBT2Vwvc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Brief general-tech explainer, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "qg1-Q3Zobwc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Recreating one montage effect, with template upsell.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "qpph9lvoEVU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short trendy effect clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "r5MZN0MdlY8": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth lesson on a colour science concept and how to apply it.",
+  "tags": [
+   "saturation",
+   "film emulation",
+   "colour density",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Explains the difference between additive and subtractive saturation and how to use it to get a film-like density in your grades."
+ },
+ "r6Rp-uo6HmI": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Clear explainer of video compression that editors need to understand delivery.",
+  "tags": [
+   "compression",
+   "bitrate",
+   "delivery",
+   "codecs"
+  ],
+  "track": "editing",
+  "why_watch": "Explains how interframe compression and bitrate work, so you understand why busy footage like confetti falls apart after upload and how to plan exports."
+ },
+ "r7zI7MYSY_0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Computer hardware and storage setup, not craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "rMSsw4CZvKg": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Experimental clip shown without explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "rVpABCxiDaU": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Thorough explainer on the technical history of film and video formats.",
+  "tags": [
+   "film",
+   "resolution",
+   "video history",
+   "formats"
+  ],
+  "track": "cinematography",
+  "why_watch": "Explains why material shot on film holds far more detail than video of its era, giving you a real sense of film versus tape resolution."
+ },
+ "rX-Xmr-v57k": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick software masking how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "reSXGxkyr0k": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Plugin launch and effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "rn5oK68Bn4c": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single object removal steps.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "rrMlsTp4nQw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Step-by-step recreation of one title effect without broader understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "sL_hWR60LaA": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Long, thorough beginner lesson on core grading tools and workflow.",
+  "tags": [
+   "qualifiers",
+   "power windows",
+   "nodes",
+   "davinci resolve"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches balancing shots and using qualifiers, power windows and parallel nodes to isolate and grade parts of an image."
+ },
+ "sU4kw8fl-U4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick button-steps green screen removal clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "sVBpfvuQNSA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single novelty particle effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "s_oz22Ro7gk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Off-topic: ripping streaming shows to Blu-ray.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "sd-r3n0X8n0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short one-effect camera shake recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "seP6Yqx4BaY": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Complete course that builds a real editing skill.",
+  "tags": [
+   "premiere pro",
+   "editing basics",
+   "full course",
+   "workflow"
+  ],
+  "track": "editing",
+  "why_watch": "A full, chaptered Premiere Pro course that takes you from project setup through editing, audio, colour and export."
+ },
+ "sn_TDa9zY1c": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Outdated VHS digitising guide, off the filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "srSUlu-OfVU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Academic vision-science lecture, not filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "t3bzldhj9r4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "One-effect VHS look tutorial and software promo.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "t5T57NMn1PQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Social media hyperlapse trick, little lasting craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "t61b6Nk-YPw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick fix with a downloadable LUT, not a lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tBZmONiecyA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Quick glitch effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tO-p27F4WTI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software-specific speed ramp effect steps.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tQ5wqg10x_I": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short motion graphics button tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tYytVzbPky8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Outdated single-effect datamosh tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tc0r6nfcw6Q": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "OBS streaming feature and product promo.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tk-n7IlrXI4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Home tape digitising guide, outside filmmaking craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tl7Rqj5SUPA": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Recreating one kinetic text ad with Keynote; novelty how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "tq_KOmXyVDo": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Explains a complete creative workflow from a working filmmaker.",
+  "tags": [
+   "rotoscoping",
+   "ebsynth",
+   "animation",
+   "workflow"
+  ],
+  "track": "visual effects",
+  "why_watch": "Walks through Joel Haver's whole rotoscope-style animation workflow with EbSynth, so you can turn live footage into painted animation yourself."
+ },
+ "u5JBlwlnJX0": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Video essay explaining the purpose behind a camera technique.",
+  "tags": [
+   "dolly zoom",
+   "camera movement",
+   "lenses",
+   "video essay"
+  ],
+  "track": "cinematography",
+  "why_watch": "Shows what the dolly zoom does emotionally in famous films and what it teaches about lenses and camera movement."
+ },
+ "uCvT80ahSvk": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Long, well-researched deep dive into camera science.",
+  "tags": [
+   "dynamic range",
+   "sensors",
+   "exposure",
+   "log"
+  ],
+  "track": "cinematography",
+  "why_watch": "Explains what dynamic range really is, how sensors and log profiles capture it, and which common beliefs about it are wrong, so you can judge exposure and camera choices properly."
+ },
+ "uFTxVRLthkc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Copy-a-YouTuber subtitle style tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "uFk0mgljtns": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Brief, high-level channel making-of rather than a lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "uPNBdDNZbYk": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Behind-the-scenes explanation of a landmark VFX technique.",
+  "tags": [
+   "bullet time",
+   "the matrix",
+   "camera array",
+   "behind the scenes"
+  ],
+  "track": "visual effects",
+  "why_watch": "Shows how The Matrix's bullet time was planned and shot with a camera array and interpolation, so you understand how a landmark effect was built."
+ },
+ "u_vofn1PIb0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Transcode speed tip and software comparison.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "udcQowd7_wY": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Short but teaches a real grading technique for a common problem.",
+  "tags": [
+   "keyframing",
+   "davinci resolve",
+   "exposure shifts",
+   "grading"
+  ],
+  "track": "colour",
+  "why_watch": "Teaches how to keyframe a grade so a long shot stays consistent while the light changes during the take."
+ },
+ "usJ1NJESpxQ": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Mainly a promo for the creator's paid DCTL.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "uuElgfInFvw": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software render speed benchmark.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "uvRwDaC1pHo": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "One-effect VHS look recipe.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vC01CNmhusU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Vendor product tutorial for an upscaling app.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vMCq6Fd-Zas": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Basic software interface walkthrough without deeper craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vSX-DROZuzY": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Widely praised talk on the fundamentals of story from a top screenwriter.",
+  "tags": [
+   "story",
+   "theme",
+   "character arc",
+   "craig mazin"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Craig Mazin explains story as a character's change around a central theme, so you can build scripts with a clear dramatic argument."
+ },
+ "vVziWi0vQkc": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software overview, not a craft lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vdKap1z_9L4": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Substantial talk by a major screenwriter, valued by recommenders.",
+  "tags": [
+   "shane black",
+   "screenwriting",
+   "interview",
+   "career"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Shane Black talks students through how he writes and breaks into the industry, giving insight into a working screenwriter's thinking."
+ },
+ "vdX0JkqzrAY": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Professional editor walks through a real documentary process.",
+  "tags": [
+   "documentary",
+   "story structure",
+   "organisation",
+   "timelines"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how an editor of The Square organises documentary footage by theme and character and shapes it into a three-act structure."
+ },
+ "vejdeEXnhc8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short single-effect audio trick.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vpjVgF5JDq8": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Widely cited talk on a storytelling principle.",
+  "tags": [
+   "mystery",
+   "storytelling",
+   "jj abrams",
+   "ted"
+  ],
+  "track": "screenwriting",
+  "why_watch": "J.J. Abrams explains how withholding information creates mystery and drives audience curiosity in his storytelling."
+ },
+ "vtpbc1DwbgU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software troubleshooting fix.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "vzPNCxlx4ss": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Explains the correct technical approach to log footage and why.",
+  "tags": [
+   "log",
+   "color management",
+   "color space transform",
+   "gamma"
+  ],
+  "track": "colour",
+  "why_watch": "Shows why pushing contrast and saturation is the wrong way to fix log footage and how to convert it properly with colour management."
+ },
+ "wAEMDLc6E1M": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Gaming montage effects tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "wDa_DqKQo-0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short software performance tip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "wK3JTh2jOf8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software basics walkthrough, button-level rather than craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "wMqIQcTMlA0": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "In-depth screenwriting lesson praised by recommenders.",
+  "tags": [
+   "short film",
+   "story structure",
+   "drama",
+   "writing"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Rebuilds a short film story from scratch to show how to give a short a real dramatic arc instead of a gimmick."
+ },
+ "wX9KGRHaMEY": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Clear technical explainer of codecs with practical editing implications.",
+  "tags": [
+   "codecs",
+   "compression",
+   "prores",
+   "post workflow"
+  ],
+  "track": "editing",
+  "why_watch": "Explains what video codecs, bit depth and compression actually do, so you can choose recording and editing formats that suit your footage and storage."
+ },
+ "wk1iLsYytDE": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Comprehensive, well-explained beginner course that builds a real skill.",
+  "tags": [
+   "davinci resolve",
+   "editing basics",
+   "workflow",
+   "beginner course"
+  ],
+  "track": "editing",
+  "why_watch": "A thorough hour-long course that takes you from nothing to editing, colouring and delivering a project in DaVinci Resolve."
+ },
+ "woZflhiwJ6Y": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Teaches a reusable compositing technique with explanation.",
+  "tags": [
+   "green screen",
+   "keying",
+   "compositing",
+   "after effects"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches a dependable keying method for imperfect green screens using built-in After Effects tools, and why each step cleans the matte."
+ },
+ "wpvkC1aqdn8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short logo ripple effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "x5mi55JPIQU": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Generic software beginner tour with course upsell.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "x6RHMgZl6D0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Niche upload workaround for one platform.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "xNLRSmp8pd4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single motion graphics element tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "xYgfDUnA1Ys": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short product promo for a software feature.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "xZaInjWInR0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Audio visualizer effect tutorial.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "xjFPwMSO2U0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Very short, outdated basic intro to one tool; a fuller qualifier lesson exists.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "y6Mr-4i_p5U": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Practical compositing lesson on a hard keying problem.",
+  "tags": [
+   "green screen",
+   "keying",
+   "hair",
+   "compositing"
+  ],
+  "track": "visual effects",
+  "why_watch": "Teaches how to pull a clean key around fine hair detail and why edges fail, a skill that transfers to any keyer."
+ },
+ "y7ZsAMbbKN4": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Flashy speed ramp effect tutorial with preset sales.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "yDQ27Gyml8s": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "In-depth screenwriting lecture valued enough that viewers publish notes on it.",
+  "tags": [
+   "story structure",
+   "lecture",
+   "plotting",
+   "theme"
+  ],
+  "track": "screenwriting",
+  "why_watch": "A five-hour lecture on Peter Gamble's storyweaving method for building plot, character and theme together into a coherent screenplay."
+ },
+ "yDmpzBedgLk": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "GPS telemetry overlay tool promotion; off the core craft.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "yNFFrn1WrR8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short vendor feature demo.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "yTy0ENWtKwI": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Rough basic software how-to.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "yZ9OGyhE4F8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Mostly a plugin showcase rather than a grading lesson.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "yZwSC1r6b58": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Single After Effects morph effect tutorial; copies steps without building deeper understanding.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "ymr4wyo7GcA": {
+  "kind": "craft_lesson",
+  "level": "advanced",
+  "qualifies": true,
+  "reason": "Long talk from a leading feature-film colourist on real workflow.",
+  "tags": [
+   "node structure",
+   "walter volpatto",
+   "dunkirk",
+   "professional grading"
+  ],
+  "track": "colour",
+  "why_watch": "A top Hollywood colourist explains his node structure and the colour process on Dunkirk, so you see how professionals organise a grade."
+ },
+ "yntKTUwBXHY": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Short button-level motion tracking walkthrough for titles; little depth on why tracking works.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "z0Jva59ovy8": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "One-effect VHS look recipe with plugin adverts.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "z4ovTA7ISJA": {
+  "kind": "craft_lesson",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Detailed lesson on secondary colour correction tools, including their limits and alternatives.",
+  "tags": [
+   "davinci resolve",
+   "qualifiers",
+   "secondary correction",
+   "hue curves"
+  ],
+  "track": "colour",
+  "why_watch": "Explains how HSL qualifiers isolate parts of an image in Resolve, where they break down, and when hue-versus curves are the better tool for secondary corrections."
+ },
+ "z6_Jisp69w0": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Four-minute keyframe zoom trick in Premiere; shallow one-effect clip.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "z7yqtW4Isec": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Travel montage shown without explanation.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "zF5CrPXMqjQ": {
+  "kind": "understanding",
+  "level": "intermediate",
+  "qualifies": true,
+  "reason": "Creator's own account of his writing process, recommended as a screenwriting resource.",
+  "tags": [
+   "tv writing",
+   "writers room",
+   "research",
+   "mad men"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Matthew Weiner describes how he researched and wrote Mad Men and ran its writers' room, showing how a prestige TV drama is built from the page up."
+ },
+ "ziZrLeXw6vw": {
+  "kind": "craft_lesson",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Short but genuine editing principle explained with a scene, not a software trick.",
+  "tags": [
+   "cut points",
+   "performance",
+   "eye trace",
+   "dialogue editing"
+  ],
+  "track": "editing",
+  "why_watch": "Shows how choosing cut points by watching the actors' eyes keeps the audience on emotion and thought, an idea drawn from Walter Murch."
+ },
+ "zn0pWcKpWPE": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Software effect tutorial for adding motion blur in Premiere; stock-asset promotion.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "zoM-tQOOcPw": {
+  "kind": "understanding",
+  "level": "beginner",
+  "qualifies": true,
+  "reason": "Shows a professional writer's process with explanations of her decisions.",
+  "tags": [
+   "scene writing",
+   "rewriting",
+   "subtext",
+   "process"
+  ],
+  "track": "screenwriting",
+  "why_watch": "Watches a screenwriter draft and redraft a scene while explaining her choices, so you see how subtext and revision shape a scene."
+ },
+ "ztj3JsYQ5Og": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "One-effect displacement-map trick in After Effects.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ },
+ "zyi2CXp3Ijs": {
+  "kind": null,
+  "level": null,
+  "qualifies": false,
+  "reason": "Clickbait proxy workflow tip, self-declared outdated, with product adverts.",
+  "tags": [],
+  "track": null,
+  "why_watch": null
+ }
+}

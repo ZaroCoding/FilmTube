@@ -20,3 +20,9 @@ data/raw/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Processed tables that hold Reddit usernames / comment text (re-creatable
+# with scripts/02_extract_mentions.py and the labelling run)
+data/processed/mentions_all.csv
+data/processed/label_batches/
+data/processed/label_results/

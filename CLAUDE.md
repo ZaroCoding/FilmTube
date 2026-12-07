@@ -2,9 +2,11 @@
 
 ## Goal
 
-FilmTube is a website listing **exactly 1000 must-watch YouTube videos** on
-**filmmaking, photography, cinematography and editing**, built for the
-filmmaking society at IIT Kharagpur.
+FilmTube is a website listing **at least 1000 must-watch YouTube videos** on
+**filmmaking, photography, cinematography and editing** that actually teach
+something, built for the filmmaking society at IIT Kharagpur, picked from
+Reddit recommendations and other sources together (no fixed split). Members sign in (name,
+batch nickname, passing year) and can recommend more videos after launch.
 
 It is inspired by Karpathy's HackerTube, which ranks YouTube videos recommended
 in Hacker News comments by the **number of distinct months** in which they were
@@ -14,13 +16,16 @@ that went viral in a single thread.
 The owner does not write code. Claude writes and runs everything, and explains
 results in plain language.
 
-## Source
+## Sources
 
-**Reddit posts and comments only**, via the Arctic Shift API. Each post/comment
-linking a YouTube video counts as one recommendation, dated by its timestamp.
-Subreddits: r/Filmmakers, r/cinematography, r/editors, r/photography,
-r/videography, r/AskPhotography, r/postproduction, r/VideoEditing,
-r/colorists, r/Screenwriting.
+1. **Reddit posts and comments**, via Arctic Shift. Each
+   post/comment linking a YouTube video counts as one recommendation, dated by
+   its timestamp. Subreddits: r/Filmmakers, r/cinematography, r/editors,
+   r/photography, r/videography, r/AskPhotography, r/postproduction,
+   r/VideoEditing, r/colorists, r/Screenwriting.
+2. **Other sources**, chosen with the owner in PLAN stage 3B
+   (e.g. trusted-educator channels, Stack Exchange answers, curated lists).
+3. **Members, after launch**, through the site's "recommend a video" feature.
 
 (The owner's YouTube playlist and a society Google Form were considered and
 dropped.)
@@ -81,13 +86,18 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
      total mentions). Gate: at least 2 distinct recommending authors.
    - Look up videos with the YouTube Data API (cached). Remove private,
      deleted, non-embeddable, Shorts, non-English and off-topic videos.
-   - Sonnet adds track, level, why-watch and tags to the top 3,000; the top
-     1,300 become candidates.
+   - "Does it teach?" check on transcripts, then Haiku subagents add track,
+     level, why-watch and tags (Claude reviews). Every Reddit video that
+     passes goes into `candidates_reddit.csv`.
+   - Other sources (PLAN stage 3B) go through the same filters into
+     `candidates_other.csv` (all that pass, currently 736).
 4. **Curate** → `site/src/data/videos.json` (PLAN stage 4)
-   - The owner's society reviews a sheet of candidates; a script turns the
-     finished sheet into exactly 1000 videos, checking per-track quotas. If
-     fewer are kept, report the shortfall instead of padding with weak picks.
-5. **Design, build, critique, deploy** → `site/` (PLAN stages 5-8)
+   - Selected automatically by the criteria (no society review); a script turns
+     the finished sheet into the site list: every video that passes, target
+     at least 1000, no fixed Reddit/other split. If fewer than 1000 pass,
+     report the shortfall instead of padding with weak picks.
+5. **Design, build, critique, deploy** → `site/` (PLAN stages 5-8). Member
+   accounts and recommendations live in a hosted database, never in git.
 
 ## Rules
 
