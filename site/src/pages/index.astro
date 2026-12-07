@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { ALL, TRACKS, compact } from '../lib/videos.js';
+import { card, cap } from '../lib/card.js';
+const first = ALL.slice(0, 9).map(compact);
+---
+<Base section="home">
+  <h1 class="sr-only">FilmTube</h1>
+  <div class="filters">
+    <select class="field" id="track" aria-label="Topic">
+      <option value="">All topics</option>
+      {TRACKS.map((t) => <option value={t}>{cap(t)}</option>)}
+    </select>
+    <select class="field" id="level" aria-label="Level">
+      <option value="">All levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+    <select class="field" id="sort" aria-label="Order">
+      <option value="best">Most recommended</option>
+      <option value="new">Newest</option>
+      <option value="views">Most viewed</option>
+    </select>
+  </div>
+  <p class="meta" id="count" aria-live="polite" style="margin-bottom:12px">{ALL.length} videos</p>
+  <div class="grid-feed" id="grid" set:html={first.map((v) => card(v)).join('')} />
+  <div id="more" style="height:40px"></div>
+
+  <script>
+    import { card } from '../lib/card.js';
+    import { paint } from '../lib/store.js';
+
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const controls = ['q', 'track', 'level', 'sort'];
+    const params = new URLSearchParams(location.search);
+    controls.forEach((name) => { if (params.get(name)) el(name).value = params.get(name); });
+
+    const all = await (await fetch('/videos-index.json')).json();
+    let list = all;
+    let shown = 9;
+
+    function draw(reset: boolean) {
+      const [q, track, level, sort] = controls.map((n) => el(n).value);
+      const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      list = all.filter((v) => (!track || v.track === track) && (!level || v.level === level)
+        && words.every((w) => `${v.title} ${v.channel}`.toLowerCase().includes(w)));
+      if (sort === 'new') list.sort((a, b) => b.date.localeCompare(a.date));
+      if (sort === 'views') list.sort((a, b) => (b.views || 0) - (a.views || 0));
+      if (reset) shown = 9;
+      el('count').textContent = list.length ? `${list.length} videos` : 'No videos match. Try fewer words or another topic.';
+      el('grid').innerHTML = list.slice(0, shown).map((v) => card(v)).join('');
+      paint(el('grid'));
+      const query = new URLSearchParams(controls.map((n) => [n, el(n).value]).filter(([n, value]) => value && !(n === 'sort' && value === 'best')));
+      history.replaceState({ shown }, '', query.size ? `?${query}` : '/');
+    }
+
+    // coming back from a video: show as many cards as before
+    shown = history.state?.shown || 9;
+    draw(false);
+
+    controls.forEach((name) => el(name).addEventListener('input', () => draw(true)));
+    el('q').form.addEventListener('submit', (e) => e.preventDefault());
+
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || shown >= list.length) return;
+      el('grid').insertAdjacentHTML('beforeend', list.slice(shown, shown + 9).map((v) => card(v)).join(''));
+      shown += 9;
+      history.replaceState({ shown }, '');
+      paint(el('grid'));
+    }).observe(el('more'));
+  </script>
+</Base>

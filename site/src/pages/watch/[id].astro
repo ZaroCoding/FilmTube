@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ALL, byTrack, slug } from '../../lib/videos.js';
+import { cap, thumb } from '../../lib/card.js';
+
+export const getStaticPaths = () => ALL.map((v) => ({ params: { id: v.id }, props: { v } }));
+const { v } = Astro.props;
+const list = byTrack(v.track);
+const at = list.findIndex((x) => x.id === v.id);
+const next = list.slice(at + 1, at + 9);
+const href = (x) => (x ? `/watch/${x.id}/` : undefined);
+const why = v.why_watch || v.note;
+---
+<Base title={v.title} section="lists" description={why}>
+  <div class="watch" data-video={v.id} data-next={href(list[at + 1])} data-prev={href(list[at - 1])}>
+    <article>
+      <div class="player">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={v.title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <h1 style="margin-top:14px">{v.title}</h1>
+      <p>{v.channel && `${v.channel} · `}<a class="link" href={`/lists/${slug(v.track)}/`}>{cap(v.track)}</a>{v.level && ` · ${cap(v.level)}`}</p>
+      <div class="row">
+        {[['like', '♥ Like'], ['dislike', '👎 Dislike'], ['seen', '✓ Watched'], ['later', '＋ Watch later']].map(([act, label]) => (
+          <button type="button" class="btn" data-act={act} data-id={v.id} aria-pressed="false">{label}</button>
+        ))}      </div>
+
+      <h2>Why it's here</h2>
+      <p class="serif">{why}</p>
+      {v.tags.map((t) => <span class="tag">{t}</span>)}
+      {v.recommendations.map((r) => (
+        <p class="meta" style="margin-top:8px">
+          <b class="text-bright">{r.source}</b>: {r.evidence}
+          {r.links.slice(0, 3).map((url, i) => <> · <a class="link" href={url} target="_blank" rel="noopener">link {i + 1}</a></>)}
+        </p>
+      ))}
+    </article>
+
+    <aside>
+      <h2 style="margin-top:0">Up next in {cap(v.track)}</h2>
+      {next.map((x) => (
+        <a class="next" href={href(x)}>
+          <span class="thumb"><img src={thumb(x.id)} alt="" loading="lazy" /></span>
+          <span><h3>{x.title}</h3><span class="meta">{x.channel}</span></span>
+        </a>
+      ))}
+      {!next.length && <p>End of this list.</p>}
+    </aside>
+  </div>
+  <script>
+    import { visited } from '../../lib/store.js';
+    visited(document.querySelector<HTMLElement>('[data-video]').dataset.video);
+  </script>
+</Base>

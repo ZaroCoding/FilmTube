@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FilmTube</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14181c;--panel:#1f252c;--raise:#2c3440;--line:#303840;--text:#9ab;--bright:#fff;--green:#00c030;--orange:#ff8000;--blue:#40bcf4}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:400 14px/1.5 'Figtree',sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--raise);border:0;border-radius:4px;padding:8px 14px;color:#cde}
+button:hover{color:var(--bright)}
+button.go{background:#00a52a;color:#fff;font-weight:700}
+button.on{background:var(--green);color:#06210d;font-weight:700}
+button.on.bad{background:var(--orange);color:#241200}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,select,textarea{background:var(--raise);border:1px solid transparent;border-radius:4px;padding:9px 12px;color:var(--bright);width:100%}
+h1,h2,h3{color:var(--bright);line-height:1.25}
+h1{font-size:24px;font-weight:800}
+h2{font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:6px;margin:30px 0 14px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:800;color:var(--bright);letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--green)}
+header input{max-width:520px;border-radius:30px;margin:0 auto}
+.shell{display:grid;grid-template-columns:150px minmax(0,1fr);max-width:1280px;margin:0 auto}
+aside{position:sticky;top:58px;align-self:start;padding:18px 10px;display:grid;gap:2px}
+aside a,aside button{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:6px;font-weight:500;background:none;text-align:left}
+aside a[aria-current]{background:var(--raise);color:var(--bright)}
+main{padding:20px 20px 80px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}
+.home{max-width:max(760px,calc((100vh - 460px)*1.78 + 32px));margin:0 auto;row-gap:20px}
+.card{min-width:0}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:var(--panel)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;inset:0;border:1px solid #fff3;border-radius:5px}
+.thumb:hover::after{border:3px solid var(--green)}
+.time{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-size:11px;padding:1px 5px;border-radius:3px;z-index:1}
+.acts{display:flex;gap:4px;margin-top:6px}
+.acts button{padding:3px 9px;font-size:12px;background:var(--panel)}
+.acts button.on{background:var(--green)}
+.card h3{font-size:14px;font-weight:700;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wall h3{font-size:13px}
+.meta{font-size:12px}
+.rank{text-align:center;color:var(--bright);font-size:13px;margin-top:4px}
+.seen .thumb img{opacity:.35}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.player{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.player iframe{width:100%;height:100%;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.serif{font-family:'Source Serif 4',serif;font-size:16px;color:#bcd}
+.box{background:var(--panel);border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.note{border-left:3px solid var(--orange)}
+.who{color:var(--bright);font-weight:700}
+.next{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;margin-bottom:12px}
+.next h3{font-size:13px}
+form{display:flex;gap:8px;margin-bottom:12px}
+form button{white-space:nowrap}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.stack{display:flex;margin-bottom:8px}
+.stack img{width:40%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid #000;box-shadow:4px 0 10px #0009}
+.stack img+img{margin-left:-10%}
+.bar{height:5px;background:var(--raise);border-radius:3px;max-width:360px;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+.pending{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+.hint{font-size:12px;opacity:.8;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--bright);color:#111;padding:10px 18px;border-radius:30px;font-weight:700;z-index:9;max-width:90vw}
+@media(max-width:1000px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.watch{grid-template-columns:1fr}}
+@media(max-width:700px){
+ header{padding:10px 14px;gap:10px}
+ .shell{grid-template-columns:1fr}
+ aside{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:6;display:flex;overflow-x:auto;background:var(--panel);padding:6px}
+ aside a,aside button{white-space:nowrap;font-size:12px;padding:8px 10px}
+ main{padding:14px 14px 90px}
+ .grid,.lists{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pending{grid-template-columns:1fr}
+ #toast{bottom:70px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Film<span>Tube</span></a>
+  <input id="q" type="search" placeholder="Search videos or channels   ( / )" aria-label="Search">
+  <a href="#signin">Sign in</a>
+</header>
+<div class="shell">
+  <aside>
+    <a href="#home">Home</a><a href="#lists">Lists</a><a href="#vote">Vote</a>
+    <a href="#liked">Liked</a><a href="#later">Watch later</a><a href="#history">History</a>
+    <button data-act="surprise">Surprise me</button>
+  </aside>
+  <main id="app"></main>
+</div>
+<div id="toast" hidden></div>
+
+<script src="full.js"></script>
+<script>
+// Clickable mockup: everything you do is kept only until the page is reloaded.
+const V = window.VIDEOS, byId = new Map(V.map((v) => [v.id, v]));
+const ME = "You (preview)";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const each = (list, fn) => list.map(fn).join("");
+const img = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const TRACKS = [...new Set(V.map((v) => v.track))].sort();
+const state = { like: new Set(), dislike: new Set(), later: new Set(), seen: new Set(), history: [], removal: {}, hidden: new Set(), comments: {}, notes: {} };
+const filter = { track: "", level: "", sort: "best" };
+const live = () => V.filter((v) => !state.hidden.has(v.id));
+
+const memberLists = [
+  { key: "m1", name: "Watch before your first film", by: "Sample member", ids: V.filter((v) => v.level === "beginner").slice(0, 10).map((v) => v.id) },
+  { key: "m2", name: "Learn to see light", by: "Sample member", ids: V.filter((v) => v.track === "lighting").slice(0, 8).map((v) => v.id) },
+];
+const allLists = () => [
+  ...TRACKS.map((t) => ({ key: "t-" + t.replace(/ /g, "-"), name: cap(t), ids: live().filter((v) => v.track === t).map((v) => v.id) })),
+  ...memberLists,
+];
+const pending = [
+  { id: "aqz-KE-bpKQ", title: "Sample suggestion (not a real nomination)", by: "Sample member", why: "Placeholder text: what the member says it teaches.", yes: new Set(["a", "b", "c", "d"]) },
+];
+
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.hidden = false;
+  clearTimeout(t.timer); t.timer = setTimeout(() => (t.hidden = true), 2600);
+}
+const btn = (act, id, label, on, extra = "") => `<button data-act="${act}" data-id="${id}" aria-pressed="${on}" class="${on ? "on" : ""} ${extra}">${label}</button>`;
+
+function card(v, { rank, list, meta = true } = {}) {
+  const href = `#watch/${v.id}${list ? "/" + list : ""}`;
+  return `<div class="card ${state.seen.has(v.id) ? "seen" : ""}">
+    <a class="thumb" href="${href}" aria-label="Play ${esc(v.title)}"><img src="${img(v.id)}" alt="" loading="lazy">${meta ? `<span class="time">${v.min} min</span>` : ""}</a>
+    <div class="acts">${btn("seen", v.id, "✓", state.seen.has(v.id))}${btn("like", v.id, "♥", state.like.has(v.id))}${btn("later", v.id, "＋ later", state.later.has(v.id))}</div>
+    <a href="${href}"><h3>${esc(v.title)}</h3></a>
+    ${meta ? `<div class="meta">${esc(v.channel)} · ${cap(v.track)}</div>` : ""}
+    ${rank ? `<div class="rank">${rank}</div>` : ""}</div>`;
+}
+
+const select = (name, options) => `<select data-filter="${name}" aria-label="${name}">${each(options, ([val, label]) => `<option value="${val}" ${filter[name] === val ? "selected" : ""}>${label}</option>`)}</select>`;
+const filters = () => `<div class="filters">
+  ${select("track", [["", "All topics"], ...TRACKS.map((t) => [t, cap(t)])])}
+  ${select("level", [["", "All levels"], ["beginner", "Beginner"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]])}
+  ${select("sort", [["best", "Most recommended"], ["new", "Newest"], ["views", "Most viewed"]])}</div>`;
+
+function results() {
+  const q = $("#q").value.trim().toLowerCase();
+  const out = live().filter((v) => (!filter.track || v.track === filter.track) && (!filter.level || v.level === filter.level) && (!q || (v.title + " " + v.channel).toLowerCase().includes(q)));
+  if (filter.sort === "new") out.sort((a, b) => b.date.localeCompare(a.date));
+  if (filter.sort === "views") out.sort((a, b) => (b.views || 0) - (a.views || 0));
+  return out;
+}
+
+let watcher, shown = 9;
+function feed() {
+  const list = results();
+  $("#app").innerHTML = `${filters()}<p class="meta" style="margin-bottom:12px">${list.length} videos</p><div class="grid home" id="grid">${each(list.slice(0, shown), (v) => card(v))}</div><div id="more" style="height:40px"></div>`;
+  watcher = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || shown >= list.length) return;
+    $("#grid").insertAdjacentHTML("beforeend", each(list.slice(shown, shown + 9), (v) => card(v)));
+    shown += 9;
+  }, { rootMargin: "0px" });
+  watcher.observe($("#more"));
+}
+
+function listsPage() {
+  const tile = (l) => `<a href="#list/${l.key}"><div class="stack">${each(l.ids.slice(0, 3), (id) => `<img src="${img(id)}" alt="" loading="lazy">`)}</div><h3>${esc(l.name)}</h3><div class="meta">${l.ids.length} videos · ${l.ids.filter((id) => state.seen.has(id)).length} watched${l.by ? " · by " + esc(l.by) : ""}</div></a>`;
+  $("#app").innerHTML = `<h1>Lists</h1><h2>By topic</h2><div class="lists">${each(allLists().filter((l) => !l.by), tile)}</div>
+    <h2>Made by members</h2><form data-form="newlist"><input name="text" required maxlength="60" placeholder="Name a new list, e.g. Learn the craft" aria-label="New list name"><button class="go">Create list</button></form>
+    <div class="lists">${each(allLists().filter((l) => l.by), tile)}</div>`;
+}
+
+function wall(title, ids, { list, sub = "" } = {}) {
+  const vids = ids.map((id) => byId.get(id)).filter((v) => v && !state.hidden.has(v.id));
+  const done = vids.filter((v) => state.seen.has(v.id)).length;
+  $("#app").innerHTML = `<h1>${esc(title)}</h1>${sub}<div class="bar"><i style="width:${vids.length ? (100 * done) / vids.length : 0}%"></i></div><p class="meta" style="margin-bottom:18px">${done} of ${vids.length} watched</p>
+    ${vids.length ? `<div class="wall">${each(vids, (v, i) => card(v, { list, rank: i + 1, meta: false }))}</div>` : "<p>Nothing here yet. Use the buttons under any thumbnail, or “Add to list” on a video.</p>"}`;
+}
+
+function watchPage(id, listKey) {
+  const v = byId.get(id);
+  if (!v) return (location.hash = "home");
+  state.history = [id, ...state.history.filter((x) => x !== id)];
+  const list = allLists().find((l) => l.key === listKey) || allLists().find((l) => l.key === "t-" + v.track.replace(/ /g, "-"));
+  const at = list.ids.indexOf(id);
+  const next = list.ids.slice(at + 1, at + 9);
+  $("#app").innerHTML = `<div class="watch"><div>
+    <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <h1 style="margin-top:14px">${esc(v.title)}</h1><p>${esc(v.channel)} · ${cap(v.track)}${v.level ? " · " + cap(v.level) : ""}</p>
+    <div id="actions"></div>
+    <h2>Why it's here</h2><p class="serif">${esc(v.why)}</p>
+    ${each(v.recs, ([source, evidence, links]) => `<p class="meta" style="margin-top:8px"><b class="who">${esc(source)}</b>: ${esc(evidence)} ${each(links, (u, i) => ` · <a style="color:var(--blue)" href="${esc(u)}" target="_blank" rel="noopener">link ${i + 1}</a>`)}</p>`)}
+    <h2>Notes from members: why you should watch</h2><div id="notes"></div>
+    <form data-form="note" data-id="${id}"><input name="text" required maxlength="200" placeholder="Encourage others to watch this…" aria-label="Your note"><button class="go">Add note</button></form>
+    <h2>Comments</h2><form data-form="comment" data-id="${id}"><input name="text" required maxlength="1000" placeholder="Add a comment…" aria-label="Your comment"><button class="go">Post</button></form><div id="comments"></div>
+  </div>
+  <div><h2 style="margin-top:0">Up next in ${esc(list.name)}</h2>${each(next, (n) => { const x = byId.get(n); return `<a class="next" href="#watch/${n}/${list.key}"><span class="thumb"><img src="${img(n)}" alt="" loading="lazy"></span><span><h3>${esc(x.title)}</h3><span class="meta">${esc(x.channel)}</span></span></a>`; }) || "<p>End of this list.</p>"}</div></div>`;
+  refreshWatch(id);
+}
+
+// Only the parts under the player are redrawn, so the video keeps playing.
+function refreshWatch(id) {
+  const asked = state.removal[id];
+  $("#actions").innerHTML = `<div class="row">${btn("like", id, "♥ Like", state.like.has(id))}${btn("dislike", id, "👎 Dislike", state.dislike.has(id), "bad")}${btn("seen", id, "✓ Watched", state.seen.has(id))}${btn("later", id, "＋ Watch later", state.later.has(id))}
+    <select data-add="${id}" style="width:auto" aria-label="Add to list"><option value="">Add to list…</option>${each(memberLists, (l) => `<option value="${l.key}">${esc(l.name)}</option>`)}</select>
+    ${btn("remove", id, asked ? `Removal asked: ${asked} of 5` : "Ask to remove", !!asked, "bad")}</div>`;
+  const say = (items, cls, empty) => each(items || [], (c) => `<div class="box ${cls}"><span class="who">${ME}</span><p class="serif">${esc(c)}</p></div>`) || `<p class="hint" style="margin:0 0 10px">${empty}</p>`;
+  $("#notes").innerHTML = say(state.notes[id], "note", "No notes yet. Be the first.");
+  $("#comments").innerHTML = say(state.comments[id], "", "No comments yet.");
+}
+
+function votePage() {
+  $("#app").innerHTML = `<h1>Recommend a video</h1><p style="margin:6px 0 12px">Paste a YouTube link. When 5 other members vote yes, it joins FilmTube.</p>
+    <form data-form="suggest" style="flex-wrap:wrap"><input name="link" required placeholder="https://youtu.be/…" aria-label="YouTube link" style="flex:2 1 260px;width:auto"><input name="text" maxlength="200" placeholder="What does it teach? (optional)" aria-label="What it teaches" style="flex:3 1 260px;width:auto"><button class="go">Suggest</button></form>
+    <h2>Waiting for votes</h2>${each(pending, (p) => `<div class="box pending"><a class="thumb" href="https://youtu.be/${p.id}" target="_blank" rel="noopener"><img src="${img(p.id)}" alt="Watch before voting"></a><div><h3>${esc(p.title)}</h3><p class="meta">Suggested by ${esc(p.by)}</p><p class="serif">${esc(p.why)}</p>
+      <div class="bar"><i style="width:${p.yes.size * 20}%"></i></div><p class="meta">${p.yes.size} of 5 yes votes</p>
+      <div class="row">${p.by === ME ? "<span>You suggested this, so your vote doesn't count.</span>" : btn("vote", p.id, "👍 Yes, add it", p.yes.has(ME))}</div></div></div>`) || "<p>Nothing waiting.</p>"}`;
+}
+
+function signinPage() {
+  $("#app").innerHTML = `<div style="max-width:420px"><h1>Sign in</h1><p style="margin:6px 0 16px">With your institute Google account, so each member votes once.</p>
+    <button class="go" data-act="soon" style="width:100%">Continue with Google</button>
+    <h2>Your profile</h2><div style="display:grid;gap:10px"><input placeholder="Full name (moderators only)" aria-label="Full name"><input placeholder="Batch nickname" aria-label="Batch nickname"><select aria-label="Passing year"><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select><button data-act="soon">Save profile</button></div></div>`;
+}
+
+function render() {
+  watcher?.disconnect();
+  const [page, a, b] = location.hash.slice(1).split("/");
+  document.querySelectorAll("aside a").forEach((l) => l.toggleAttribute("aria-current", l.getAttribute("href") === "#" + (page === "list" ? "lists" : page || "home")));
+  if (page === "lists") listsPage();
+  else if (page === "list") { const l = allLists().find((x) => x.key === a); l ? wall(l.name, l.ids, { list: l.key, sub: l.by ? `<p>A list by ${esc(l.by)}</p>` : "" }) : listsPage(); }
+  else if (page === "watch") watchPage(a, b);
+  else if (page === "liked") wall("Liked", [...state.like]);
+  else if (page === "later") wall("Watch later", [...state.later]);
+  else if (page === "history") wall("History", state.history);
+  else if (page === "vote") votePage();
+  else if (page === "signin") signinPage();
+  else feed();
+}
+function redraw() {
+  const [page, a] = location.hash.slice(1).split("/");
+  if (page === "watch") return refreshWatch(a);
+  const y = scrollY; render(); scrollTo(0, y);
+}
+
+const flip = (set, id) => (set.has(id) ? set.delete(id) : set.add(id));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const { act, id } = b.dataset;
+  if (act === "surprise") { const pool = live().slice(0, 200); location.hash = "watch/" + pool[Math.floor(Math.random() * pool.length)].id; return; }
+  if (act === "soon") return toast("Sign-in works in the real site, not in this mockup.");
+  if (act === "like") { flip(state.like, id); state.dislike.delete(id); }
+  if (act === "dislike") { flip(state.dislike, id); state.like.delete(id); }
+  if (act === "seen" || act === "later") flip(state[act], id);
+  if (act === "remove") {
+    if (state.removal[id]) delete state.removal[id];
+    else { state.removal[id] = 1; toast("Removal requested. 4 more members must agree."); }
+  }
+  if (act === "vote") {
+    const p = pending.find((x) => x.id === id);
+    flip(p.yes, ME);
+    if (p.yes.size >= 5) { pending.splice(pending.indexOf(p), 1); toast("5 yes votes: added to FilmTube."); }
+  }
+  redraw();
+});
+
+document.addEventListener("change", (e) => {
+  const { filter: name, add } = e.target.dataset;
+  if (name) { filter[name] = e.target.value; shown = 9; render(); }
+  if (add && e.target.value) {
+    const l = memberLists.find((x) => x.key === e.target.value);
+    if (!l.ids.includes(add)) l.ids.push(add);
+    toast(`Added to “${l.name}”`); e.target.value = "";
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target, kind = f.dataset.form, text = (f.elements.text?.value || "").trim();
+  if (kind === "note" || kind === "comment") {
+    if (!text) return;
+    (state[kind + "s"][f.dataset.id] ||= []).unshift(text);
+    f.reset(); return refreshWatch(f.dataset.id);
+  }
+  if (kind === "newlist" && text) { const key = "m" + (memberLists.length + 1); memberLists.push({ key, name: text, by: ME, ids: [] }); location.hash = "list/" + key; }
+  if (kind === "suggest") {
+    const id = f.elements.link.value.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})(?![\w-])/)?.[1];
+    if (!id) return toast("That isn't a link to a single YouTube video.");
+    if (byId.has(id)) { toast("Already on FilmTube. Here it is."); location.hash = "watch/" + id; return; }
+    if (pending.some((p) => p.id === id)) return toast("Already waiting for votes.");
+    pending.unshift({ id, title: "Your suggestion (the real site fills in the title)", by: ME, why: text, yes: new Set() });
+    votePage();
+  }
+});
+
+$("#q").addEventListener("input", () => { shown = 9; if (location.hash && location.hash !== "#home") location.hash = "home"; else render(); });
+addEventListener("keydown", (e) => { if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $("#q").focus(); } });
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>

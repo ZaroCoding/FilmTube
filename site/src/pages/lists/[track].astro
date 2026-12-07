@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TRACKS, byTrack, slug, compact } from '../../lib/videos.js';
+import { card, cap } from '../../lib/card.js';
+
+export const getStaticPaths = () => TRACKS.map((track) => ({ params: { track: slug(track) }, props: { track } }));
+const { track } = Astro.props;
+const videos = byTrack(track).map(compact);
+---
+<Base title={cap(track)} section="lists">
+  <h1>{cap(track)}</h1>
+  <div data-progress={videos.map((v) => v.id).join(' ')} style="margin-bottom:18px">
+    <div class="bar"><i></i></div>
+    <p class="meta" data-count></p>
+  </div>
+  <div class="wall" set:html={videos.map((v, i) => card(v, { rank: i + 1, meta: false })).join('')} />
+</Base>

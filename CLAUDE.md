@@ -2,7 +2,7 @@
 
 ## Goal
 
-FilmTube is a website listing **at least 1000 must-watch YouTube videos** on
+FilmTube is a website listing **must-watch YouTube videos** (983 at launch) on
 **filmmaking, photography, cinematography and editing** that actually teach
 something, built for the filmmaking society at IIT Kharagpur, picked from
 Reddit recommendations and other sources together (no fixed split). Members sign in (name,
@@ -93,11 +93,25 @@ Scripts in `scripts/` are numbered in run order, e.g. `01_fetch_reddit.py`.
      `candidates_other.csv` (all that pass, currently 736).
 4. **Curate** → `site/src/data/videos.json` (PLAN stage 4)
    - Selected automatically by the criteria (no society review); a script turns
-     the finished sheet into the site list: every video that passes, target
-     at least 1000, no fixed Reddit/other split. If fewer than 1000 pass,
-     report the shortfall instead of padding with weak picks.
+     the finished sheet into the site list (`09_build_site_list.py`): every
+     video that passes, no fixed Reddit/other split. The owner chose to launch
+     with the 983 that passed; never pad with weak picks.
 5. **Design, build, critique, deploy** → `site/` (PLAN stages 5-8). Member
    accounts and recommendations live in a hosted database, never in git.
+
+## Website (`site/`)
+
+Astro + Tailwind, static output. Design: HackerTube layout with Letterboxd's
+dark mood. Colours and fonts live only in `site/design-tokens/tokens.css`
+(background #14181c, accent green #00c030, orange #ff8000; Figtree, with Source
+Serif 4 for descriptions). Topic-list cards show thumbnail and name, never the
+length. `src/lib/card.js` is the one card design; `src/lib/store.js` keeps
+likes etc. on the device until sign-in exists. Build order and rules:
+[BUILD_PLAN.md](BUILD_PLAN.md).
+
+```powershell
+npm --prefix site run dev
+```
 
 ## Rules
 

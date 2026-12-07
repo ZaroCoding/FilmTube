@@ -1,0 +1,12 @@
+---
+// Until members add videos (build step 6), "New" shows the newest uploads on the list.
+import Base from '../layouts/Base.astro';
+import { ALL, compact } from '../lib/videos.js';
+import { card } from '../lib/card.js';
+const newest = [...ALL].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 45).map(compact);
+---
+<Base title="New" section="new">
+  <h1>New</h1>
+  <p class="meta" style="margin:6px 0 18px">The most recently published videos on the list.</p>
+  <div class="grid-feed" set:html={newest.map((v) => card(v)).join('')} />
+</Base>

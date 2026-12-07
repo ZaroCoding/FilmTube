@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilmTube - B: The Programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Work+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--news:#f4f4ef;--ink:#14130f;--blue:#1b32c9;--red:#e8380d;--pink:#ffb3c7;--yellow:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--news);color:var(--ink);font:400 18px/1.45 'Newsreader',serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,.big{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.92}
+nav,.label,.btn,label{font:700 12px 'Work Sans',sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:4px solid var(--ink)}
+.logo{font:400 30px 'Anton';text-transform:uppercase}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 11px;border:2px solid transparent}
+nav a[aria-current]{border-color:var(--ink);border-radius:30px}
+.poster{background:var(--blue);color:var(--news);display:grid;grid-template-columns:1.4fr 1fr;margin-top:24px}
+.poster>div{padding:40px}
+h1{font-size:clamp(64px,10.5vw,150px)}
+.poster p{font-size:22px;font-style:italic;max-width:30ch;margin:20px 0 26px}
+.count{background:var(--red);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.count .big{font-size:clamp(110px,15vw,210px)}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);padding:14px 22px;border:0;cursor:pointer}
+section{padding:52px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+h2{font-size:52px}
+.listing{display:grid;grid-template-columns:70px 200px 1fr 130px;gap:22px;align-items:start;padding:20px 0;border-bottom:1px solid var(--ink)}
+.listing .big{font-size:42px;color:var(--red)}
+.listing img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.listing h3{font-size:25px;font-weight:600;line-height:1.15}
+.listing:hover h3{color:var(--blue);text-decoration:underline}
+.meta{font-style:italic;color:#55524a;font-size:16px}
+.side{text-align:right}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:8px;margin-top:20px}
+.wall a{padding:16px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2}
+.wall a:nth-child(-n+2){grid-column:span 3;grid-row:span 2}
+.wall a:last-child{grid-column:span 6}
+.wall .big{font-size:clamp(24px,3vw,38px);overflow-wrap:anywhere}
+.wall a:nth-child(-n+2) .big{font-size:clamp(34px,5.5vw,72px)}
+.wall a:nth-child(4n+1){background:var(--blue);color:var(--news)}
+.wall a:nth-child(4n+2){background:var(--yellow)}
+.wall a:nth-child(4n+3){background:var(--pink)}
+.wall a:nth-child(4n){background:var(--ink);color:var(--news)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}
+.three img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.three h3{font-size:21px;line-height:1.2;margin:8px 0 4px}
+.ticket{display:grid;grid-template-columns:1fr 54px;background:var(--pink)}
+.ticket>div{padding:18px}
+.stub{border-left:3px dashed var(--ink);writing-mode:vertical-rl;text-align:center;font:700 12px 'Work Sans';letter-spacing:.2em;padding:14px 0}
+.banner{background:var(--blue);color:var(--news);padding:36px 40px;margin-top:24px}
+.dots{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}.dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--news)}.dots i.on{background:var(--yellow);border-color:var(--yellow)}
+.listing.done{opacity:.55}.listing.done h3{text-decoration:line-through}
+.listing.next{background:var(--yellow);margin:0 -14px;padding-left:14px;padding-right:14px}
+.tag{display:inline-block;border:2px solid var(--ink);padding:3px 8px;font:700 11px 'Work Sans';text-transform:uppercase}
+form{max-width:520px;margin:48px auto;display:grid;gap:18px;border:4px solid var(--ink);padding:36px;box-shadow:12px 12px 0 var(--red)}
+label{display:grid;gap:6px}
+input,select{background:#fff;border:2px solid var(--ink);padding:12px;font:400 18px 'Newsreader';width:100%}
+form .btn{background:var(--blue);color:var(--news)}
+footer{margin-top:64px;padding:24px 0;border-top:4px solid var(--ink)}
+@media(max-width:760px){nav{gap:0;letter-spacing:0}nav a{padding:6px 7px;letter-spacing:.02em}.dots i{width:20px;height:20px}.wrap{padding:0 16px}.poster{grid-template-columns:1fr}.poster>div{padding:26px}.listing{grid-template-columns:44px 1fr;gap:12px}.listing .big{font-size:28px}.listing img,.listing .body{grid-column:2}.side{display:none}.wall{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.wall a,.wall a:nth-child(-n+2),.wall a:last-child{grid-column:span 1;grid-row:span 1}.wall .big,.wall a:nth-child(-n+2) .big{font-size:23px}.three{grid-template-columns:1fr}h2{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#home">FilmTube</a>
+  <nav><a href="#home">Programme</a><a href="#track">Editing</a><a href="#recommend">Recommend</a><a href="#signin">Sign in</a></nav>
+</header>
+
+<main data-screen="home">
+  <div class="poster">
+    <div><h1>Now<br>showing</h1><p>A programme of YouTube videos that teach you to see, shoot and cut. Presented by the filmmaking society, IIT Kharagpur.</p><a class="btn" href="#track">Take a seat</a></div>
+    <div class="count"><span class="big" id="total"></span><span class="label">videos &middot; 12 tracks &middot; free entry</span></div>
+  </div>
+  <section><div class="head"><h2>Opening night</h2><span class="label">Start here</span></div><div id="start"></div></section>
+  <section><div class="head"><h2>The strands</h2><span class="label">12 tracks</span></div><div class="wall" id="tracks"></div></section>
+  <section><div class="head"><h2>Just added</h2><span class="label">Newest on the list</span></div><div class="three" id="recent"></div></section>
+  <section><div class="head"><h2>Members' choice</h2><span class="label">Example layout</span></div><div class="three" id="picks"></div></section>
+</main>
+
+<main data-screen="track" hidden>
+  <div class="banner"><span class="label">Strand</span><h1>Editing</h1><p class="meta" style="color:inherit">3 of 9 seen in this sample path. Your stamp card:</p><div class="dots" id="dots"></div></div>
+  <div id="path"></div>
+</main>
+
+<main data-screen="signin" hidden>
+  <form><h2>Get your pass</h2>
+    <button class="btn" type="button">Continue with Google</button>
+    <label>Full name<input autocomplete="off" placeholder="Seen by moderators only"></label>
+    <label>Batch nickname<input autocomplete="off" placeholder="What the batch calls you"></label>
+    <label>Passing year<select><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+    <button class="btn">Print my pass</button>
+  </form>
+</main>
+
+<main data-screen="recommend" hidden>
+  <form><h2>Submit to the programme</h2>
+    <label>YouTube link<input placeholder="https://youtu.be/..."></label>
+    <label>Track<select id="sel"></select></label>
+    <label>What does it teach? (one line)<input placeholder="How to cut on movement so it feels invisible"></label>
+    <button class="btn">Send to the programmers</button>
+    <p class="meta">A society moderator checks it before it appears.</p>
+  </form>
+</main>
+<footer class="label">FilmTube &middot; Filmmaking society, IIT Kharagpur &middot; Design B: The Programme</footer>
+</div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+$("#total").textContent = D.total;
+const listing = (v, i, cls = "") => `<a class="listing ${cls}" href="#track"><span class="big">${pad(i + 1)}</span><img src="${thumb(v)}" alt=""><div class="body"><h3>${esc(v.title)}</h3><p class="meta">${esc(v.channel)}, ${v.year}</p><p>${esc(v.why)}</p></div><div class="side"><span class="big" style="font-size:28px;color:var(--ink)">${v.min}&prime;</span><br><span class="tag">${cls.includes("done") ? "Seen" : cls === "next" ? "Up next" : v.track}</span></div></a>`;
+$("#start").innerHTML = each(D.start, (v, i) => listing(v, i));
+$("#tracks").innerHTML = each(D.tracks, (t) => `<a href="#track"><span class="big">${t.name}</span><span class="label">${t.count} videos</span></a>`);
+$("#recent").innerHTML = each(D.recent, (v) => `<a href="#track"><img src="${thumb(v)}" alt=""><h3>${esc(v.title)}</h3><p class="meta">${esc(v.channel)} &middot; ${v.min} min</p></a>`);
+$("#picks").innerHTML = each(D.picks, (v, i) => `<a class="ticket" href="#track"><div><img src="${thumb(v)}" alt="" style="width:100%"><h3>${esc(v.title)}</h3><p class="meta">Picked by "nickname ${i + 1}", batch of 20${27 + i}</p></div><span class="stub">ADMIT ONE</span></a>`);
+$("#dots").innerHTML = each(D.path, (v, i) => `<i class="${i < DONE ? "on" : ""}"></i>`);
+const reels = { beginner: "Reel one: first cuts", intermediate: "Reel two: finding rhythm", advanced: "Reel three: the fine cut" };
+$("#path").innerHTML = each(Object.keys(reels), (lv) => `<section><div class="head"><h2>${reels[lv]}</h2><span class="label">${lv}</span></div>${each(D.path.map((v, i) => [v, i]).filter(([v]) => v.level === lv), ([v, i]) => listing(v, i, i < DONE ? "done" : i === DONE ? "next" : ""))}</section>`);
+$("#sel").innerHTML = each(D.tracks, (t) => `<option>${cap(t.name)}</option>`);
+show();
+</script>
+</body>
+</html>

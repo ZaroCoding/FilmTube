@@ -26,3 +26,13 @@ Thumbs.db
 data/processed/mentions_all.csv
 data/processed/label_batches/
 data/processed/label_results/
+
+# Website build
+node_modules/
+site/dist/
+site/.astro/
+
+# Local extras
+graphify-out/
+site/mockups/shots/
+pass.tmp

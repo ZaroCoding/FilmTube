@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { ALL } from '../lib/videos.js';
+const count = (source) => ALL.filter((v) => v.sources.includes(source)).length;
+const sources = ['Educator channels', 'Reddit', 'Stack Exchange', 'Hacker News', 'Curated lists'];
+---
+<Base title="About" section="about">
+  <div class="prose">
+    <h1>About FilmTube</h1>
+    <p>{ALL.length} YouTube videos that teach filmmaking, photography, cinematography and editing, for the filmmaking society at IIT Kharagpur. Inspired by HackerTube.</p>
+    <h2>Where the videos come from</h2>
+    <ul>{sources.map((s) => <li><b class="text-bright">{s}</b>: {count(s)} videos</li>)}</ul>
+    <p>A video can come from more than one source. Each video page says why it is here and links to the recommendations. Descriptions were written with AI help.</p>
+    <h2>What gets in</h2>
+    <p>Videos that teach a real skill or build a deeper sense of the art. No unboxings, vlogs, showreels, trailers or listicles.</p>
+    <h2>Your data</h2>
+    <p>Likes, watched marks, watch later and history are stored only in this browser. Videos play through YouTube.</p>
+    <h2>Keyboard</h2>
+    <p><b>/</b> search · <b>j</b> next video · <b>k</b> previous · <b>w</b> watch later (when the player itself is not selected)</p>
+  </div>
+</Base>

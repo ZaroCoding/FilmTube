@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilmTube - A: Contact Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#120f0d;--film:#050404;--paper:#ebe3d3;--dim:#a89d8c;--safe:#ff4a2b;--wax:#f2c230}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--black);color:var(--paper);font:400 15px/1.55 'IBM Plex Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--wax);outline-offset:3px}
+h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;line-height:.88}
+.mono,nav,.edge{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #332c26}
+.logo{font:900 26px 'Big Shoulders Display';text-transform:uppercase;letter-spacing:.03em}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--safe);margin-right:8px;box-shadow:0 0 14px 3px #ff4a2b99}
+nav{display:flex;gap:20px;color:var(--dim)}
+nav a[aria-current]{color:var(--wax);border-bottom:2px solid var(--wax)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:64px 0}
+h1{font-size:clamp(56px,9vw,128px)}
+h1 em{font-style:normal;color:var(--safe)}
+.hero p{max-width:44ch;color:var(--dim);margin:20px 0 28px;font-size:17px}
+.btn{display:inline-block;background:var(--safe);color:var(--film);font:500 13px 'IBM Plex Mono';text-transform:uppercase;padding:13px 20px;border:0;cursor:pointer}
+.btn.ghost{background:none;color:var(--paper);border:1px solid #5a5047;margin-left:8px}
+.sheet{background:var(--film);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;transform:rotate(1.2deg);box-shadow:0 30px 60px #000a}
+.sheet figure{position:relative}
+.sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:saturate(.85)}
+.sheet figcaption{font:500 10px 'IBM Plex Mono';color:#d99a35;padding-top:3px}
+.ring{position:absolute;inset:-9px -7px 6px;border:3px solid var(--wax);border-radius:48% 52% 46% 54%;transform:rotate(-4deg)}
+section{padding:44px 0;border-top:1px solid #332c26}
+h2{font-size:48px;margin-bottom:6px}
+.sub{color:var(--dim);margin-bottom:24px}
+.strip{display:flex;overflow-x:auto;background:var(--film);padding:0 6px;scroll-snap-type:x mandatory}
+.frame{flex:0 0 270px;padding:26px 6px 14px;position:relative;scroll-snap-align:start}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 7px,var(--paper) 7px 15px,transparent 15px 22px);opacity:.85}
+.frame::before{top:7px}.frame::after{bottom:0;display:none}
+.frame img,.cell img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.edge{color:#d99a35;display:flex;justify-content:space-between;padding:6px 0}
+.frame h3,.cell h3{font-size:14px;font-weight:500;line-height:1.35}
+.who{color:var(--dim);font-size:12px;margin-top:3px}
+.rolls{list-style:none;columns:2;column-gap:48px}
+.rolls a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px dashed #453d35;break-inside:avoid}
+.rolls b{font:900 34px 'Big Shoulders Display';text-transform:uppercase}
+.rolls span{margin-left:auto;color:var(--dim)}
+.rolls a:hover b{color:var(--safe)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 12px}
+.cell{background:var(--film);padding:10px 10px 14px;position:relative}
+.cell.done img{filter:grayscale(1) brightness(.5)}
+.cell.done::after{content:"\2715";position:absolute;top:8px;left:0;right:0;text-align:center;font:400 110px/1.2 'IBM Plex Sans';color:var(--safe);opacity:.85;pointer-events:none}
+.cell.next{outline:3px solid var(--wax);outline-offset:3px}
+.cell p{color:var(--dim);font-size:13px;margin-top:8px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.print{background:var(--paper);color:var(--film);padding:10px 10px 16px;transform:rotate(-1deg)}
+.print:nth-child(2){transform:rotate(1.4deg)}
+.print img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.print .who{color:#6b6054}
+.meter{height:8px;background:#332c26;margin:18px 0 8px;max-width:520px}.meter i{display:block;height:100%;background:var(--safe);width:33%}
+form{max-width:480px;margin:56px auto;display:grid;gap:18px;background:var(--film);padding:36px;border-top:4px solid var(--safe)}
+label{display:grid;gap:6px;font:500 11px 'IBM Plex Mono';text-transform:uppercase;color:#d99a35}
+input,select{background:#1c1815;border:1px solid #453d35;color:var(--paper);padding:12px;font:400 15px 'IBM Plex Sans';width:100%}
+footer{padding:36px 0;color:var(--dim)}
+@media(max-width:760px){.hero,.picks{grid-template-columns:1fr}.hero{padding:36px 0}.rolls{columns:1}.wrap{padding:0 16px}h2{font-size:38px}.btn.ghost{margin:8px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#home"><i></i>FilmTube</a>
+  <nav><a href="#home">Home</a><a href="#track">Editing</a><a href="#recommend">Recommend</a><a href="#signin">Sign in</a></nav>
+</header>
+
+<main data-screen="home">
+  <div class="hero">
+    <div>
+      <h1>Frames worth <em>keeping.</em></h1>
+      <p><span id="total"></span> YouTube videos that actually teach filmmaking, picked from years of recommendations. For the filmmaking society, IIT Kharagpur.</p>
+      <a class="btn" href="#track">Start a roll</a><a class="btn ghost" href="#recommend">Add a video</a>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <section><h2>Start here</h2><p class="sub">Six beginner videos, one per craft.</p><div class="strip" id="start"></div></section>
+  <section><h2>The rolls</h2><p class="sub">Twelve tracks. Pick one and work through it frame by frame.</p><ul class="rolls" id="tracks"></ul></section>
+  <section><h2>Fresh from the tank</h2><p class="sub">Newest videos on the list.</p><div class="grid" id="recent"></div></section>
+  <section><h2>Member picks</h2><p class="sub">Example layout. Real picks appear once members start recommending.</p><div class="picks" id="picks"></div></section>
+</main>
+
+<main data-screen="track" hidden>
+  <section style="border:0"><h1>Editing</h1>
+    <div class="meter"><i></i></div><p class="mono" style="color:var(--dim)">3 of 9 watched in this sample path. Crossed out = done, yellow = next.</p>
+  </section>
+  <div id="path"></div>
+</main>
+
+<main data-screen="signin" hidden>
+  <form><h2>Into the darkroom</h2>
+    <button class="btn" type="button">Continue with Google</button>
+    <label>Full name<input autocomplete="off" placeholder="Seen by moderators only"></label>
+    <label>Batch nickname<input autocomplete="off" placeholder="What the batch calls you"></label>
+    <label>Passing year<select><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+    <button class="btn">Save profile</button>
+  </form>
+</main>
+
+<main data-screen="recommend" hidden>
+  <form><h2>Add a frame</h2>
+    <label>YouTube link<input placeholder="https://youtu.be/..."></label>
+    <label>Track<select id="sel"></select></label>
+    <label>What does it teach? (one line)<input placeholder="How to cut on movement so it feels invisible"></label>
+    <button class="btn">Send for review</button>
+    <p class="mono" style="color:var(--dim)">A society moderator checks it before it appears.</p>
+  </form>
+</main>
+<footer class="mono">FilmTube / Filmmaking society, IIT Kharagpur / Design A: Contact Sheet</footer>
+</div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+$("#total").textContent = D.total;
+const frames = [...D.start, ...D.picks].slice(0, 9);
+$("#sheet").innerHTML = each(frames, (v, i) => `<figure><img src="${thumb(v)}" alt="">${i === 4 ? '<span class="ring"></span>' : ""}<figcaption>&#9654; ${i + 11}A</figcaption></figure>`);
+$("#start").innerHTML = each(D.start, (v, i) => `<a class="frame" href="#track"><img src="${thumb(v)}" alt=""><div class="edge"><span>${pad(i + 1)}A</span><span>${v.min} MIN</span></div><h3>${esc(v.title)}</h3><div class="who">${esc(v.channel)} &middot; ${cap(v.track)}</div></a>`);
+$("#tracks").innerHTML = each(D.tracks, (t, i) => `<li><a href="#track"><i class="mono" style="color:#d99a35;font-style:normal">${pad(i + 1)}</i><b>${t.name}</b><span class="mono">${t.count} exp.</span></a></li>`);
+const cell = (v, n, cls = "", why = false) => `<a class="cell ${cls}" href="#track"><img src="${thumb(v)}" alt=""><div class="edge"><span>${n}</span><span>${v.min} MIN</span></div><h3>${esc(v.title)}</h3><div class="who">${esc(v.channel)}</div>${why ? `<p>${esc(v.why)}</p>` : ""}</a>`;
+$("#recent").innerHTML = each(D.recent, (v) => cell(v, v.year));
+$("#picks").innerHTML = each(D.picks, (v, i) => `<a class="print" href="#track"><img src="${thumb(v)}" alt=""><h3 style="margin-top:10px;font-size:15px">${esc(v.title)}</h3><div class="who">Picked by "nickname ${i + 1}", batch of 20${27 + i}</div></a>`);
+$("#path").innerHTML = each(["beginner", "intermediate", "advanced"], (lv) => `<section><h2>${lv}</h2><div class="grid" style="margin-top:20px">${each(D.path.map((v, i) => [v, i]).filter(([v]) => v.level === lv), ([v, i]) => cell(v, pad(i + 1) + "A", i < DONE ? "done" : i === DONE ? "next" : "", true))}</div></section>`);
+$("#sel").innerHTML = each(D.tracks, (t) => `<option>${cap(t.name)}</option>`);
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TRACKS, byTrack, slug } from '../../lib/videos.js';
+import { cap, thumb } from '../../lib/card.js';
+const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a, b) => b.videos.length - a.videos.length);
+---
+<Base title="Lists" section="lists">
+  <h1>Lists</h1>
+  <div class="lists">
+    {lists.map(({ track, videos }) => (
+      <a href={`/lists/${slug(track)}/`} data-progress={videos.map((v) => v.id).join(' ')}>
+        <div class="stack">{videos.slice(0, 3).map((v) => <img src={thumb(v.id)} alt="" loading="lazy" />)}</div>
+        <h3>{cap(track)}</h3>
+        <div class="meta">{videos.length} videos · <span data-count></span></div>
+      </a>
+    ))}
+  </div>
+</Base>

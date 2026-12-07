@@ -1,0 +1,27 @@
+---
+// A wall of the videos saved on this device: liked, watch later or history.
+import Base from './Base.astro';
+interface Props { title: string; list: 'like' | 'later' | 'history'; section: string; empty: string }
+const { title, list, section, empty } = Astro.props;
+---
+<Base title={title} section={section}>
+  <h1>{title}</h1>
+  <p class="meta" style="margin:6px 0 18px">Saved on this device only, until sign-in arrives.</p>
+  <p id="empty" hidden>{empty}</p>
+  <div class="wall" id="saved" data-list={list}></div>
+  <script>
+    import { card } from '../lib/card.js';
+    import { read, paint } from '../lib/store.js';
+
+    const box = document.getElementById('saved');
+    const byId = new Map((await (await fetch('/videos-index.json')).json()).map((v) => [v.id, v]));
+    function draw() {
+      const videos = read()[box.dataset.list].map((id) => byId.get(id)).filter(Boolean);
+      box.innerHTML = videos.map((v) => card(v, { meta: false })).join('');
+      document.getElementById('empty').hidden = videos.length > 0;
+      paint(box);
+    }
+    draw();
+    document.addEventListener('filmtube:changed', draw);
+  </script>
+</Base>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilmTube - C: The Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17181b;--panel:#212328;--line:#34373e;--text:#e6e7ea;--dim:#979ca6;--play:#4cc9f0}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:400 14px/1.5 'Archivo',sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--play);outline-offset:2px}
+.mono,.bar,label,nav{font-family:'JetBrains Mono',monospace;font-size:11px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid #000}
+.logo{font-weight:800;font-stretch:125%;font-size:17px}
+nav{display:flex;gap:2px}
+nav a{padding:6px 12px;color:var(--dim);border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--text);border-color:var(--play)}
+main{padding:8px;display:grid;gap:8px}
+.panel{background:var(--panel);border:1px solid #000;border-radius:6px;overflow:hidden;min-width:0}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+.pad{padding:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+h1{font:800 clamp(34px,4.6vw,66px)/1 'Archivo';font-stretch:112%;letter-spacing:-.02em}
+h1 span{color:var(--play)}
+.intro{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.intro p{color:var(--dim);font-size:16px;max-width:42ch}
+.btn{display:inline-block;background:var(--play);color:#06202b;font:600 12px 'JetBrains Mono';padding:12px 18px;border:0;border-radius:4px;cursor:pointer;justify-self:start;align-self:start}
+.screen{aspect-ratio:16/9;background:#000;position:relative}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:22px}
+.scrub{height:4px;background:var(--line)}.scrub i{display:block;width:32%;height:100%;background:var(--play)}
+.now{padding:12px 16px}.now h2{font-size:18px}.now p{color:var(--dim)}
+.lanes{overflow-x:auto}
+.lane{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line);min-height:34px}
+.lane>b{padding:8px 14px;font:600 11px 'JetBrains Mono';border-right:1px solid var(--line);text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
+.lane>b small{color:var(--dim);font-weight:400}
+.clips{display:flex;gap:2px;padding:4px 6px}
+.clips i{height:100%;min-height:24px;border-radius:3px;background:var(--c);display:block}
+.lane:hover .clips i{filter:brightness(1.25)}
+.seq{display:flex;gap:3px;padding:12px;overflow-x:auto}
+.clip{flex:1 0 190px;background:var(--panel);border-radius:4px;border:1px solid var(--line);border-top:4px solid var(--c);overflow:hidden}
+.clip img,.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.clip div,.card div{padding:8px 10px}
+h3{font-size:13px;font-weight:600;line-height:1.35}
+.who{color:var(--dim);font-size:12px;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:12px}
+.card{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.workspace{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:8px;align-items:start}
+.bin h4{padding:10px 14px 4px;font:600 11px 'JetBrains Mono';color:var(--play);text-transform:uppercase}
+.row{display:grid;grid-template-columns:22px 96px 1fr;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.row img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.row.done{color:var(--dim)}.row.done img{opacity:.4}
+.row.next{background:#4cc9f022;box-shadow:inset 3px 0 var(--play)}
+.viewer{position:sticky;top:8px}
+form{width:min(480px,100%);margin:48px auto;display:grid;gap:16px}
+form .pad{display:grid;gap:16px}
+label{display:grid;gap:6px;color:var(--dim);text-transform:uppercase}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:11px;font:400 14px 'Archivo';width:100%}
+form .btn{justify-self:stretch}
+footer{padding:12px 16px 24px;color:var(--dim)}
+@media(max-width:860px){.top,.two,.workspace{grid-template-columns:1fr}.viewer{position:static;order:-1}.intro{padding:24px}.lane{grid-template-columns:140px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">FilmTube</a>
+  <nav><a href="#home">Project</a><a href="#track">Editing</a><a href="#recommend">Import</a><a href="#signin">Sign in</a></nav>
+</header>
+
+<main data-screen="home">
+  <div class="top">
+    <div class="panel intro">
+      <h1>Learn the craft, <span>one clip</span> at a time.</h1>
+      <p><b id="total"></b> YouTube videos that teach filmmaking, laid out as learning paths. Built for the filmmaking society, IIT Kharagpur.</p>
+      <a class="btn" href="#track">&#9654; PLAY FROM THE START</a>
+    </div>
+    <div class="panel"><div class="bar"><span>Program monitor</span><span>Start here 1 of 6</span></div><div id="hero"></div></div>
+  </div>
+  <div class="panel"><div class="bar"><span>Sequence: start here</span><span id="runtime"></span></div><div class="seq" id="start"></div></div>
+  <div class="panel"><div class="bar"><span>Timeline: 12 tracks</span><span>1 block = about 6 videos</span></div><div class="lanes" id="tracks"></div></div>
+  <div class="two">
+    <div class="panel"><div class="bar"><span>Bin: recently added</span></div><div class="cards" id="recent"></div></div>
+    <div class="panel"><div class="bar"><span>Bin: member picks</span><span>Example layout</span></div><div class="cards" id="picks"></div></div>
+  </div>
+</main>
+
+<main data-screen="track" hidden>
+  <div class="workspace">
+    <div class="panel bin"><div class="bar"><span>Editing: learning path</span><span>3 / 9 watched</span></div><div class="scrub"><i style="width:33%"></i></div><div id="path"></div></div>
+    <div class="panel viewer"><div class="bar"><span>Up next</span><span>J / K to move &middot; W to save</span></div><div id="viewer"></div></div>
+  </div>
+</main>
+
+<main data-screen="signin" hidden>
+  <form class="panel"><div class="bar"><span>Sign in</span></div><div class="pad">
+    <button class="btn" type="button">CONTINUE WITH GOOGLE</button>
+    <label>Full name<input autocomplete="off" placeholder="Seen by moderators only"></label>
+    <label>Batch nickname<input autocomplete="off" placeholder="What the batch calls you"></label>
+    <label>Passing year<select><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+    <button class="btn">SAVE PROFILE</button>
+  </div></form>
+</main>
+
+<main data-screen="recommend" hidden>
+  <form class="panel"><div class="bar"><span>Import a video</span></div><div class="pad">
+    <label>YouTube link<input placeholder="https://youtu.be/..."></label>
+    <label>Track<select id="sel"></select></label>
+    <label>What does it teach? (one line)<input placeholder="How to cut on movement so it feels invisible"></label>
+    <button class="btn">SEND TO REVIEW QUEUE</button>
+    <p class="who">A society moderator checks it before it appears.</p>
+  </div></form>
+</main>
+<footer class="mono">FilmTube / Filmmaking society, IIT Kharagpur / Design C: The Timeline</footer>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const COLORS = ["#6c8cff","#4fb286","#e0a458","#d96c8a","#9d7bd8","#56a3b8","#c97b52","#8aa653","#cfc04e","#7f8ea3","#b8695f","#5fb3a1"];
+const color = (name) => COLORS[Math.max(0, D.tracks.findIndex((t) => t.name === name))];
+$("#total").textContent = D.total;
+const monitor = (v) => `<div class="screen"><img src="${thumb(v, "hqdefault")}" alt=""><span>&#9654;</span></div><div class="scrub"><i></i></div><div class="now"><h2>${esc(v.title)}</h2><p>${esc(v.channel)} &middot; ${v.min} min &middot; ${cap(v.level || v.track)}</p><p style="margin-top:8px;color:var(--text)">${esc(v.why)}</p></div>`;
+$("#hero").innerHTML = monitor(D.start[0]);
+$("#runtime").textContent = D.start.reduce((a, v) => a + v.min, 0) + " min total";
+$("#start").innerHTML = each(D.start, (v) => `<a class="clip" href="#track" style="--c:${color(v.track)};flex-grow:${v.min}"><img src="${thumb(v)}" alt=""><div><h3>${esc(v.title)}</h3><p class="who">${cap(v.track)} &middot; ${v.min}m</p></div></a>`);
+$("#tracks").innerHTML = each(D.tracks, (t) => `<a class="lane" href="#track" style="--c:${color(t.name)}"><b>${t.name}<small>${t.count}</small></b><span class="clips">${each(Array.from({ length: Math.max(1, Math.round(t.count / 6)) }), (_, i) => `<i style="width:${3.1}%"></i>`)}</span></a>`);
+const card = (v, sub) => `<a class="card" href="#track"><img src="${thumb(v)}" alt=""><div><h3>${esc(v.title)}</h3><p class="who">${sub}</p></div></a>`;
+$("#recent").innerHTML = each(D.recent.slice(0, 4), (v) => card(v, `${esc(v.channel)} &middot; ${v.year}`));
+$("#picks").innerHTML = each(D.picks, (v, i) => card(v, `"nickname ${i + 1}", batch of 20${27 + i}`));
+$("#path").innerHTML = each(D.path, (v, i) => `${i === 0 || D.path[i - 1].level !== v.level ? `<h4>${v.level}</h4>` : ""}<a class="row ${i < DONE ? "done" : i === DONE ? "next" : ""}" href="#track"><span class="mono">${i < DONE ? "&#10003;" : pad(i + 1)}</span><img src="${thumb(v)}" alt=""><span><h3>${esc(v.title)}</h3><p class="who">${esc(v.channel)} &middot; ${v.min}m</p></span></a>`);
+$("#viewer").innerHTML = monitor(D.path[DONE]);
+$("#sel").innerHTML = each(D.tracks, (t) => `<option>${cap(t.name)}</option>`);
+show();
+</script>
+</body>
+</html>

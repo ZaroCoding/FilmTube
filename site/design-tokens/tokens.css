@@ -1,0 +1,15 @@
+/* FilmTube design tokens: HackerTube layout, Letterboxd mood (approved 2026-12-07). */
+@theme {
+  --color-bg: #14181c;
+  --color-panel: #1f252c;
+  --color-raise: #2c3440;
+  --color-line: #303840;
+  --color-text: #99aabb;
+  --color-soft: #bbccdd;
+  --color-bright: #ffffff;
+  --color-green: #00c030;
+  --color-orange: #ff8000;
+  --color-blue: #40bcf4;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+}

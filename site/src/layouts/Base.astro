@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; section?: string; description?: string }
+const { title, section = '', description = 'Must-watch videos on filmmaking, photography, cinematography and editing, for the filmmaking society at IIT Kharagpur.' } = Astro.props;
+const nav = [
+  ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'],
+  ['liked', '/liked/', 'Liked'], ['later', '/later/', 'Watch later'], ['history', '/history/', 'History'],
+  ['about', '/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- test period: keep out of search engines; remove at launch -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title ? `${title} · FilmTube` : 'FilmTube'}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314181c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%2300c030'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">Film<span>Tube</span></a>
+    <form action="/" role="search">
+      <input class="field" id="q" name="q" type="search" placeholder="Search videos or channels" aria-label="Search videos or channels" autocomplete="off" />
+    </form>
+  </header>
+  <div class="shell">
+    <nav class="side" aria-label="Main">
+      {nav.map(([key, href, label]) => <a href={href} aria-current={section === key ? 'page' : undefined}>{label}</a>)}
+      <button type="button" id="surprise">Surprise me</button>
+    </nav>
+    <main class="page"><slot /></main>
+  </div>
+  <script>
+    import { paint, toggle } from '../lib/store.js';
+
+    paint();
+    addEventListener('pageshow', () => paint());
+    addEventListener('storage', () => paint());
+
+    document.addEventListener('click', (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+      if (!button) return;
+      toggle(button.dataset.act, button.dataset.id);
+      paint();
+      document.dispatchEvent(new Event('filmtube:changed'));
+    });
+
+    document.getElementById('surprise').addEventListener('click', async () => {
+      const all = await (await fetch('/videos-index.json')).json();
+      const pool = all.slice(0, 200);
+      location.href = `/watch/${pool[Math.floor(Math.random() * pool.length)].id}/`;
+    });
+
+    // "/" search, j / k next and previous video, w watch later
+    addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return;
+      if (e.key === '/') { e.preventDefault(); document.getElementById('q').focus(); }
+      const page = document.querySelector<HTMLElement>('[data-video]');
+      if (!page) return;
+      if (e.key === 'j' && page.dataset.next) location.href = page.dataset.next;
+      if (e.key === 'k' && page.dataset.prev) location.href = page.dataset.prev;
+      if (e.key === 'w') document.querySelector<HTMLElement>('.row [data-act="later"]').click();
+    });
+  </script>
+</body>
+</html>

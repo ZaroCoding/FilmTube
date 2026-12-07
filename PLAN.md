@@ -7,6 +7,8 @@ Stages marked *Plan mode* start with a written plan the owner approves first.
 
 ## Current decisions (override anything older)
 
+- **Build with the 983 videos we have** (owner, 2026-12-07). Replaces the
+  "at least 1000" launch target below; the per-channel cap stays at 8.
 - **At least 1000 videos on the site at launch, Reddit and other sources
   together** (owner, 2026-12-06, later the same day; replaces "500 = 200
   Reddit + 300 other"). No fixed split between sources: every video that
@@ -260,7 +262,16 @@ Not used: raw YouTube search results or view counts on their own (they reward
 entertainment, not teaching). Later, society members add more through the
 site (Stage 6).
 
-## Stage 4 — Final selection (automatic, no society review)
+## Stage 4 — Final selection (automatic, no society review) ✅ done (2026-12-07)
+
+**Result** (`scripts/09_build_site_list.py`): **983 videos** in
+`site/src/data/videos.json`, ordered by score within each track. Open points:
+- 680 have no level, why-watch or tags yet (303 do).
+- 14 are in the list from other sources although the Reddit depth judges
+  turned them down.
+- 45 have no recommendation link, 1 has no channel name.
+
+The original stage text, for reference:
 
 - Merge the Reddit candidates (Stage 3A) and the other-source sheet (3B),
   removing duplicates (a video found by several sources keeps all its
@@ -273,6 +284,35 @@ site (Stage 6).
 
 ## Stage 5 — Design directions (before building)
 
+**Owner's direction, 2026-12-07 (replaces mockups A-C):** HackerTube's layout
+and player mixed with Letterboxd's dark look and numbered lists.
+
+Approved features:
+- Home: 3x3 grid of 9 videos, more appear on scroll. Side menu. Videos play
+  inside the site, with "up next" from the same list.
+- Topic lists: numbered thumbnail wall with names, **no video length**.
+- Watched / like / watch later on thumbnails, list progress, **dislike**.
+- Search and filters, "why it's here" with recommendation links, "surprise me".
+- **Ask to remove** a video.
+- **Recommend by pasting a link; other members vote; 5 yes votes add it**
+  (this replaces the moderator review queue in Stage 6).
+- **Comments** and encouraging **notes** on videos, visible to others.
+- **Members' own lists** (e.g. "Watch before your first film").
+- Not approved: society photo banner.
+
+**Design and these rules approved by the owner (2026-12-07):** the suggester's
+own vote doesn't count; 5 members agreeing hides a video after a removal
+request (moderators can restore); institute Google accounts only; report button
+on comments, moderators can hide.
+
+Mockup: `site/mockups/final.html`.
+
+
+**Status 2026-12-07:** three mockups made (no brief; owner asked Claude to
+propose) in `site/mockups/`: A Contact Sheet, B The Programme, C The
+Timeline; screenshots in `site/mockups/shots/`. **Waiting for the owner's
+pick** before locking design tokens.
+
 - Use the frontend-design skill and the design brief (section 7, still needed).
 - Make 3 genuinely different visual directions as static HTML mockups of the
   home page and a track page, each with its own fonts, colours and layout idea.
@@ -283,6 +323,9 @@ site (Stage 6).
   `site/design-tokens/` and document them in CLAUDE.md.
 
 ## Stage 6 — Build the site with member accounts (*Plan mode*)
+
+**[BUILD_PLAN.md](BUILD_PLAN.md) is the current plan (written 2026-12-07,
+awaiting approval) and replaces the text below where they differ.**
 
 - Astro + Tailwind in `site/`. The 500 curated videos stay static pages (fast,
   free to host); accounts and member picks need a small hosted database with
