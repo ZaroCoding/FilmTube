@@ -1,7 +1,7 @@
 # FilmTube: plan for building the real site (Stage 6)
 
 Written 2026-12-07, updated with your new features; open sign-up replaced invite-only on
-2026-12-08. Nothing in it has been built. The points table is **not yet approved**.
+2026-12-08. Nothing in it has been built. The points table was approved on 2026-12-08.
 
 **Status (2026-12-07):**
 - Step 1 (Gemini descriptions): done. The owner approved removing 161 weak
@@ -23,6 +23,21 @@ Google sign-in published. Profile page built (`site/src/pages/profile.astro`) an
 put online the same day, after the owner tested it. Saved videos sync to the account (`site/src/lib/sync.js`);
 `database/002_account_sync.sql` has been run on the live database.
 The two `PUBLIC_SUPABASE_*` values are Cloudflare build variables.
+
+## Community rules decided 2026-12-08 (database rules live, screens not built)
+
+These replace anything below or in `database/schema.sql` that differs.
+
+- **Earn your vote:** voting to add or hide needs 7 days since joining and 5
+  videos watched (80% actually played on FilmTube). Moderators vote at once.
+  Anyone may suggest from day one.
+- **3 votes add** a video (not counting the suggester); **5 requests hide** one.
+- **Points** table below approved, with a cap: only 3 added videos per member
+  per month earn points.
+- **Moderators:** the owner and two others; the owner adds them in Supabase.
+- **Reports:** a note or comment is hidden at 3 reports from members who have
+  earned their vote, until a moderator reviews it. Anyone may report.
+- **Members' own videos:** later, after launch.
 
 ## What you get
 
@@ -63,7 +78,7 @@ My choices for details we haven't discussed. Change any of them:
   list. "What does it teach?" stays optional. The title is filled in for you.
 - Members can edit or delete their own notes, comments and lists.
 
-## Points and leaderboard (proposed, change any number)
+## Points and leaderboard (approved 2026-12-08)
 
 | What you do | Points |
 |---|---|

@@ -17,7 +17,14 @@ await db.exec(`
   grant usage on schema auth, public to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated, service_role;
 `);
-await db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+// UPGRADE_FROM=<old schema.sql> runs every check on "old database + one-off update" instead
+const sql = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
+if (process.env.UPGRADE_FROM) {
+  await db.exec(readFileSync(process.env.UPGRADE_FROM, 'utf8'));
+  await db.exec(sql('./003_community_rules.sql'));
+} else {
+  await db.exec(sql('./schema.sql'));
+}
 
 const admin = async (sql, args) => { await db.exec('reset role'); return (await db.query(sql, args)).rows; };
 const as = async (who, sql, args) => {
@@ -34,6 +41,11 @@ const refused = async (name, run) => {
     ok(!result.rows.length && !result.affectedRows, name);
   } catch { passed++; }
 };
+
+const agreed = (await db.query('select * from settings')).rows[0];
+const rules = [agreed.votes_to_add, agreed.votes_to_hide, agreed.reports_to_hide, agreed.vote_after_days, agreed.vote_after_watches, agreed.monthly_point_cap];
+// most checks are about other things, so voting is open at once until "earning the vote" below
+await db.exec('update settings set vote_after_days = 0, vote_after_watches = 0');
 
 // ---------- people
 const names = ['asha', 'bo', 'chi', 'dev', 'eli', 'fay', 'gus', 'mod'];
@@ -140,11 +152,11 @@ await refused('members cannot skip the link check', () => as(id.bo, `select sugg
 const s = (await admin(`select suggest($1, 'ccccccccccc', 'New video', 'Chan', 'sound', 'teaches foley') id`, [id.asha]))[0].id;
 const vote = (n) => as(id[n], 'insert into suggestion_votes (suggestion_id) values ($1)', [s]);
 await refused('suggester cannot vote for their own video', () => vote('asha'));
-for (const n of ['bo', 'chi', 'dev', 'eli']) await vote(n);
+for (const n of ['bo', 'chi']) await vote(n);
 await refused('one person cannot vote twice', () => vote('bo'));
-ok((await admin(`select 1 from videos where id = 'ccccccccccc'`)).length === 0, 'four people (one voting twice) are not enough');
-await vote('fay');
-ok((await admin(`select added_points from videos where id = 'ccccccccccc'`))[0]?.added_points === 20, 'the fifth vote adds it, 20 points in a thin topic');
+ok((await admin(`select 1 from videos where id = 'ccccccccccc'`)).length === 0, 'two people (one voting twice) are not enough');
+await vote('dev');
+ok((await admin(`select added_points from videos where id = 'ccccccccccc'`))[0]?.added_points === 20, 'the third vote adds it, 20 points in a thin topic');
 board = (await as(id.bo, 'select * from leaderboard()')).rows;
 ok(Number(board.find((r) => r.nickname === 'asha')?.points) === 22, 'leaderboard adds up comment and upload points');
 
@@ -180,7 +192,84 @@ await refused('cannot vote in another name', () => as(id.bo, 'insert into sugges
 ok((await admin('select 1 from suggestion_votes where suggestion_id = $1', [s2])).length === 0, 'blocking withdraws open votes and none are added');
 await refused('a blocked person cannot ask for removal', () => as(id.gus, `insert into removal_requests (video_id) values ('aaaaaaaaaaa')`));
 
-// the one-off update for the live project runs cleanly on top of the full schema (and can be run twice)
+// ---------- earning the vote (the real thresholds)
+ok(rules.join() === '3,5,3,7,5,3', 'defaults: 3 to add, 5 to hide, 3 reports, 7 days, 5 videos, cap of 3');
+await admin('update settings set vote_after_days = 7, vote_after_watches = 5');
+const join = async (n) => {
+  id[n] = (await admin('insert into auth.users (email) values ($1) returning id', [`${n}@x.test`]))[0].id;
+  await as(id[n], 'insert into profiles (id, full_name, nickname, passing_year) values ($1, $2, $3, 2028)', [id[n], `Full ${n}`, n]);
+};
+const fillers = ['f1111111111', 'f2222222222', 'f3333333333', 'f4444444444', 'f5555555555'];
+for (const v of fillers) await admin(`insert into videos (id, title, topic, duration_sec) values ($1, 'filler', 'editing', 600)`, [v]);
+const watched = async (n, count) => {
+  for (const v of fillers.slice(0, count)) await admin('insert into watches (user_id, video_id, completed_at) values ($1, $2, now()) on conflict do nothing', [id[n], v]);
+};
+const aged = (n) => admin(`update profiles set joined_at = now() - interval '8 days' where id = $1`, [id[n]]);
+const mayVote = async (n) => (await as(id[n], 'select can_vote() v')).rows[0].v;
+for (const n of ['hal', 'ivy', 'jon', 'kim']) await join(n);
+await watched('hal', 5);
+ok((await mayVote('hal')) === false, 'five videos on day one is not enough');
+await aged('ivy');
+await watched('ivy', 4);
+ok((await mayVote('ivy')) === false, 'a week with four videos is not enough');
+await refused('cannot vote before earning it', () => as(id.ivy, 'insert into suggestion_votes (suggestion_id) values ($1)', [s2]));
+await refused('cannot ask for removal before earning it', () => as(id.ivy, `insert into removal_requests (video_id) values ('aaaaaaaaaaa')`));
+await refused('cannot backdate your joining', () => as(id.ivy, `update profiles set joined_at = now() - interval '1 year' where id = $1`, [id.ivy]));
+await refused("cannot ask about another person's vote", () => as(id.ivy, 'select earned_vote($1)', [id.asha]));
+await watched('ivy', 5);
+ok((await mayVote('ivy')) === true, 'a week and five videos earns the vote');
+const status = (await as(id.ivy, 'select * from voting_status()')).rows[0];
+ok(status.can_vote && Number(status.watched) === 5 && status.watches_needed === 5, 'members can see their own progress');
+ok((await mayVote('mod')) === true, 'moderators vote at once');
+
+// ---------- reports hide a post
+const say = async (n) => (await as(id[n], `insert into posts (video_id, kind, body) values ('bbbbbbbbbbb', 'comment', 'something reportable') returning id`)).rows[0].id;
+const report = (n, post_id) => as(id[n], 'insert into reports (post_id) values ($1)', [post_id]);
+const isHidden = async (post_id) => (await admin('select hidden from posts where id = $1', [post_id]))[0].hidden;
+const bad = await say('bo');
+for (const n of ['hal', 'jon', 'kim']) await report(n, bad);
+ok((await isHidden(bad)) === false, 'reports from people without a vote do not hide');
+await report('ivy', bad);
+await report('mod', bad);
+ok((await isHidden(bad)) === false, 'two counted reports do not hide');
+await aged('jon');
+await watched('jon', 5);
+await aged('kim');
+await watched('kim', 5);
+const worse = await say('bo');
+for (const n of ['ivy', 'jon']) await report(n, worse);
+await report('kim', worse);
+ok((await isHidden(worse)) === true, 'the third counted report hides');
+await as(id.mod, 'select set_post_hidden($1, false)', [worse]);
+await report('mod', worse);
+ok((await isHidden(worse)) === false, 'once a moderator keeps it, old reports no longer count');
+await refused('members cannot dismiss reports', () => as(id.bo, 'update reports set dismissed = true'));
+await as(id.bo, `update posts set body = 'now something much worse' where id = $1`, [worse]);
+for (const n of ['ivy', 'jon', 'kim']) await report(n, worse);
+ok((await isHidden(worse)) === true, 'an edited post can be reported again');
+
+// ---------- the monthly cap on points
+await admin('update settings set vote_after_days = 0, vote_after_watches = 0, votes_to_add = 1');
+for (const v of ['p1111111111', 'p2222222222', 'p3333333333', 'p4444444444']) {
+  const sid = (await admin(`select suggest($1, $2, 'v', 'c', 'sound', '') id`, [id.hal, v]))[0].id;
+  await as(id.ivy, 'insert into suggestion_votes (suggestion_id) values ($1)', [sid]);
+}
+const earned = (await admin('select added_points from videos where added_by = $1 order by id', [id.hal])).map((r) => r.added_points);
+ok(earned.join() === '20,20,20,0', 'the fourth video added in a month earns nothing');
+await refused('a blocked person cannot suggest', async () => ({ rows: await admin(`select suggest($1, 'p5555555555', 'v', 'c', 'sound', '')`, [id.gus]) }));
+
+// the one-off updates for the live project run cleanly on top of the full schema (and can be run twice)
+try {
+  await admin('select 1');
+  const update = sql('./003_community_rules.sql');
+  await db.exec(update);
+  await db.exec(update);
+  ok((await admin('select votes_to_hide from settings'))[0].votes_to_hide === 5, '003 update can be run again');
+  await refused('after 003: outsiders still cannot call can_vote', () => as(null, 'select can_vote()'));
+} catch (error) {
+  failures.push(`003_community_rules.sql: ${error.message}`);
+}
+
 try {
   await admin('select 1');
   const update = readFileSync(new URL('./002_account_sync.sql', import.meta.url), 'utf8');
