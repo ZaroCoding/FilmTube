@@ -6,7 +6,7 @@ const { title, section = '', open = false, description = 'Must-watch videos on f
 // Without the database settings nobody could sign in, so nothing is locked.
 const locked = !open && Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 const nav = [
-  ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'], ['vote', '/vote/', 'Vote'],
+  ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'], ['vote', '/vote/', 'Vote'], ['leaderboard', '/leaderboard/', 'Leaderboard'],
   ['liked', '/liked/', 'Liked'], ['later', '/later/', 'Watch later'], ['history', '/history/', 'History'],
   ['about', '/about/', 'About'], ['profile', '/profile/', 'Sign in'],
 ];

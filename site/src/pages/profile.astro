@@ -26,6 +26,7 @@ import Base from '../layouts/Base.astro';
     </form>
 
     <p id="voting"></p>
+    <p id="mods" hidden><a class="link" href="/moderate/">Moderator page</a></p>
     <p id="who" hidden></p>
     <button type="button" class="btn" id="signout" hidden>Sign out</button>
   </div>
@@ -77,6 +78,7 @@ import Base from '../layouts/Base.astro';
       let isNew = !profile;
       el('save').textContent = isNew ? 'Join FilmTube' : 'Save changes';
       form.hidden = false;
+      if (profile) db.rpc('is_moderator').then(({ data }) => { el('mods').hidden = !data; });
       if (profile) db.rpc('voting_status').then(({ data }) => { el('voting').textContent = votingLine(data?.[0]); });
       say(isNew ? 'One last step to join.' : 'You are a member.');
 

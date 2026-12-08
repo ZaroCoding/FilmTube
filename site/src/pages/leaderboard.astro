@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Leaderboard" section="leaderboard">
+  <h1>Leaderboard</h1>
+  <p class="meta" style="margin:6px 0 14px">Watching earns 1 to 3 points by length. A note or comment of 30 characters or more earns 2, once per video. A suggestion that gets voted in earns 10, or 20 in a thin topic, for up to 3 a month.</p>
+  <div class="row" style="margin-bottom:14px">
+    <button type="button" class="btn" data-period="all" aria-pressed="true">All time</button>
+    <button type="button" class="btn" data-period="month" aria-pressed="false">This month</button>
+  </div>
+  <div id="board">Loading…</div>
+  <script>
+    import { db } from '../lib/supabase.js';
+    import { mountBoard } from '../lib/board.js';
+    mountBoard(db, document.getElementById('board'), [...document.querySelectorAll<HTMLElement>('[data-period]')]);
+  </script>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Moderators" section="profile">
+  <div class="prose" id="moderation">
+    <h1>Moderators</h1>
+    <p id="status" class="notice" role="status">Loading…</p>
+    <div id="tools" hidden>
+      <h2>Reported and hidden writing</h2>
+      <div id="posts"></div>
+      <h2>Hidden videos</h2>
+      <div id="hidden"></div>
+      <h2>Asked to remove</h2>
+      <div id="asked"></div>
+      <h2>Members</h2>
+      <div id="members"></div>
+    </div>
+  </div>
+  <script>
+    import { db } from '../lib/supabase.js';
+    import { mountModeration } from '../lib/moderate.js';
+    mountModeration(db, document.getElementById('moderation'));
+  </script>
+</Base>
