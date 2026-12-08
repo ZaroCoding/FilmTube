@@ -25,6 +25,7 @@ import Base from '../layouts/Base.astro';
       <button class="btn primary" id="save">Join FilmTube</button>
     </form>
 
+    <p id="voting"></p>
     <p id="who" hidden></p>
     <button type="button" class="btn" id="signout" hidden>Sign out</button>
   </div>
@@ -32,6 +33,7 @@ import Base from '../layouts/Base.astro';
   <script>
     import { db } from '../lib/supabase.js';
     import { clearLocalCopy } from '../lib/account.js';
+    import { votingLine } from '../lib/watch.js';
 
     const el = (id: string) => document.getElementById(id);
     const form = el('form') as HTMLFormElement;
@@ -75,6 +77,7 @@ import Base from '../layouts/Base.astro';
       let isNew = !profile;
       el('save').textContent = isNew ? 'Join FilmTube' : 'Save changes';
       form.hidden = false;
+      if (profile) db.rpc('voting_status').then(({ data }) => { el('voting').textContent = votingLine(data?.[0]); });
       say(isNew ? 'One last step to join.' : 'You are a member.');
 
       form.onsubmit = async (e) => {

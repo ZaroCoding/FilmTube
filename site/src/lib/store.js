@@ -146,6 +146,14 @@ export function visited(id) {
   write(state);
 }
 
+/** Tick "watched" (never unticks): used when the player has counted the video. */
+export function markSeen(id) {
+  const state = read();
+  if (state.seen.includes(id)) return;
+  state.seen = [id, ...state.seen];
+  write(state);
+}
+
 /** Your own lists: [{ key, name, ids }]. */
 export function createList(name, firstId) {
   const state = read();

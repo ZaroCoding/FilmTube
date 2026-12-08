@@ -24,7 +24,7 @@ put online the same day, after the owner tested it. Saved videos sync to the acc
 `database/002_account_sync.sql` has been run on the live database.
 The two `PUBLIC_SUPABASE_*` values are Cloudflare build variables.
 
-## Community rules decided 2026-12-08 (database rules live, screens not built)
+## Community rules decided 2026-12-08 (database rules live; watch counting built, other screens not)
 
 These replace anything below or in `database/schema.sql` that differs.
 

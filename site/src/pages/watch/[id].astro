@@ -15,7 +15,7 @@ const why = v.why_watch || v.note;
   <div class="watch" data-video={v.id} data-next={href(list[at + 1])} data-prev={href(list[at - 1])}>
     <article>
       <div class="player">
-        <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={v.title}
+        <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&enablejsapi=1`} title={v.title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <h1 style="margin-top:14px">{v.title}</h1>
@@ -27,6 +27,7 @@ const why = v.why_watch || v.note;
         <select class="field" id="add-to" aria-label="Add to list"></select>
       </div>
       <p class="meta" id="added" aria-live="polite"></p>
+      <p class="meta" id="progress" aria-live="polite">Play 80% of it here and it counts as watched.</p>
 
       <h2>Why it's here</h2>
       <p class="serif">{why}</p>
@@ -52,10 +53,24 @@ const why = v.why_watch || v.note;
   </div>
   <script>
     import { esc } from '../../lib/card.js';
-    import { visited, read, createList, changeList } from '../../lib/store.js';
+    import { visited, read, createList, changeList, markSeen, paint } from '../../lib/store.js';
+    import { db } from '../../lib/supabase.js';
+    import { watchPlayer, votingLine } from '../../lib/watch.js';
 
     const id = document.querySelector<HTMLElement>('[data-video]').dataset.video;
     visited(id);
+
+    watchPlayer(db, document.querySelector('.player iframe'), id, async (justNow: boolean) => {
+      if (justNow) {
+        markSeen(id);
+        paint();
+        document.dispatchEvent(new Event('filmtube:changed'));
+      }
+      const line = document.getElementById('progress');
+      line.textContent = 'Counted as watched.';
+      const { data } = await db.rpc('voting_status');
+      line.textContent = `Counted as watched. ${votingLine(data?.[0])}`;
+    });
 
     const select = document.getElementById('add-to') as HTMLSelectElement;
     const fill = () => {
