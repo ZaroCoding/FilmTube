@@ -64,6 +64,13 @@
   .bar { height: 5px; background: var(--color-raise); border-radius: 3px; max-width: 360px; margin: 10px 0 4px; }
   .bar i { display: block; height: 100%; width: 0; background: var(--color-green); border-radius: 3px; }
   .prose p { margin: 8px 0; max-width: 65ch; }
+  .post { margin-bottom: 14px; max-width: 65ch; }
+  .said { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .say { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; max-width: 65ch; margin-top: 8px; }
+  .say textarea { width: 100%; resize: vertical; }
+  .textbtn { margin-left: 10px; font-size: 12px; color: var(--color-blue); }
+  span.textbtn { color: var(--color-text); }
+  .meta.warn, span.textbtn.warn { color: var(--color-orange); }
   .prose .notice { font-size: 17px; font-weight: 700; color: var(--color-bright); }
   .form { display: grid; gap: 12px; max-width: 360px; margin-top: 16px; }
   .form label { display: grid; gap: 4px; }

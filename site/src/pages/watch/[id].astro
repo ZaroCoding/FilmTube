@@ -38,6 +38,7 @@ const why = v.why_watch || v.note;
           {r.links.slice(0, 3).map((url, i) => <> · <a class="link" href={url} target="_blank" rel="noopener">link {i + 1}</a></>)}
         </p>
       ))}
+      <div id="posts"></div>
     </article>
 
     <aside>
@@ -56,9 +57,11 @@ const why = v.why_watch || v.note;
     import { visited, read, createList, changeList, markSeen, paint } from '../../lib/store.js';
     import { db } from '../../lib/supabase.js';
     import { watchPlayer, votingLine } from '../../lib/watch.js';
+    import { mountPosts } from '../../lib/posts.js';
 
     const id = document.querySelector<HTMLElement>('[data-video]').dataset.video;
     visited(id);
+    mountPosts(db, document.getElementById('posts'), id);
 
     watchPlayer(db, document.querySelector('.player iframe'), id, async (justNow: boolean) => {
       if (justNow) {
