@@ -16,12 +16,18 @@ await db.exec(`
     $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
   grant usage on schema auth, public to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated, service_role;
+  -- stands in for the web request to YouTube: ids starting "gone" do not exist
+  create schema extensions;
+  create function extensions.http_get(address text) returns table (status int, content text) language sql as $$
+    select case when address like '%3Dgone%' then 404 else 200 end,
+           '{"title":"A title from YouTube","author_name":"A channel"}'::text $$;
 `);
 // UPGRADE_FROM=<old schema.sql> runs every check on "old database + one-off update" instead
 const sql = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
 if (process.env.UPGRADE_FROM) {
   await db.exec(readFileSync(process.env.UPGRADE_FROM, 'utf8'));
   await db.exec(sql('./003_community_rules.sql'));
+  await db.exec(sql('./004_suggestions.sql'));
 } else {
   await db.exec(sql('./schema.sql'));
 }
@@ -257,6 +263,35 @@ for (const v of ['p1111111111', 'p2222222222', 'p3333333333', 'p4444444444']) {
 const earned = (await admin('select added_points from videos where added_by = $1 order by id', [id.hal])).map((r) => r.added_points);
 ok(earned.join() === '20,20,20,0', 'the fourth video added in a month earns nothing');
 await refused('a blocked person cannot suggest', async () => ({ rows: await admin(`select suggest($1, 'p5555555555', 'v', 'c', 'sound', '')`, [id.gus]) }));
+
+// ---------- recommending a video
+const rec = (n, video, topic = 'sound') => as(id[n], 'select recommend($1, $2, $3) n', [video, topic, 'teaches foley']);
+const mineId = (await rec('kim', 'r1111111111')).rows[0].n;
+const stored = (await admin('select * from suggestions where id = $1', [mineId]))[0];
+ok(stored.title === 'A title from YouTube' && stored.channel === 'A channel' && stored.suggested_by === id.kim, 'title and channel come from YouTube, in your own name');
+await refused('the same video cannot be suggested twice', () => rec('jon', 'r1111111111'));
+await refused('not a video id', () => rec('kim', 'x&evil=1'));
+await refused('a video YouTube cannot show', () => rec('kim', 'gone1111111'));
+await refused('a video already on the site', () => rec('kim', 'aaaaaaaaaaa'));
+await refused('an unknown topic', () => rec('kim', 'r2222222222', 'cooking'));
+await refused('outsiders cannot recommend', () => as(null, `select recommend('r3333333333', 'sound', '')`));
+await refused("cannot remove another's suggestion", () => as(id.jon, 'select drop_suggestion($1)', [mineId]));
+await as(id.kim, 'select drop_suggestion($1)', [mineId]);
+ok((await admin('select 1 from suggestions where id = $1', [mineId])).length === 0, 'you can withdraw your own');
+for (let i = 0; i < 10; i++) await rec('kim', `day${String(i).padStart(8, '0')}`);
+await refused('at most ten a day', () => rec('kim', 'r4444444444'));
+const theirs = (await admin('select id from suggestions where suggested_by = $1 limit 1', [id.kim]))[0].id;
+await as(id.mod, 'select drop_suggestion($1)', [theirs]);
+ok((await admin('select 1 from suggestions where id = $1', [theirs])).length === 0, 'moderators can remove any suggestion');
+try {
+  await admin('select 1');
+  await db.exec(sql('./004_suggestions.sql'));
+  await db.exec(sql('./004_suggestions.sql'));
+  passed++;
+  await refused('after 004: outsiders still cannot recommend', () => as(null, `select recommend('r5555555555', 'sound', '')`));
+} catch (error) {
+  failures.push(`004_suggestions.sql: ${error.message}`);
+}
 
 // the one-off updates for the live project run cleanly on top of the full schema (and can be run twice)
 try {

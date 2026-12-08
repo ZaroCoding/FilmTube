@@ -1,0 +1,14 @@
+---
+// The buttons and status lines under a player. `id` is empty on the page filled in by the browser.
+const { id = '' } = Astro.props;
+---
+<div class="row">
+  {[['like', '♥ Like'], ['dislike', '👎 Dislike'], ['seen', '✓ Watched'], ['later', '＋ Watch later']].map(([act, label]) => (
+    <button type="button" class="btn" data-act={act} data-id={id} aria-pressed="false">{label}</button>
+  ))}
+  <select class="field" id="add-to" aria-label="Add to list"></select>
+  <button type="button" class="btn" id="remove" hidden>Ask to remove</button>
+</div>
+<p class="meta" id="removed" aria-live="polite"></p>
+<p class="meta" id="added" aria-live="polite"></p>
+<p class="meta" id="progress" aria-live="polite">Play 80% of it here and it counts as watched.</p>

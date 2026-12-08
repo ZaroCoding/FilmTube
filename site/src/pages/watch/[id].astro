@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { ALL, byTrack, slug } from '../../lib/videos.js';
 import { cap, thumb } from '../../lib/card.js';
+import VideoActions from '../../components/VideoActions.astro';
 
 export const getStaticPaths = () => ALL.map((v) => ({ params: { id: v.id }, props: { v } }));
 const { v } = Astro.props;
@@ -20,14 +21,7 @@ const why = v.why_watch || v.note;
       </div>
       <h1 style="margin-top:14px">{v.title}</h1>
       <p>{v.channel && `${v.channel} · `}<a class="link" href={`/lists/${slug(v.track)}/`}>{cap(v.track)}</a>{v.level && ` · ${cap(v.level)}`}</p>
-      <div class="row">
-        {[['like', '♥ Like'], ['dislike', '👎 Dislike'], ['seen', '✓ Watched'], ['later', '＋ Watch later']].map(([act, label]) => (
-          <button type="button" class="btn" data-act={act} data-id={v.id} aria-pressed="false">{label}</button>
-        ))}
-        <select class="field" id="add-to" aria-label="Add to list"></select>
-      </div>
-      <p class="meta" id="added" aria-live="polite"></p>
-      <p class="meta" id="progress" aria-live="polite">Play 80% of it here and it counts as watched.</p>
+      <VideoActions id={v.id} />
 
       <h2>Why it's here</h2>
       <p class="serif">{why}</p>
@@ -53,47 +47,7 @@ const why = v.why_watch || v.note;
     </aside>
   </div>
   <script>
-    import { esc } from '../../lib/card.js';
-    import { visited, read, createList, changeList, markSeen, paint } from '../../lib/store.js';
-    import { db } from '../../lib/supabase.js';
-    import { watchPlayer, votingLine } from '../../lib/watch.js';
-    import { mountPosts } from '../../lib/posts.js';
-
-    const id = document.querySelector<HTMLElement>('[data-video]').dataset.video;
-    visited(id);
-    mountPosts(db, document.getElementById('posts'), id);
-
-    watchPlayer(db, document.querySelector('.player iframe'), id, async (justNow: boolean) => {
-      if (justNow) {
-        markSeen(id);
-        paint();
-        document.dispatchEvent(new Event('filmtube:changed'));
-      }
-      const line = document.getElementById('progress');
-      line.textContent = 'Counted as watched.';
-      const { data } = await db.rpc('voting_status');
-      line.textContent = `Counted as watched. ${votingLine(data?.[0])}`;
-    });
-
-    const select = document.getElementById('add-to') as HTMLSelectElement;
-    const fill = () => {
-      select.innerHTML = '<option value="">Add to list…</option>'
-        + read().lists.map((l) => `<option value="${esc(l.key)}">${l.ids.includes(id) ? '✓ ' : ''}${esc(l.name)}</option>`).join('')
-        + '<option value="new">＋ New list…</option>';
-    };
-    fill();
-    document.addEventListener('filmtube:changed', fill);
-    select.addEventListener('change', () => {
-      let key = select.value;
-      if (key === 'new') {
-        const name = prompt('Name your new list')?.trim();
-        key = name ? createList(name) : '';
-      }
-      if (key) {
-        changeList(key, (l) => ({ ids: l.ids.includes(id) ? l.ids : [...l.ids, id] }));
-        document.getElementById('added').textContent = `Added to “${read().lists.find((l) => l.key === key).name}”.`;
-      }
-      fill();
-    });
+    import { setUpWatchPage } from '../../lib/watchpage.js';
+    setUpWatchPage(document.querySelector<HTMLElement>('[data-video]').dataset.video);
   </script>
 </Base>

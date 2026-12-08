@@ -11,10 +11,12 @@ const { title, list, section, empty } = Astro.props;
   <div class="wall" id="saved" data-list={list}></div>
   <script>
     import { card } from '../lib/card.js';
+    import { db } from '../lib/supabase.js';
+    import { allVideos } from '../lib/community.js';
     import { read, paint } from '../lib/store.js';
 
     const box = document.getElementById('saved');
-    const byId = new Map((await (await fetch('/videos-index.json')).json()).map((v) => [v.id, v]));
+    const byId = new Map((await allVideos(db)).map((v) => [v.id, v]));
     function draw() {
       const videos = read()[box.dataset.list].map((id) => byId.get(id)).filter(Boolean);
       box.innerHTML = videos.map((v) => card(v, { meta: false })).join('');

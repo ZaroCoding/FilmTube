@@ -29,6 +29,8 @@ const first = ALL.slice(0, 9).map(compact);
 
   <script>
     import { card } from '../lib/card.js';
+    import { db } from '../lib/supabase.js';
+    import { allVideos } from '../lib/community.js';
     import { paint } from '../lib/store.js';
 
     const el = (id: string) => document.getElementById(id) as HTMLInputElement;
@@ -36,7 +38,7 @@ const first = ALL.slice(0, 9).map(compact);
     const params = new URLSearchParams(location.search);
     controls.forEach((name) => { if (params.get(name)) el(name).value = params.get(name); });
 
-    const all = await (await fetch('/videos-index.json')).json();
+    const all = await allVideos(db);
     let list = all;
     let shown = 9;
 

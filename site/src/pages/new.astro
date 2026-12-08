@@ -1,5 +1,5 @@
 ---
-// Until members add videos (build step 6), "New" shows the newest uploads on the list.
+// Members' additions first, then the newest uploads on the launch list.
 import Base from '../layouts/Base.astro';
 import { ALL, compact } from '../lib/videos.js';
 import { card } from '../lib/card.js';
@@ -7,6 +7,23 @@ const newest = [...ALL].sort((a, b) => b.published.localeCompare(a.published)).s
 ---
 <Base title="New" section="new">
   <h1>New</h1>
-  <p class="meta" style="margin:6px 0 18px">The most recently published videos on the list.</p>
+  <section id="members" hidden>
+    <h2>Added by members</h2>
+    <div class="grid-feed" id="members-grid"></div>
+  </section>
+  <h2>Most recently published on the list</h2>
   <div class="grid-feed" set:html={newest.map((v) => card(v)).join('')} />
+  <script>
+    import { card } from '../lib/card.js';
+    import { paint } from '../lib/store.js';
+    import { db } from '../lib/supabase.js';
+    import { addedVideos } from '../lib/community.js';
+
+    const added = await addedVideos(db);
+    if (added.length) {
+      document.getElementById('members').hidden = false;
+      document.getElementById('members-grid').innerHTML = added.map((v) => card(v)).join('');
+      paint();
+    }
+  </script>
 </Base>

@@ -12,11 +12,13 @@ import Base from '../layouts/Base.astro';
   <div class="wall" id="wall"></div>
   <script>
     import { card } from '../lib/card.js';
+    import { db } from '../lib/supabase.js';
+    import { allVideos } from '../lib/community.js';
     import { read, changeList, deleteList, paint } from '../lib/store.js';
 
     const key = new URLSearchParams(location.search).get('id');
     const el = (id: string) => document.getElementById(id);
-    const byId = new Map((await (await fetch('/videos-index.json')).json()).map((v) => [v.id, v]));
+    const byId = new Map((await allVideos(db)).map((v) => [v.id, v]));
     const current = () => read().lists.find((l) => l.key === key);
 
     function draw() {

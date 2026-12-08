@@ -64,6 +64,8 @@
   .bar { height: 5px; background: var(--color-raise); border-radius: 3px; max-width: 360px; margin: 10px 0 4px; }
   .bar i { display: block; height: 100%; width: 0; background: var(--color-green); border-radius: 3px; }
   .prose p { margin: 8px 0; max-width: 65ch; }
+  .suggestion { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; margin-bottom: 20px; max-width: 760px; align-items: start; }
+  .btn:disabled { opacity: .5; cursor: default; }
   .post { margin-bottom: 14px; max-width: 65ch; }
   .said { white-space: pre-wrap; overflow-wrap: anywhere; }
   .say { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; max-width: 65ch; margin-top: 8px; }

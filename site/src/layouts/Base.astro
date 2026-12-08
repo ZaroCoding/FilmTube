@@ -6,7 +6,7 @@ const { title, section = '', open = false, description = 'Must-watch videos on f
 // Without the database settings nobody could sign in, so nothing is locked.
 const locked = !open && Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 const nav = [
-  ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'],
+  ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'], ['vote', '/vote/', 'Vote'],
   ['liked', '/liked/', 'Liked'], ['later', '/later/', 'Watch later'], ['history', '/history/', 'History'],
   ['about', '/about/', 'About'], ['profile', '/profile/', 'Sign in'],
 ];
@@ -48,6 +48,8 @@ const nav = [
   <script>
     import { paint, toggle } from '../lib/store.js';
     import { startSync } from '../lib/account.js';
+    import { db } from '../lib/supabase.js';
+    import { applyHidden } from '../lib/community.js';
 
     // supabase-js keeps the session under this kind of key; no need to load it on every page
     let signedIn = false;
@@ -62,6 +64,7 @@ const nav = [
 
     paint();
     startSync();
+    if (member) applyHidden(db);
     addEventListener('pageshow', () => paint());
     addEventListener('storage', () => paint());
 
@@ -75,7 +78,8 @@ const nav = [
 
     document.getElementById('surprise').addEventListener('click', async () => {
       const all = await (await fetch('/videos-index.json')).json();
-      const pool = all.slice(0, 200);
+      const gone = JSON.parse(localStorage.getItem('filmtube:hidden') ?? '[]'); // hidden by vote
+      const pool = all.slice(0, 200).filter((v: { id: string }) => !gone.includes(v.id));
       location.href = `/watch/${pool[Math.floor(Math.random() * pool.length)].id}/`;
     });
 

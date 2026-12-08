@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { TRACKS } from '../lib/videos.js';
+import { cap } from '../lib/card.js';
+---
+<Base title="Vote" section="vote">
+  <div class="prose">
+    <h1>Vote</h1>
+    <p>Suggest a video that really teaches something. It joins FilmTube when enough members vote yes.</p>
+    <form id="suggest" class="form">
+      <label>YouTube link<input class="field" name="link" type="url" required placeholder="https://youtu.be/…" /></label>
+      <label>Topic
+        <select class="field" name="topic" required>
+          <option value="">Choose a topic</option>
+          {TRACKS.map((t) => <option value={t}>{cap(t)}</option>)}
+        </select>
+      </label>
+      <label>What does it teach? (optional)<input class="field" name="why" maxlength="200" /></label>
+      <button class="btn primary">Suggest it</button>
+    </form>
+    <p class="notice" id="sent" role="status"></p>
+    <h2>Waiting for votes</h2>
+    <p class="meta" id="mine"></p>
+    <div id="open">Loading…</div>
+  </div>
+
+  <script>
+    import { db } from '../lib/supabase.js';
+    import { mountVoting } from '../lib/vote.js';
+    mountVoting(db, document.getElementById('suggest') as HTMLFormElement);
+  </script>
+</Base>

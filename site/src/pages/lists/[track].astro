@@ -13,5 +13,18 @@ const videos = byTrack(track).map(compact);
     <div class="bar"><i></i></div>
     <p class="meta" data-count></p>
   </div>
-  <div class="wall" set:html={videos.map((v, i) => card(v, { rank: i + 1, meta: false })).join('')} />
+  <div class="wall" data-topic={track} set:html={videos.map((v, i) => card(v, { rank: i + 1, meta: false })).join('')} />
+  <script>
+    // members' additions to this topic go at the end of the wall
+    import { card } from '../../lib/card.js';
+    import { paint } from '../../lib/store.js';
+    import { db } from '../../lib/supabase.js';
+    import { addedVideos } from '../../lib/community.js';
+
+    const wall = document.querySelector<HTMLElement>('[data-topic]');
+    const start = wall.children.length;
+    const mine = (await addedVideos(db)).filter((v) => v.track === wall.dataset.topic).reverse();
+    wall.insertAdjacentHTML('beforeend', mine.map((v, i) => card(v, { rank: start + i + 1, meta: false })).join(''));
+    paint(wall);
+  </script>
 </Base>

@@ -1,0 +1,51 @@
+---
+// A video members voted in (?v=<id>). The launch list has a page built for each video; these are filled in here.
+import Base from '../layouts/Base.astro';
+import VideoActions from '../components/VideoActions.astro';
+---
+<Base title="Added by members" section="new">
+  <p id="status">Loading…</p>
+  <article id="video" data-video="" hidden>
+    <div class="player">
+      <iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <h1 id="title" style="margin-top:14px"></h1>
+    <p id="by"></p>
+    <VideoActions />
+    <div id="why" hidden><h2>Why it's here</h2><p class="serif" id="reason"></p></div>
+    <div id="posts"></div>
+  </article>
+
+  <script>
+    import { db } from '../lib/supabase.js';
+    import { cap } from '../lib/card.js';
+    import { setUpWatchPage } from '../lib/watchpage.js';
+
+    const el = (name: string) => document.getElementById(name);
+    async function show() {
+      const id = new URLSearchParams(location.search).get('v') ?? '';
+      const found = db && /^[A-Za-z0-9_-]{11}$/.test(id)
+        ? await db.from('videos').select('title,channel,topic,added_by').eq('id', id).maybeSingle() : null;
+      if (!found?.data) return void (el('status').textContent = 'That video was not found.');
+      const video = found.data;
+      const [member, suggestion] = await Promise.all([
+        video.added_by ? db.from('profiles').select('nickname,passing_year').eq('id', video.added_by).maybeSingle() : { data: null },
+        db.from('suggestions').select('why').eq('video_id', id).not('added_at', 'is', null).limit(1),
+      ]);
+      document.title = `${video.title} · FilmTube`;
+      el('video').dataset.video = id;
+      el('video').querySelector('iframe').src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1`;
+      el('video').querySelectorAll<HTMLElement>('[data-act]').forEach((b) => { b.dataset.id = id; });
+      el('title').textContent = video.title;
+      const who = member.data ? `Added by ${member.data.nickname}, batch of ${member.data.passing_year}` : '';
+      el('by').textContent = [video.channel, cap(video.topic), who].filter(Boolean).join(' · ');
+      const why = suggestion.data?.[0]?.why;
+      el('why').hidden = !why;
+      el('reason').textContent = why ?? '';
+      el('status').hidden = true;
+      el('video').hidden = false;
+      setUpWatchPage(id);
+    }
+    show();
+  </script>
+</Base>
