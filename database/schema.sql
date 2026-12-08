@@ -145,6 +145,10 @@ $$ select can_register() and exists (select 1 from profiles where id = auth.uid(
 create function is_moderator() returns boolean language sql stable security definer set search_path = public as
 $$ select is_member() and exists (select 1 from moderators where user_id = auth.uid()) $$;
 
+-- What a blocked person wrote or suggested is put away until they are unblocked.
+create function is_blocked(who uuid) returns boolean language sql stable security definer set search_path = public as
+$$ select exists (select 1 from blocked where user_id = who) $$;
+
 -- Voting is earned: days since joining and videos really watched. Moderators vote at once.
 create function earned_vote(who uuid) returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -178,6 +182,7 @@ begin
   select * into s from suggestions where id = new.suggestion_id for update;
   if s.added_at is not null then raise exception 'Already added'; end if;
   if s.suggested_by = new.user_id then raise exception 'You cannot vote for your own suggestion'; end if;
+  if is_blocked(s.suggested_by) then raise exception 'That suggestion is not open'; end if;
   return new;
 end $$;
 create trigger check_vote before insert on suggestion_votes for each row execute function check_vote();
@@ -273,6 +278,8 @@ begin
   if not is_member() then raise exception 'Members only'; end if;
   if video is null or video !~ '^[A-Za-z0-9_-]{11}$' then raise exception 'That is not a YouTube video link'; end if;
   if exists (select 1 from videos where id = video) then raise exception 'Already on FilmTube'; end if;
+  -- a blocked member's hidden suggestion must not stop someone else suggesting the video
+  delete from suggestions where video_id = video and added_at is null and is_blocked(suggested_by);
   if exists (select 1 from suggestions where video_id = video and added_at is null) then raise exception 'Someone has already suggested it'; end if;
   if not exists (select 1 from videos where topic = video_topic) then raise exception 'Unknown topic'; end if;
   if (select count(*) from suggestions where suggested_by = auth.uid() and created_at > now() - interval '1 day') >= 10 then
@@ -345,7 +352,7 @@ language sql stable security definer set search_path = public as $$
          (coalesce(w.p, 0) + coalesce(c.p, 0) + coalesce(a.p, 0))::bigint
   from profiles pr
   left join w on w.user_id = pr.id left join c on c.user_id = pr.id left join a on a.user_id = pr.id
-  where is_member() and coalesce(w.p, 0) + coalesce(c.p, 0) + coalesce(a.p, 0) > 0
+  where is_member() and not is_blocked(pr.id) and coalesce(w.p, 0) + coalesce(c.p, 0) + coalesce(a.p, 0) > 0
   order by 7 desc, pr.nickname
 $$;
 
@@ -390,7 +397,7 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
-grant execute on function can_vote(), voting_status(), can_register(), is_member(), is_moderator(), profile_with_name(uuid), ping_watch(text, int, int),
+grant execute on function is_blocked(uuid), can_vote(), voting_status(), can_register(), is_member(), is_moderator(), profile_with_name(uuid), ping_watch(text, int, int),
   like_count(text), dislike_count(text), leaderboard(timestamptz), set_post_hidden(bigint, boolean),
   restore_video(text) to authenticated;
 grant execute on function suggest(uuid, text, text, text, text, text) to service_role;
@@ -425,7 +432,8 @@ create policy own on saves for all to authenticated using (is_member() and user_
 create policy own on history for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
 create policy own_read on watches for select to authenticated using (is_member() and user_id = auth.uid());
 
-create policy read on posts for select to authenticated using (is_member() and (not hidden or user_id = auth.uid() or is_moderator()));
+create policy read on posts for select to authenticated
+  using (is_member() and ((not hidden and not is_blocked(user_id)) or user_id = auth.uid() or is_moderator()));
 create policy own_new on posts for insert to authenticated with check (is_member() and user_id = auth.uid());
 create policy own_edit on posts for update to authenticated using (is_member() and user_id = auth.uid()) with check (user_id = auth.uid());
 create policy own_or_mod_delete on posts for delete to authenticated using (is_member() and (user_id = auth.uid() or is_moderator()));
@@ -444,7 +452,7 @@ create policy own_new on list_items for insert to authenticated
 create policy own_delete on list_items for delete to authenticated
   using (is_member() and exists (select 1 from lists l where l.id = list_id and l.owner = auth.uid()));
 
-create policy read on suggestions for select to authenticated using (is_member());
+create policy read on suggestions for select to authenticated using (is_member() and (added_at is not null or not is_blocked(suggested_by)));
 create policy read on suggestion_votes for select to authenticated using (is_member());
 create policy own_new on suggestion_votes for insert to authenticated with check (can_vote() and user_id = auth.uid());
 create policy own_delete on suggestion_votes for delete to authenticated using (is_member() and user_id = auth.uid());

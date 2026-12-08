@@ -29,6 +29,7 @@ if (process.env.UPGRADE_FROM) {
   await db.exec(sql('./003_community_rules.sql'));
   await db.exec(sql('./004_suggestions.sql'));
   await db.exec(sql('./005_keep_awake.sql'));
+  await db.exec(sql('./006_blocked_members.sql'));
 } else {
   await db.exec(sql('./schema.sql'));
 }
@@ -294,6 +295,36 @@ await refused('at most ten a day', () => rec('kim', 'r4444444444'));
 const theirs = (await admin('select id from suggestions where suggested_by = $1 limit 1', [id.kim]))[0].id;
 await as(id.mod, 'select drop_suggestion($1)', [theirs]);
 ok((await admin('select 1 from suggestions where id = $1', [theirs])).length === 0, 'moderators can remove any suggestion');
+// ---------- blocking puts a member's things away, unblocking brings them back
+const blockedChecks = async (label) => {
+  await join(`zed${label}`);
+  const z = `zed${label}`;
+  const video = `z${label}`.padEnd(11, '0');
+  const wrote = (await as(id[z], `insert into posts (video_id, kind, body) values ('aaaaaaaaaaa', 'comment', 'A long enough comment to earn points here.') returning id`)).rows[0].id;
+  const open = (await rec(z, video)).rows[0].n;
+  const sees = async (who) => ({
+    post: (await as(id[who], 'select 1 from posts where id = $1', [wrote])).rows.length,
+    board: (await as(id[who], 'select 1 from leaderboard() where user_id = $1', [id[z]])).rows.length,
+    open: (await as(id[who], 'select 1 from suggestions where id = $1', [open])).rows.length,
+  });
+  const shows = async (who, post, board, suggestion) => {
+    const got = await sees(who);
+    return got.post === post && got.board === board && got.open === suggestion;
+  };
+  ok(await shows('bo', 1, 1, 1), `${label}: before blocking, others see the comment, points and suggestion`);
+  await as(id.mod, 'insert into blocked (user_id) values ($1)', [id[z]]);
+  ok(await shows('bo', 0, 0, 0), `${label}: blocking hides all three from members`);
+  ok(await shows('mod', 1, 0, 0), `${label}: moderators still see the comment`);
+  await refused(`${label}: nobody can vote in a blocked member's suggestion`, () => as(id.ivy, 'insert into suggestion_votes (suggestion_id) values ($1)', [open]));
+  await as(id.mod, 'delete from blocked where user_id = $1', [id[z]]);
+  ok(await shows('bo', 1, 1, 1), `${label}: unblocking brings all three back`);
+  await as(id.mod, 'insert into blocked (user_id) values ($1)', [id[z]]);
+  await rec('jon', video);
+  ok((await admin('select suggested_by from suggestions where video_id = $1', [video])).map((r) => r.suggested_by).join() === id.jon,
+    `${label}: someone else can suggest a video a blocked member had suggested`);
+  await as(id.mod, 'delete from blocked where user_id = $1', [id[z]]);
+};
+await blockedChecks('first');
 try {
   await admin('select 1');
   await db.exec(sql('./004_suggestions.sql'));
@@ -323,6 +354,16 @@ try {
   await refused('after 005: signed-out callers still cannot call member functions', () => as(null, 'select can_vote()'));
 } catch (error) {
   failures.push(`005_keep_awake.sql: ${error.message}`);
+}
+
+try {
+  await admin('select 1');
+  await db.exec(sql('./006_blocked_members.sql'));
+  await db.exec(sql('./006_blocked_members.sql'));
+  await blockedChecks('after006');
+  await refused('after 006: signed-out callers cannot ask who is blocked', () => as(null, 'select is_blocked($1)', [id.bo]));
+} catch (error) {
+  failures.push(`006_blocked_members.sql: ${error.message}`);
 }
 
 // the one-off updates for the live project run cleanly on top of the full schema (and can be run twice)

@@ -43,6 +43,8 @@ export async function mountPosts(db, root, videoId) {
     return { ...k, list, message };
   });
 
+  let blocked = new Set(); // only moderators can read this list, and only they still see these posts
+
   function show(post, section, reported, count) {
     const mine = post.user_id === me;
     const who = post.profiles ? `${post.profiles.nickname} · ${post.profiles.passing_year}` : 'A member';
@@ -51,6 +53,7 @@ export async function mountPosts(db, root, videoId) {
     const item = make('div', { className: 'post' },
       make('p', { className: 'meta' }, make('b', { className: 'text-bright', textContent: who }), ` · ${day(post.created_at)}`, acts),
       post.hidden && make('p', { className: 'meta warn', textContent: 'Hidden from others until a moderator checks it.' }),
+      blocked.has(post.user_id) && make('p', { className: 'meta warn', textContent: 'From a blocked member. Only moderators can see it.' }),
       body);
     const done = async (request, failed = 'That did not work. Please try again.') => {
       const { error } = await request;
@@ -96,6 +99,7 @@ export async function mountPosts(db, root, videoId) {
     // members see their own reports; moderators see everyone's
     const ids = posts.data.map((p) => p.id);
     const reports = ids.length ? (await db.from('reports').select('post_id,user_id,dismissed').in('post_id', ids)).data ?? [] : [];
+    if (moderator) blocked = new Set((await db.from('blocked').select('user_id')).data?.map((b) => b.user_id));
     for (const section of sections) {
       const items = posts.data.filter((p) => p.kind === section.kind).map((p) => show(p, section,
         reports.some((r) => r.post_id === p.id && r.user_id === me),
