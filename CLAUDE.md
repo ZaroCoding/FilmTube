@@ -107,7 +107,8 @@ dark mood. Colours and fonts live only in `site/design-tokens/tokens.css`
 (background #14181c, accent green #00c030, orange #ff8000; Figtree, with Source
 Serif 4 for descriptions). Topic-list cards show thumbnail and name, never the
 length. `src/lib/card.js` is the one card design; `src/lib/store.js` keeps
-likes etc. on the device until sign-in exists. Build order and rules:
+likes etc. on the device and `sync.js` copies them to the member's account.
+Videos need sign-in (Google, anyone). Build order and rules:
 [BUILD_PLAN.md](BUILD_PLAN.md).
 
 ```powershell
@@ -116,7 +117,7 @@ npm --prefix site run dev
 
 ## Database (`database/`)
 
-`schema.sql` holds every member rule (invites, votes, removal, points) for
+`schema.sql` holds every member rule (sign-up, blocking, votes, removal, points) for
 Supabase; `scripts/11_make_database_seed.py` writes `seed.sql` (launch videos,
 not committed). Change a rule only together with its test:
 

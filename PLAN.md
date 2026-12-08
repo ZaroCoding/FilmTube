@@ -375,3 +375,56 @@ awaiting approval) and replaces the text below where they differ.**
   deploying to Cloudflare Pages (or Vercel) with auto-deploy on push, plus
   setting up the database service and its secrets.
 - Add Open Graph images for each track, a sitemap, a favicon and a 404 page.
+
+## Stage 9 — Members' own videos (*Plan mode*) — planned, not built
+
+Asked for by the owner on 2026-12-08: members can upload videos they made.
+Needs sign-in (Stage 6) first. The details below are Claude's proposal and are
+**not yet approved**.
+
+### Open decision: where the video files live
+
+| Option | How a member adds a video | Cost and catch |
+|---|---|---|
+| **A. Through YouTube (recommended)** | Uploads to their own YouTube (public or unlisted), pastes the link on FilmTube | Free. Needs a YouTube account. An unlisted video can be watched by anyone who has the link |
+| B. Straight to FilmTube | Picks a file on their phone or computer | Video files are large and free storage fills quickly, so this likely means a paid service. Moderators become responsible for what we host |
+
+Check current storage prices and limits before choosing B.
+
+### Proposed rules (written for option A)
+
+- A separate **"Members' work"** page. Member videos never mix into the topic
+  lists, home grid, "Surprise me" or "up next" of the curated videos, which
+  keep their "must teach something" bar (showreels and short films are out
+  there).
+- Adding one: link, title, kind (short film, edit, photo video, other), the
+  member's role in it, an optional "what I'd like feedback on", and a tick
+  that it is their own work or they made it with the team.
+- Any length, including under 3 minutes.
+- It appears at once, with no 5-vote wait, shown as "by <nickname>, batch of
+  <year>".
+- Other members can like and comment. The owner of the video can edit or
+  remove it.
+- Report button; moderators can hide it.
+- Limit of 3 new videos per member per week.
+- No leaderboard points for uploading or watching member work, so points can't
+  be farmed.
+
+### Build steps, when approved
+
+1. Database rules and their tests (`database/`).
+2. Link check on the server, shared with "recommend a video".
+3. "Add my video" form, "Members' work" page, member video page.
+4. Moderator controls and reports.
+5. Safety tests: nobody can edit another member's video, outsiders can't see
+   the page, hidden videos stay hidden. About page gets the house rules.
+
+### Technical notes (for Claude)
+
+- Prefer a separate `member_videos` table: `videos` drives points, the
+  thin-topic count and the curated lists. Likes, comments and reports point at
+  `videos` / `posts`, so they need extending to cover it.
+- `ping_watch` treats any video as at least 180 s long; don't reuse it for
+  member work.
+- oEmbed confirms a video exists and can be embedded, not that the member made
+  it; that rests on the tick box and reports.

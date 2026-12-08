@@ -1,7 +1,7 @@
 # FilmTube: plan for building the real site (Stage 6)
 
-Written 2026-12-07, updated the same day with your new features and invite-only
-launch. Nothing in it has been built. The points table is **not yet approved**.
+Written 2026-12-07, updated with your new features; open sign-up replaced invite-only on
+2026-12-08. Nothing in it has been built. The points table is **not yet approved**.
 
 **Status (2026-12-07):**
 - Step 1 (Gemini descriptions): done. The owner approved removing 161 weak
@@ -17,6 +17,12 @@ launch. Nothing in it has been built. The points table is **not yet approved**.
   locally (`npm --prefix database test`). Still to do once the Supabase project
   exists: run the SQL, connect sign-in, build the member screens, write the
   server function that checks suggested links, and repeat the safety tests live.
+
+**Sign-in (2026-12-08):** Supabase project created, rules and 822 videos loaded,
+Google sign-in published. Profile page built (`site/src/pages/profile.astro`) and
+put online the same day, after the owner tested it. Saved videos sync to the account (`site/src/lib/sync.js`);
+`database/002_account_sync.sql` has been run on the live database.
+The two `PUBLIC_SUPABASE_*` values are Cloudflare build variables.
 
 ## What you get
 
@@ -41,15 +47,16 @@ they do is saved and seen by others.
 Confirmed by you (2026-12-07):
 - A suggested video is added when **5 members other than the suggester** vote yes.
 - A video is **hidden when 5 members** ask to remove it. Moderators can restore it.
-- **Invite only for now.** Moderators keep a list of invited email addresses.
-  Try institute accounts first, starting with yours; if they fail, use members'
-  personal Gmail. The invite list works with either.
+- **Open sign-up** (owner, 2026-12-08, replaces invite only): anyone with the
+  link signs in with any Google account and registers with name, nickname and
+  passing year. Moderators can block a person. All member data is in Supabase.
 - Comments and notes have a **report** button; moderators can hide them.
 - Notes are short "watch this because..." lines; comments are general talk.
 
 My choices for details we haven't discussed. Change any of them:
-- While invite only, the whole site asks you to sign in. (The video links
-  themselves are public YouTube videos, so they are not treated as secret.)
+- **Members only** (owner, 2026-12-08): videos need sign-in and registration;
+  About and Privacy stay open. The lock is in the browser: the video links are
+  public YouTube videos and are not treated as secret.
 - Others see your nickname and passing year. Only moderators see your full name.
 - Like counts are shown. Dislike counts are visible to moderators only.
 - A suggestion needs a link **and a topic** (one tap), so it lands in the right
@@ -93,9 +100,9 @@ I stop after each step and show you the result.
 | 1. Finish the video data | Gemini writes the 680 missing descriptions and levels and re-checks the 14 doubtful videos. First a 20-video test against ones Opus already wrote | Put one free Gemini key in `.env` | Read samples and any videos they'd drop |
 | 2. Build the site without accounts | Turn the mockup into the real pages | Nothing | Browse and watch all videos on your computer |
 | 3. Put a private copy online | Save to GitHub, publish a test address | Create GitHub and Cloudflare accounts (I guide each click) | Open it on your phone |
-| 4. Sign-in | Database, invite-only sign-in, profiles | Create the Supabase project and Google sign-in setup; **test with your institute account** | Sign in |
+| 4. Sign-in | Database, Google sign-in, registration form | Create the Supabase project and Google sign-in setup; **test with your account** | Sign in |
 | 5. Personal features | Like, dislike, watched, watch later, history, own lists | Nothing | Keep your own lists across devices |
-| 6. Community features | Notes, comments, report, suggest, vote, remove, New page, points, leaderboard, moderator page with invite list | Name 2 or more moderators | Try voting with a few members |
+| 6. Community features | Notes, comments, report, suggest, vote, remove, New page, points, leaderboard, moderator page with blocking | Name 2 or more moderators | Try voting with a few members |
 | 7. Safety testing | Check nobody can vote twice, read full names, or change another member's things | Ask 5 or 6 members to try it | Trust it |
 | 8. Polish and launch | Design critique, phone checks, speed and accessibility (PLAN stages 7-8) | Share the link | Launch |
 
@@ -104,13 +111,12 @@ checks samples, Gemini does the writing.
 
 ## Risks to settle early
 
-- **Sign-in with institute mail:** you say it works on outside sites. We
-  confirm with your account at the start of step 4.
-- **Points can be gamed** by friends voting for each other. Invite only limits
-  this, and moderators can remove videos.
+- **Strangers and fake accounts:** with open sign-up, one person with five
+  Google accounts could add or hide a video, or farm points. Moderators can
+  block accounts and restore videos; the vote number can be raised.
 - **Five votes needs five active members.** With a small group, suggestions will
   wait. The number is a setting we can lower.
-- **Privacy:** we store names and institute emails. The About page will say so,
+- **Privacy:** we store names and email addresses. The About page will say so,
   and anyone can ask to be deleted.
 - **Backups:** I'll add a script that saves a copy of members' data to your
   computer. That copy is never committed to GitHub.
@@ -123,12 +129,12 @@ checks samples, Gemini does the writing.
   added by members. Hidden and added videos are read from the database.
 - Supabase tables: profiles, moderators, reactions, saves, notes_comments,
   reports, lists, list_items, suggestions, suggestion_votes, removal_requests,
-  added_videos, hidden_videos, invites, watch_events (points are computed in the
+  added_videos, hidden_videos, blocked, watch_events (points are computed in the
   database, never sent by the browser).
 - Every rule is enforced in the database (row level security, unique keys,
   triggers), never only in the browser. New tables need explicit grants.
-- Sign-up is rejected server-side unless the verified email is on the invite
-  list. The number of votes is one setting (default 5).
+- A member is a signed-in account with a profile row and no `blocked` row. The
+  number of votes is one setting (default 5).
 - Watch points use played seconds from the YouTube iframe API, not position.
 - Step 1: `GEMINI_API_KEY` in `.env`, about 20 videos per request, public video
   details only, cached and resumable.

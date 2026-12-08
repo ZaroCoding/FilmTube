@@ -64,6 +64,11 @@
   .bar { height: 5px; background: var(--color-raise); border-radius: 3px; max-width: 360px; margin: 10px 0 4px; }
   .bar i { display: block; height: 100%; width: 0; background: var(--color-green); border-radius: 3px; }
   .prose p { margin: 8px 0; max-width: 65ch; }
+  .prose .notice { font-size: 17px; font-weight: 700; color: var(--color-bright); }
+  .form { display: grid; gap: 12px; max-width: 360px; margin-top: 16px; }
+  .form label { display: grid; gap: 4px; }
+  .primary { background: var(--color-green); color: #06210d; font-weight: 700; }
+  .primary:hover { color: #06210d; }
 }
 
 @media (max-width: 1000px) {

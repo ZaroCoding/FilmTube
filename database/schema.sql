@@ -8,11 +8,6 @@ create table settings (
 );
 insert into settings default values;
 
-create table invites (
-  email text primary key check (email = lower(email)),
-  invited_at timestamptz not null default now()
-);
-
 create table moderators (user_id uuid primary key references auth.users on delete cascade);
 
 create table profiles (
@@ -21,6 +16,12 @@ create table profiles (
   nickname text not null check (char_length(nickname) between 2 and 30),
   passing_year int not null check (passing_year between 1950 and 2100),
   joined_at timestamptz not null default now()
+);
+
+-- Anyone with a Google account may register; moderators can block people.
+create table blocked (
+  user_id uuid primary key references auth.users on delete cascade,
+  blocked_at timestamptz not null default now()
 );
 
 create table videos (
@@ -39,6 +40,7 @@ create table reactions (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   video_id text not null references videos on delete cascade,
   kind text not null check (kind in ('like', 'dislike')),
+  reacted_at timestamptz not null default now(),
   primary key (user_id, video_id)
 );
 
@@ -48,6 +50,14 @@ create table saves (
   kind text not null check (kind in ('later', 'seen')),
   saved_at timestamptz not null default now(),
   primary key (user_id, video_id, kind)
+);
+
+-- Videos you opened, newest first; one row per video (opening it again moves it to the top).
+create table history (
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  video_id text not null references videos on delete cascade,
+  visited_at timestamptz not null default now(),
+  primary key (user_id, video_id)
 );
 
 create table watches (
@@ -119,21 +129,15 @@ create table removal_requests (
 );
 
 -- ---------------------------------------------------------------- who is who
+create function can_register() returns boolean language sql stable security definer set search_path = public as
+$$ select auth.uid() is not null and not exists (select 1 from blocked where user_id = auth.uid()) $$;
+
+-- A member has registered (filled in their profile) and is not blocked.
 create function is_member() returns boolean language sql stable security definer set search_path = public as
-$$ select exists (select 1 from auth.users u join invites i on i.email = lower(u.email) where u.id = auth.uid()) $$;
+$$ select can_register() and exists (select 1 from profiles where id = auth.uid()) $$;
 
 create function is_moderator() returns boolean language sql stable security definer set search_path = public as
 $$ select is_member() and exists (select 1 from moderators where user_id = auth.uid()) $$;
-
--- Sign-up is refused unless the email was invited.
-create function require_invite() returns trigger language plpgsql security definer set search_path = public as $$
-begin
-  if not exists (select 1 from invites where email = lower(new.email)) then
-    raise exception 'FilmTube is invite only';
-  end if;
-  return new;
-end $$;
-create trigger invite_only before insert on auth.users for each row execute function require_invite();
 
 -- Full names: only your own, or anyone's for moderators.
 create function profile_with_name(who uuid default auth.uid()) returns setof profiles
@@ -176,6 +180,16 @@ begin
   return null;
 end $$;
 create trigger count_removal after insert on removal_requests for each row execute function count_removal();
+
+-- Blocking someone also withdraws their open votes and removal requests.
+create function drop_blocked_votes() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  delete from suggestion_votes v using suggestions s
+    where v.suggestion_id = s.id and s.added_at is null and v.user_id = new.user_id;
+  delete from removal_requests where user_id = new.user_id;
+  return null;
+end $$;
+create trigger drop_blocked_votes after insert on blocked for each row execute function drop_blocked_votes();
 
 -- Called only by the server function that has checked the link with YouTube.
 create function suggest(who uuid, video text, video_title text, video_channel text, video_topic text, reason text)
@@ -270,34 +284,37 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
-grant execute on function is_member(), is_moderator(), profile_with_name(uuid), ping_watch(text, int, int),
+grant execute on function can_register(), is_member(), is_moderator(), profile_with_name(uuid), ping_watch(text, int, int),
   like_count(text), dislike_count(text), leaderboard(timestamptz), set_post_hidden(bigint, boolean),
   restore_video(text) to authenticated;
 grant execute on function suggest(uuid, text, text, text, text, text) to service_role;
 
 grant select on settings, videos, posts, reports, lists, list_items, suggestions, suggestion_votes,
-  removal_requests, reactions, saves, watches, invites, moderators to authenticated;
+  removal_requests, reactions, saves, watches, blocked, moderators to authenticated;
 grant select (id, nickname, passing_year, joined_at) on profiles to authenticated;
 grant insert (id, full_name, nickname, passing_year), update (full_name, nickname, passing_year) on profiles to authenticated;
 grant insert (video_id, kind), update (kind), delete on reactions to authenticated;
 grant insert (video_id, kind), delete on saves to authenticated;
+-- the browser saves a visit with an upsert, which updates every column it sends
+grant select, insert (video_id, visited_at), update (video_id, visited_at), delete on history to authenticated;
 grant insert (video_id, kind, body), update (body), delete on posts to authenticated;
 grant insert (post_id) on reports to authenticated;
 grant insert (name), update (name), delete on lists to authenticated;
 grant insert (list_id, video_id), delete on list_items to authenticated;
 grant insert (suggestion_id), delete on suggestion_votes to authenticated;
 grant insert (video_id) on removal_requests to authenticated;
-grant insert (email), delete on invites to authenticated;
+grant insert (user_id), delete on blocked to authenticated;
 
 create policy read on settings for select to authenticated using (is_member());
 create policy read on videos for select to authenticated using (is_member());
 
 create policy read on profiles for select to authenticated using (is_member());
-create policy own_new on profiles for insert to authenticated with check (is_member() and id = auth.uid());
+create policy own_new on profiles for insert to authenticated with check (can_register() and id = auth.uid());
 create policy own_edit on profiles for update to authenticated using (is_member() and id = auth.uid()) with check (id = auth.uid());
 
 create policy own on reactions for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
 create policy own on saves for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
+create policy own on history for all to authenticated using (is_member() and user_id = auth.uid()) with check (is_member() and user_id = auth.uid());
 create policy own_read on watches for select to authenticated using (is_member() and user_id = auth.uid());
 
 create policy read on posts for select to authenticated using (is_member() and (not hidden or user_id = auth.uid() or is_moderator()));
@@ -327,5 +344,6 @@ create policy own_delete on suggestion_votes for delete to authenticated using (
 create policy read on removal_requests for select to authenticated using (is_member());
 create policy own_new on removal_requests for insert to authenticated with check (is_member() and user_id = auth.uid());
 
-create policy mods on invites for all to authenticated using (is_moderator()) with check (is_moderator());
+create policy mods on blocked for all to authenticated using (is_moderator())
+  with check (is_moderator() and not exists (select 1 from moderators m where m.user_id = blocked.user_id));
 create policy mod_read on moderators for select to authenticated using (is_moderator() or user_id = auth.uid());

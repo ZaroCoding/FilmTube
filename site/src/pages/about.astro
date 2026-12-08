@@ -4,7 +4,7 @@ import { ALL } from '../lib/videos.js';
 const count = (source) => ALL.filter((v) => v.sources.includes(source)).length;
 const sources = ['Educator channels', 'Reddit', 'Stack Exchange', 'Hacker News', 'Curated lists'];
 ---
-<Base title="About" section="about">
+<Base open title="About" section="about">
   <div class="prose">
     <h1>About FilmTube</h1>
     <p>{ALL.length} YouTube videos that teach filmmaking, photography, cinematography and editing, for the filmmaking society at IIT Kharagpur. Inspired by HackerTube.</p>
@@ -14,7 +14,7 @@ const sources = ['Educator channels', 'Reddit', 'Stack Exchange', 'Hacker News',
     <h2>What gets in</h2>
     <p>Videos that teach a real skill or build a deeper sense of the art. No unboxings, vlogs, showreels, trailers or listicles.</p>
     <h2>Your data</h2>
-    <p>Likes, watched marks, watch later and history are stored only in this browser. Videos play through YouTube. <a href="/privacy/">Privacy policy</a>.</p>
+    <p>Your profile, likes, watched marks, watch later, history and lists are saved to your account, so they follow you across devices. Videos play through YouTube. <a href="/privacy/">Privacy policy</a>.</p>
     <h2>Keyboard</h2>
     <p><b>/</b> search · <b>j</b> next video · <b>k</b> previous · <b>w</b> watch later (when the player itself is not selected)</p>
   </div>

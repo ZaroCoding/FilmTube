@@ -1,12 +1,12 @@
 ---
-// A wall of the videos saved on this device: liked, watch later or history.
+// A wall of your saved videos: liked, watch later or history.
 import Base from './Base.astro';
 interface Props { title: string; list: 'like' | 'later' | 'history'; section: string; empty: string }
 const { title, list, section, empty } = Astro.props;
 ---
 <Base title={title} section={section}>
   <h1>{title}</h1>
-  <p class="meta" style="margin:6px 0 18px">Saved on this device only, until sign-in arrives.</p>
+  <p class="meta" style="margin:6px 0 18px">Saved to your account, so it follows you to every device.</p>
   <p id="empty" hidden>{empty}</p>
   <div class="wall" id="saved" data-list={list}></div>
   <script>

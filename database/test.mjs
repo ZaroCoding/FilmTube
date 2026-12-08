@@ -38,7 +38,6 @@ const refused = async (name, run) => {
 // ---------- people
 const names = ['asha', 'bo', 'chi', 'dev', 'eli', 'fay', 'gus', 'mod'];
 const id = {};
-for (const n of names) await admin('insert into invites (email) values ($1)', [`${n}@x.test`]);
 for (const n of names) {
   id[n] = (await admin('insert into auth.users (email) values ($1) returning id', [`${n}@x.test`]))[0].id;
   await as(id[n], 'insert into profiles (id, full_name, nickname, passing_year) values ($1, $2, $3, 2028)', [id[n], `Full ${n}`, n]);
@@ -47,7 +46,10 @@ await admin('insert into moderators values ($1)', [id.mod]);
 await admin(`insert into videos (id, title, topic, duration_sec) values
   ('aaaaaaaaaaa', 'Short one', 'editing', 600), ('bbbbbbbbbbb', 'Long one', 'sound', 4000)`);
 
-await refused('an uninvited email cannot sign up', () => db.query(`insert into auth.users (email) values ('stranger@x.test') returning id`));
+const newcomer = (await admin(`insert into auth.users (email) values ('new@x.test') returning id`))[0].id;
+await refused('signed in but not registered: reads nothing', () => as(newcomer, 'select * from videos'));
+await refused('signed in but not registered: cannot ask for removal', () => as(newcomer, `insert into removal_requests (video_id) values ('aaaaaaaaaaa')`));
+await refused('cannot register in another name', () => as(id.bo, `insert into profiles (id, full_name, nickname, passing_year) values ($1, 'Fake', 'fake', 2028)`, [newcomer]));
 await refused('signed-out visitors read nothing', () => as(null, 'select * from videos'));
 
 // ---------- privacy
@@ -57,8 +59,7 @@ await refused("members cannot fetch another's full name", () => as(id.bo, 'selec
 ok((await as(id.mod, 'select * from profile_with_name($1)', [id.asha])).rows[0]?.full_name === 'Full asha', 'moderators see full names');
 await refused('members cannot edit another profile', () => as(id.bo, `update profiles set nickname = 'zz' where id = $1`, [id.asha]));
 await refused('members cannot make themselves moderator', () => as(id.bo, 'insert into moderators values ($1)', [id.bo]));
-await refused('members cannot read the invite list', () => as(id.bo, 'select * from invites'));
-await refused('members cannot invite people', () => as(id.bo, `insert into invites (email) values ('friend@x.test')`));
+await refused('members cannot block people', () => as(id.bo, 'insert into blocked (user_id) values ($1)', [id.asha]));
 
 // ---------- likes and lists
 await as(id.asha, `insert into reactions (video_id, kind) values ('aaaaaaaaaaa', 'dislike')`);
@@ -69,6 +70,43 @@ await refused('cannot react as someone else', () => as(id.bo, `insert into react
 const list = (await as(id.asha, `insert into lists (name) values ('Before your first film') returning id`)).rows[0].id;
 await refused("cannot add to another's list", () => as(id.bo, `insert into list_items (list_id, video_id) values ($1, 'aaaaaaaaaaa')`, [list]));
 await refused("cannot delete another's list", () => as(id.bo, 'delete from lists where id = $1', [list]));
+
+// ---------- saved to your account (the exact statements the browser sends, see site/src/lib/sync.js)
+const saveLater = () => as(id.dev, `insert into saves (video_id, kind) values ('aaaaaaaaaaa', 'later') on conflict (user_id, video_id, kind) do nothing`);
+await saveLater();
+await saveLater();
+ok((await as(id.dev, 'select * from saves')).rows.length === 1, 'saving the same video twice keeps one row');
+await as(id.dev, `delete from reactions where video_id in ('aaaaaaaaaaa')`);
+await as(id.dev, `insert into reactions (video_id, kind) values ('aaaaaaaaaaa', 'like')`);
+await as(id.dev, `delete from reactions where video_id in ('aaaaaaaaaaa')`);
+await as(id.dev, `insert into reactions (video_id, kind) values ('aaaaaaaaaaa', 'dislike')`);
+const mine = (await as(id.dev, 'select video_id, kind, reacted_at from reactions where user_id = $1', [id.dev])).rows;
+ok(mine.length === 1 && mine[0].kind === 'dislike' && mine[0].reacted_at, 'changing like to dislike leaves one dated reaction');
+await refused('cannot backdate a reaction', () => as(id.dev, `update reactions set reacted_at = now() - interval '1 year'`));
+const devList = (await as(id.dev, `insert into lists (name) values ('Lighting') returning id`)).rows[0].id;
+const addItem = () => as(id.dev, `insert into list_items (list_id, video_id) values ($1, 'bbbbbbbbbbb') on conflict (list_id, video_id) do nothing`, [devList]);
+await addItem();
+await addItem();
+ok((await as(id.dev, 'select l.id, i.video_id from lists l join list_items i on i.list_id = l.id where l.owner = $1', [id.dev])).rows.length === 1, 'own list keeps one copy of a video');
+await as(id.dev, 'update lists set name = $2 where id = $1', [devList, 'Lighting basics']);
+
+const visit = (who, video, at) => as(who, `insert into history (video_id, visited_at) values ($1, $2)
+  on conflict (user_id, video_id) do update set video_id = excluded.video_id, visited_at = excluded.visited_at`, [video, at]);
+await visit(id.dev, 'aaaaaaaaaaa', '2026-01-01T00:00:00Z');
+await visit(id.dev, 'bbbbbbbbbbb', '2026-01-02T00:00:00Z');
+await visit(id.dev, 'aaaaaaaaaaa', '2026-01-03T00:00:00Z');
+const seenOrder = (await as(id.dev, 'select video_id from history order by visited_at desc')).rows.map((r) => r.video_id);
+ok(seenOrder.join() === 'aaaaaaaaaaa,bbbbbbbbbbb', 'opening a video again moves it to the top of history');
+ok((await as(id.eli, 'select * from history')).rows.length === 0, "others cannot read your history");
+await refused('cannot add to another person\'s history', () => as(id.eli, `insert into history (user_id, video_id) values ($1, 'aaaaaaaaaaa')`, [id.dev]));
+await refused("cannot change another person's history", () => as(id.eli, `update history set visited_at = now() where user_id = $1`, [id.dev]));
+await refused("cannot delete another person's history", () => as(id.eli, `delete from history where user_id = $1`, [id.dev]));
+await refused('cannot hand your history to someone else', () => as(id.dev, 'update history set user_id = $1', [id.eli]));
+await refused('signed in but not registered: no history', () => as(newcomer, `insert into history (video_id) values ('aaaaaaaaaaa')`));
+await refused('signed-out visitors have no history', () => as(null, 'select * from history'));
+await refused('history only of real videos', () => visit(id.dev, 'zzzzzzzzzzz', '2026-01-04T00:00:00Z'));
+await as(id.dev, `delete from history where video_id = 'bbbbbbbbbbb'`);
+ok((await as(id.dev, 'select * from history')).rows.length === 1, 'you can delete your own history');
 
 // ---------- comments
 const long = 'This explains cutting on movement really well.';
@@ -128,13 +166,31 @@ await as(id.gus, 'insert into reports (post_id) values ($1)', [post]);
 ok((await as(id.mod, 'select * from reports')).rows.length === 1, 'moderators see reports');
 await as(id.mod, 'select set_post_hidden($1, true)', [post]);
 ok((await as(id.bo, 'select * from posts where id = $1', [post])).rows.length === 0, 'hidden comments disappear for others');
-await admin(`delete from invites where email = 'gus@x.test'`);
-await refused('removing an invite removes access', () => as(id.gus, 'select * from videos'));
 const s2 = (await admin(`select suggest($1, 'ddddddddddd', 'Another', 'Chan', 'sound', '') id`, [id.asha]))[0].id;
-await refused('a removed person cannot vote', () => as(id.gus, 'insert into suggestion_votes (suggestion_id) values ($1)', [s2]));
+await as(id.gus, 'insert into suggestion_votes (suggestion_id) values ($1)', [s2]);
+await as(id.gus, `insert into removal_requests (video_id) values ('bbbbbbbbbbb')`);
+await as(id.mod, 'insert into blocked (user_id) values ($1)', [id.gus]);
+await refused('a blocked person loses access', () => as(id.gus, 'select * from videos'));
+await refused('a blocked person cannot keep history', () => as(id.gus, `insert into history (video_id) values ('aaaaaaaaaaa')`));
+ok((await admin('select 1 from removal_requests where user_id = $1', [id.gus])).length === 0, "blocking withdraws removal requests");
+await refused('a blocked person cannot unblock themself', () => as(id.gus, 'delete from blocked where user_id = $1', [id.gus]));
+await refused('moderators cannot be blocked', () => as(id.mod, 'insert into blocked (user_id) values ($1)', [id.mod]));
+await refused('a blocked person cannot vote', () => as(id.gus, 'insert into suggestion_votes (suggestion_id) values ($1)', [s2]));
 await refused('cannot vote in another name', () => as(id.bo, 'insert into suggestion_votes (suggestion_id, user_id) values ($1, $2)', [s2, id.chi]));
-ok((await admin('select 1 from suggestion_votes where suggestion_id = $1', [s2])).length === 0, 'no stray votes were stored');
-await refused('a removed person cannot ask for removal', () => as(id.gus, `insert into removal_requests (video_id) values ('aaaaaaaaaaa')`));
+ok((await admin('select 1 from suggestion_votes where suggestion_id = $1', [s2])).length === 0, 'blocking withdraws open votes and none are added');
+await refused('a blocked person cannot ask for removal', () => as(id.gus, `insert into removal_requests (video_id) values ('aaaaaaaaaaa')`));
+
+// the one-off update for the live project runs cleanly on top of the full schema (and can be run twice)
+try {
+  await admin('select 1');
+  const update = readFileSync(new URL('./002_account_sync.sql', import.meta.url), 'utf8');
+  await db.exec(update);
+  await db.exec(update);
+  ok((await as(id.dev, 'select * from history')).rows.length === 1, '002 update keeps existing history');
+  await refused('after 002: others still cannot read your history', async () => as(id.eli, 'select * from history'));
+} catch (error) {
+  failures.push(`002_account_sync.sql: ${error.message}`);
+}
 
 // the real launch list loads cleanly
 try {

@@ -1,17 +1,26 @@
 ---
 import '../styles/global.css';
-interface Props { title?: string; section?: string; description?: string }
-const { title, section = '', description = 'Must-watch videos on filmmaking, photography, cinematography and editing, for the filmmaking society at IIT Kharagpur.' } = Astro.props;
+interface Props { title?: string; section?: string; description?: string; open?: boolean }
+const { title, section = '', open = false, description = 'Must-watch videos on filmmaking, photography, cinematography and editing, for the filmmaking society at IIT Kharagpur.' } = Astro.props;
+// Videos are for members only; pages marked `open` are for everyone.
+// Without the database settings nobody could sign in, so nothing is locked.
+const locked = !open && Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 const nav = [
   ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'],
   ['liked', '/liked/', 'Liked'], ['later', '/later/', 'Watch later'], ['history', '/history/', 'History'],
-  ['about', '/about/', 'About'],
+  ['about', '/about/', 'About'], ['profile', '/profile/', 'Sign in'],
 ];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {locked && <script is:inline>
+    // runs before anything is drawn; profile.astro sets the flag once someone has joined
+    try {
+      if (!localStorage.getItem('filmtube-member') || !Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))) location.replace('/profile/');
+    } catch { location.replace('/profile/'); }
+  </script>}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -38,8 +47,21 @@ const nav = [
   </div>
   <script>
     import { paint, toggle } from '../lib/store.js';
+    import { startSync } from '../lib/account.js';
+
+    // supabase-js keeps the session under this kind of key; no need to load it on every page
+    let signedIn = false;
+    let member = false;
+    try {
+      signedIn = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k));
+      member = signedIn && Boolean(localStorage.getItem('filmtube-member'));
+    } catch { /* storage blocked: treated as signed out */ }
+    if (signedIn) document.querySelector('.side a[href="/profile/"]').textContent = 'Profile';
+    // visitors only see the links that work for them
+    if (!member) document.querySelectorAll<HTMLElement>('.top form, .side button, .side a:not([href="/about/"], [href="/profile/"])').forEach((e) => { e.hidden = true; });
 
     paint();
+    startSync();
     addEventListener('pageshow', () => paint());
     addEventListener('storage', () => paint());
 

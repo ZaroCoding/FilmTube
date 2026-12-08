@@ -11,7 +11,7 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
     <input class="field" name="name" required maxlength="60" placeholder="Name a new list, e.g. Watch before your first film" aria-label="New list name" style="flex:1;max-width:420px" />
     <button class="btn">Create list</button>
   </form>
-  <p class="meta">Saved on this device. Sharing them with other members comes with sign-in.</p>
+  <p class="meta">Saved to your account, so they follow you to every device.</p>
   <div class="lists" id="mine"></div>
   <h2>By topic</h2>
   <div class="lists">
@@ -35,6 +35,7 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
       paint(mine);
     }
     draw();
+    document.addEventListener('filmtube:changed', draw);
     const form = document.getElementById('new-list') as HTMLFormElement;
     form.addEventListener('submit', (e) => {
       e.preventDefault();

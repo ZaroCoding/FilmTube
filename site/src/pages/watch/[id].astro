@@ -64,6 +64,7 @@ const why = v.why_watch || v.note;
         + '<option value="new">＋ New list…</option>';
     };
     fill();
+    document.addEventListener('filmtube:changed', fill);
     select.addEventListener('change', () => {
       let key = select.value;
       if (key === 'new') {

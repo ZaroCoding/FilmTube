@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base open title="Profile" section="profile">
+  <div class="prose">
+    <h1>Your profile</h1>
+    <p id="status" class="notice" role="status">Loading…</p>
+
+    <div id="out" hidden>
+      <p>Sign in to watch. Anyone can join with a Google account.</p>
+      <button type="button" class="btn primary" id="signin">Continue with Google</button>
+      <p><a class="link" href="/privacy/">What we store about you</a></p>
+    </div>
+
+    <form id="form" class="form" hidden>
+      <label>Full name (only you and moderators see it)
+        <input class="field" name="full_name" required minlength="2" maxlength="80" autocomplete="name" />
+      </label>
+      <label>Batch nickname
+        <input class="field" name="nickname" required minlength="2" maxlength="30" autocomplete="nickname" />
+      </label>
+      <label>Passing year
+        <input class="field" name="passing_year" type="number" required min="1950" max="2100" inputmode="numeric" />
+      </label>
+      <button class="btn primary" id="save">Join FilmTube</button>
+    </form>
+
+    <p id="who" hidden></p>
+    <button type="button" class="btn" id="signout" hidden>Sign out</button>
+  </div>
+
+  <script>
+    import { db } from '../lib/supabase.js';
+    import { clearLocalCopy } from '../lib/account.js';
+
+    const el = (id: string) => document.getElementById(id);
+    const form = el('form') as HTMLFormElement;
+    const say = (text: string) => { el('status').textContent = text; el('status').hidden = !text; };
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+
+    // remembered so the other pages can open without asking the database each time
+    const remember = (member: boolean) => {
+      if (member) localStorage.setItem('filmtube-member', '1');
+      else localStorage.removeItem('filmtube-member');
+    };
+
+    async function show() {
+      if (!db) return say('Sign-in is not available yet.');
+      // Google sends people back with ?error_description=... when they cancel
+      const query = new URLSearchParams(location.search);
+      const failed = query.has('error');
+      const fromGoogle = query.has('code'); // read before the library tidies the address
+      const { data: { session } } = await db.auth.getSession();
+      if (!session) {
+        remember(false);
+        el('out').hidden = false;
+        return say(failed ? 'Sign-in did not finish. Please try again.' : '');
+      }
+      el('who').textContent = `Signed in as ${session.user.email}`;
+      el('who').hidden = el('signout').hidden = false;
+
+      const allowed = await db.rpc('can_register');
+      if (allowed.error) return say('Could not reach the database. Please reload the page.');
+      if (!allowed.data) { remember(false); return say('This account has been blocked by a moderator.'); }
+
+      const mine = await db.rpc('profile_with_name');
+      if (mine.error) return say('Could not load your profile. Please reload the page.');
+      const profile = mine.data[0];
+      const wasLocked = !localStorage.getItem('filmtube-member');
+      remember(Boolean(profile));
+      // just signed in, or sent here by the lock: a member goes straight to the videos
+      if (profile && (fromGoogle || wasLocked)) return location.replace('/');
+      for (const name of ['full_name', 'nickname', 'passing_year']) field(name).value = profile?.[name] ?? '';
+      if (!profile) field('full_name').value = session.user.user_metadata.full_name ?? '';
+      let isNew = !profile;
+      el('save').textContent = isNew ? 'Join FilmTube' : 'Save changes';
+      form.hidden = false;
+      say(isNew ? 'One last step to join.' : 'You are a member.');
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const row = {
+          full_name: field('full_name').value.trim(),
+          nickname: field('nickname').value.trim(),
+          passing_year: Number(field('passing_year').value),
+        };
+        const { error } = isNew
+          ? await db.from('profiles').insert({ id: session.user.id, ...row })
+          : await db.from('profiles').update(row).eq('id', session.user.id);
+        if (error) return say('Could not save. Check each box and try again.');
+        remember(true);
+        location.href = '/';
+      };
+    }
+
+    el('signin').addEventListener('click', async () => {
+      const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/profile/` } });
+      if (error) say('Could not start sign-in. Please try again.');
+    });
+    el('signout').addEventListener('click', async () => {
+      await clearLocalCopy(); // so the next person on this computer starts empty
+      await db.auth.signOut({ scope: 'local' });
+      remember(false);
+      location.href = '/profile/';
+    });
+    show();
+  </script>
+</Base>
