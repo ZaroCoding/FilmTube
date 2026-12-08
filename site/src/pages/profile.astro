@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ALL } from '../lib/videos.js';
 ---
 <Base open title="Profile" section="profile">
   <div class="prose">
-    <h1>Your profile</h1>
+    <h1 id="title">Your profile</h1>
     <p id="status" class="notice" role="status">Loading…</p>
 
     <div id="out" hidden>
+      <p class="serif">{ALL.length} YouTube videos that teach filmmaking, photography, cinematography and editing, picked for the filmmaking society at IIT Kharagpur.</p>
       <p>Sign in to watch. Anyone can join with a Google account.</p>
       <button type="button" class="btn primary" id="signin">Continue with Google</button>
       <p><a class="link" href="/privacy/">What we store about you</a></p>
@@ -57,6 +59,7 @@ import Base from '../layouts/Base.astro';
       if (!session) {
         remember(false);
         el('out').hidden = false;
+        el('title').textContent = 'Welcome to FilmTube';
         return say(failed ? 'Sign-in did not finish. Please try again.' : '');
       }
       el('who').textContent = `Signed in as ${session.user.email}`;

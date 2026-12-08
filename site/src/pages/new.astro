@@ -6,6 +6,7 @@ import { card } from '../lib/card.js';
 const newest = [...ALL].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 45).map(compact);
 ---
 <Base title="New" section="new">
+  <div class="feed">
   <h1>New</h1>
   <section id="members" hidden>
     <h2>Added by members</h2>
@@ -13,6 +14,7 @@ const newest = [...ALL].sort((a, b) => b.published.localeCompare(a.published)).s
   </section>
   <h2>Most recently published on the list</h2>
   <div class="grid-feed" set:html={newest.map((v) => card(v)).join('')} />
+  </div>
   <script>
     import { card } from '../lib/card.js';
     import { paint } from '../lib/store.js';

@@ -13,6 +13,7 @@ const videos = byTrack(track).map(compact);
     <div class="bar"><i></i></div>
     <p class="meta" data-count></p>
   </div>
+  <h2 class="sr-only">Videos in order</h2>
   <div class="wall" data-topic={track} set:html={videos.map((v, i) => card(v, { rank: i + 1, meta: false })).join('')} />
   <script>
     // members' additions to this topic go at the end of the wall

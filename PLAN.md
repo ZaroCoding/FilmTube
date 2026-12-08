@@ -360,6 +360,14 @@ awaiting approval) and replaces the text below where they differ.**
 
 ## Stage 7 — Critique loop (run 2-3 times)
 
+**Round 1 (2026-12-09):** every page checked at 390px and 1440px on a local copy
+with made-up member data. Fixed: sign-in page now says what FilmTube is; Home
+and New columns line up; ways out of empty screens; video buttons fit two rows
+on phones; links underlined; headings in order; less page jumping. Lighthouse
+(7 pages, phone and desktop): performance 91+, accessibility 100, best
+practices 96+. Left: the video page still shifts a little while loading.
+Account flows are not yet tested live.
+
 - Review as a senior product designer: screenshot every page on mobile and
   desktop, list the 15 biggest problems (hierarchy, spacing, typography,
   contrast, motion, empty states), ranked. Fix the top 10 and show

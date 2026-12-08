@@ -5,6 +5,7 @@ import { card, cap } from '../lib/card.js';
 const first = ALL.slice(0, 9).map(compact);
 ---
 <Base section="home">
+  <div class="feed">
   <h1 class="sr-only">FilmTube</h1>
   <div class="filters">
     <select class="field" id="track" aria-label="Topic">
@@ -24,8 +25,11 @@ const first = ALL.slice(0, 9).map(compact);
     </select>
   </div>
   <p class="meta" id="count" aria-live="polite" style="margin-bottom:12px">{ALL.length} videos</p>
+  <button type="button" class="btn" id="clear" hidden style="margin-bottom:12px">Show all videos</button>
+  <h2 class="sr-only">Videos</h2>
   <div class="grid-feed" id="grid" set:html={first.map((v) => card(v)).join('')} />
   <div id="more" style="height:40px"></div>
+  </div>
 
   <script>
     import { card } from '../lib/card.js';
@@ -51,6 +55,7 @@ const first = ALL.slice(0, 9).map(compact);
       if (sort === 'views') list.sort((a, b) => (b.views || 0) - (a.views || 0));
       if (reset) shown = 9;
       el('count').textContent = list.length ? `${list.length} videos` : 'No videos match. Try fewer words or another topic.';
+      el('clear').hidden = list.length > 0;
       el('grid').innerHTML = list.slice(0, shown).map((v) => card(v)).join('');
       paint(el('grid'));
       const query = new URLSearchParams(controls.map((n) => [n, el(n).value]).filter(([n, value]) => value && !(n === 'sort' && value === 'best')));
@@ -62,6 +67,10 @@ const first = ALL.slice(0, 9).map(compact);
     draw(false);
 
     controls.forEach((name) => el(name).addEventListener('input', () => draw(true)));
+    el('clear').addEventListener('click', () => {
+      ['q', 'track', 'level'].forEach((name) => { el(name).value = ''; });
+      draw(true);
+    });
     el('q').form.addEventListener('submit', (e) => e.preventDefault());
 
     new IntersectionObserver(([entry]) => {
