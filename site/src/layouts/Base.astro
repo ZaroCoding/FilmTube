@@ -5,6 +5,7 @@ const { title, section = '', open = false, description = 'Must-watch videos on f
 // Videos are for members only; pages marked `open` are for everyone.
 // Without the database settings nobody could sign in, so nothing is locked.
 const locked = !open && Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+// On phones the bottom bar shows the first four; the rest open from "More".
 const nav = [
   ['home', '/', 'Home'], ['new', '/new/', 'New'], ['lists', '/lists/', 'Lists'], ['vote', '/vote/', 'Vote'], ['leaderboard', '/leaderboard/', 'Leaderboard'],
   ['liked', '/liked/', 'Liked'], ['later', '/later/', 'Watch later'], ['history', '/history/', 'History'],
@@ -21,7 +22,7 @@ const nav = [
       if (!localStorage.getItem('filmtube-member') || !Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))) location.replace('/profile/');
     } catch { location.replace('/profile/'); }
   </script>}
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content={description} />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- test period: keep out of search engines; remove at launch -->
@@ -32,6 +33,7 @@ const nav = [
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="logo" href="/">Film<span>Tube</span></a>
     <form action="/" role="search">
@@ -39,11 +41,12 @@ const nav = [
     </form>
   </header>
   <div class="shell">
-    <nav class="side" aria-label="Main">
-      {nav.map(([key, href, label]) => <a href={href} aria-current={section === key ? 'page' : undefined}>{label}</a>)}
-      <button type="button" id="surprise">Surprise me</button>
+    <nav class="side" id="main-menu" aria-label="Main">
+      {nav.map(([key, href, label], i) => <a href={href} class={i > 3 ? 'extra' : undefined} aria-current={section === key ? 'page' : undefined}>{label}</a>)}
+      <button type="button" id="surprise" class="extra">Surprise me</button>
+      <button type="button" id="menu-more" class="more" aria-expanded="false" aria-controls="main-menu">More</button>
     </nav>
-    <main class="page"><slot /></main>
+    <main class="page" id="main" tabindex="-1"><slot /></main>
   </div>
   <script>
     import { paint, toggle } from '../lib/store.js';
@@ -61,6 +64,19 @@ const nav = [
     if (signedIn) document.querySelector('.side a[href="/profile/"]').textContent = 'Profile';
     // visitors only see the links that work for them
     if (!member) document.querySelectorAll<HTMLElement>('.top form, .side button, .side a:not([href="/about/"], [href="/profile/"])').forEach((e) => { e.hidden = true; });
+    // visitors only have two links: show them on the phone bar without "More"
+    if (!member) document.querySelectorAll('.side .extra').forEach((e) => e.classList.remove('extra'));
+
+    // phone menu: "More" opens the rest of the links above the bottom bar
+    const side = document.querySelector<HTMLElement>('.side');
+    const more = document.getElementById('menu-more');
+    const openMenu = (open: boolean) => { side.classList.toggle('open', open); more.setAttribute('aria-expanded', String(open)); };
+    more.addEventListener('click', () => {
+      openMenu(!side.classList.contains('open'));
+      if (side.classList.contains('open')) side.querySelector<HTMLElement>('.extra:not([hidden])')?.focus();
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && side.classList.contains('open')) { openMenu(false); more.focus(); } });
+    document.addEventListener('click', (e) => { if (!side.contains(e.target as Node)) openMenu(false); });
 
     paint();
     startSync();

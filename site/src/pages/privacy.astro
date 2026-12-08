@@ -11,12 +11,14 @@ import Base from '../layouts/Base.astro';
 
     <h2>If you sign in with Google</h2>
     <p>We receive your name, email address and profile picture from Google. We never see your password and cannot read your mail, files or contacts.</p>
-    <p>We also store what you give or do on FilmTube: full name, batch nickname, passing year, likes and dislikes, saved and watched videos, viewing history, watch time, lists, notes, comments, reports, suggestions and votes.</p>
+    <p>We also store what you give or do on FilmTube: full name, batch nickname, passing year, the date you joined, likes and dislikes, saved and watched videos, viewing history, how much of each video you played, lists, notes, comments, reports, suggestions, votes and requests to remove videos.</p>
 
     <h2>Who can see it</h2>
     <ul>
-      <li>Members can see your nickname, passing year, notes, comments, lists, suggestions, votes and leaderboard points.</li>
-      <li>Moderators can also see your full name, dislikes and reports.</li>
+      <li>Visitors who are not signed in see nothing about members.</li>
+      <li>Members can see your nickname, passing year and the date you joined; your notes and comments; your lists; your suggestions, which suggestions you voted for and which videos you asked to remove; and, once you have points, your leaderboard line (points, and how many videos you watched, wrote on and added).</li>
+      <li>Only you can see your likes and dislikes, watch later, watched marks, history and watch time; your reports are seen only by you and the moderators. Members see only how many likes a video has, never who liked it.</li>
+      <li>Moderators can also see your full name, notes and comments hidden after reports, every report and who made it, and how many dislikes each video has (not who disliked it).</li>
       <li>The people who run the site can see everything stored, including your email address.</li>
     </ul>
     <p>We do not sell your data, show adverts or use it for anything other than running FilmTube.</p>
@@ -25,6 +27,7 @@ import Base from '../layouts/Base.astro';
     <p>Supabase stores accounts and member data, Cloudflare serves the website, Google handles sign-in and provides the fonts, and videos play through YouTube. Each has its own privacy policy.</p>
 
     <h2>Deleting your data</h2>
+    <p>You can delete your own notes, comments, lists, likes, saved videos and history at any time, and take back a vote on a waiting suggestion. Reports and requests to remove a video cannot be taken back.</p>
     <p>To have your account and data deleted, write to the support email shown on the Google sign-in screen. You can clear what is stored in your browser from its settings at any time.</p>
   </div>
 </Base>

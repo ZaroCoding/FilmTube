@@ -29,7 +29,7 @@ const why = v.why_watch || v.note;
       {v.recommendations.map((r) => (
         <p class="meta" style="margin-top:8px">
           <b class="text-bright">{r.source}</b>: {r.evidence}
-          {r.links.slice(0, 3).map((url, i) => <> · <a class="link" href={url} target="_blank" rel="noopener">link {i + 1}</a></>)}
+          {r.links.slice(0, 3).map((url, i) => <> · <a class="link" href={url} target="_blank" rel="noopener" aria-label={`${r.source} link ${i + 1} (opens in a new tab)`}>link {i + 1}</a></>)}
         </p>
       ))}
       <div id="posts"></div>

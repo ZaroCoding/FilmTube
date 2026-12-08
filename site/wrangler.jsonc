@@ -1,11 +1,26 @@
-// How Cloudflare publishes the site: serve the built files, nothing else.
+// How Cloudflare publishes the site: serve the built files, plus one small scheduled job.
 // Without this file `wrangler deploy` guesses a setup and adds things we don't use.
 {
   "name": "filmtube",
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
+  // Pages are still served straight from the built files; the script below only runs
+  // for addresses that match no file (and then shows the same 404 page) and for the schedule.
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  // Keep the free Supabase project awake: a tiny database check at 01:17, 07:17, 13:17
+  // and 19:17 UTC every day (see worker/index.js). Supabase pauses a project after a quiet week.
+  "triggers": {
+    "crons": ["17 1,7,13,19 * * *"]
+  },
+  // Keep a record of each check (and any failure) in the Worker's Logs tab.
+  "observability": {
+    "enabled": true
+  },
+  // Never let a deploy wipe settings typed into the Cloudflare dashboard.
+  "keep_vars": true
 }

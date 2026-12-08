@@ -8,10 +8,11 @@ import Base from '../layouts/Base.astro';
     <button type="button" class="btn" id="rename">Rename</button>
     <button type="button" class="btn" id="delete">Delete list</button>
   </div>
+  <p id="lost" hidden><a class="link" href="/lists/">Back to Lists</a></p>
   <p id="empty" hidden>Nothing here yet. Open any video and use “Add to list”.</p>
   <div class="wall" id="wall"></div>
   <script>
-    import { card } from '../lib/card.js';
+    import { card, esc } from '../lib/card.js';
     import { db } from '../lib/supabase.js';
     import { allVideos } from '../lib/community.js';
     import { read, changeList, deleteList, paint } from '../lib/store.js';
@@ -25,9 +26,10 @@ import Base from '../layouts/Base.astro';
       const list = current();
       el('name').textContent = list ? list.name : 'That list was not found';
       el('tools').hidden = !list;
+      el('lost').hidden = Boolean(list);
       const videos = (list?.ids ?? []).map((id) => byId.get(id)).filter(Boolean);
       el('empty').hidden = !list || videos.length > 0;
-      el('wall').innerHTML = videos.map((v, i) => `<div>${card(v, { rank: i + 1, meta: false })}<button type="button" class="btn meta" data-remove="${v.id}" style="width:100%;margin-top:4px">Remove from list</button></div>`).join('');
+      el('wall').innerHTML = videos.map((v, i) => `<div>${card(v, { rank: i + 1, meta: false })}<button type="button" class="btn meta" data-remove="${v.id}" aria-label="Remove ${esc(v.title)} from list" style="width:100%;margin-top:4px">Remove from list</button></div>`).join('');
       paint(el('wall'));
     }
     draw();

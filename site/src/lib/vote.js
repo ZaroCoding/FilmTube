@@ -57,7 +57,7 @@ export async function mountVoting(db, form) {
       row.append(message);
       const who = s.profiles ? `${s.profiles.nickname} · ${s.profiles.passing_year}` : 'A member';
       return make('div', { className: 'suggestion' },
-        make('a', { className: 'thumb', href: youtube, target: '_blank', rel: 'noopener', title: 'Watch on YouTube' }, make('img', { src: thumb(s.video_id), alt: '', loading: 'lazy' })),
+        make('a', { className: 'thumb', href: youtube, target: '_blank', rel: 'noopener', title: 'Watch on YouTube', ariaLabel: `Watch ${s.title} on YouTube` }, make('img', { src: thumb(s.video_id), alt: '', loading: 'lazy' })),
         make('div', {},
           make('a', { href: youtube, target: '_blank', rel: 'noopener' }, make('h3', { textContent: s.title })),
           make('p', { className: 'meta', textContent: `${s.channel} · ${cap(s.topic)} · suggested by ${own ? 'you' : who}` }),

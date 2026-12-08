@@ -37,3 +37,6 @@ graphify-out/
 site/mockups/shots/
 pass.tmp
 database/seed.sql
+
+# Members' data backups (names, emails): only on this computer, never committed
+backups/

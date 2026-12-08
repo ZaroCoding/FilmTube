@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import VideoActions from '../components/VideoActions.astro';
 ---
 <Base title="Added by members" section="new">
-  <p id="status">Loading…</p>
+  <p id="status" role="status">Loading…</p>
+  <p id="lost" hidden><a class="link" href="/new/">See the videos members added</a></p>
   <article id="video" data-video="" hidden>
     <div class="player">
       <iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -26,7 +27,10 @@ import VideoActions from '../components/VideoActions.astro';
       const id = new URLSearchParams(location.search).get('v') ?? '';
       const found = db && /^[A-Za-z0-9_-]{11}$/.test(id)
         ? await db.from('videos').select('title,channel,topic,added_by').eq('id', id).maybeSingle() : null;
-      if (!found?.data) return void (el('status').textContent = 'That video was not found.');
+      if (!found?.data) {
+        el('lost').hidden = false;
+        return void (el('status').textContent = 'That video was not found.');
+      }
       const video = found.data;
       const [member, suggestion] = await Promise.all([
         video.added_by ? db.from('profiles').select('nickname,passing_year').eq('id', video.added_by).maybeSingle() : { data: null },
@@ -34,6 +38,7 @@ import VideoActions from '../components/VideoActions.astro';
       ]);
       document.title = `${video.title} · FilmTube`;
       el('video').dataset.video = id;
+      el('video').querySelector('iframe').title = video.title;
       el('video').querySelector('iframe').src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1`;
       el('video').querySelectorAll<HTMLElement>('[data-act]').forEach((b) => { b.dataset.id = id; });
       el('title').textContent = video.title;

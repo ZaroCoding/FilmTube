@@ -365,6 +365,20 @@ begin
   update videos set hidden = false where id = video;
 end $$;
 
+-- ---------------------------------------------------------------- keep awake
+-- A free project is paused after a quiet week; the site's Worker calls keep_awake()
+-- a few times a day (site/worker/index.js). It only notes the time of the check.
+create table keep_awake (
+  id boolean primary key default true check (id),
+  last_check timestamptz not null default now(),
+  checks bigint not null default 0
+);
+insert into keep_awake default values;
+
+create function keep_awake() returns timestamptz language sql security definer set search_path = public as $$
+  update keep_awake set last_check = now(), checks = checks + 1 where id returning last_check
+$$;
+
 -- ---------------------------------------------------------------- permissions
 -- Start from nothing, then grant exactly what members need.
 revoke all on all tables in schema public from anon, authenticated;
@@ -380,6 +394,8 @@ grant execute on function can_vote(), voting_status(), can_register(), is_member
   like_count(text), dislike_count(text), leaderboard(timestamptz), set_post_hidden(bigint, boolean),
   restore_video(text) to authenticated;
 grant execute on function suggest(uuid, text, text, text, text, text) to service_role;
+-- the only thing signed-out callers (the Worker's publishable key) may do
+grant execute on function keep_awake() to anon;
 
 grant select on settings, videos, posts, reports, lists, list_items, suggestions, suggestion_votes,
   removal_requests, reactions, saves, watches, blocked, moderators to authenticated;
@@ -442,3 +458,6 @@ create policy mod_read on moderators for select to authenticated using (is_moder
 
 revoke execute on function recommend(text, text, text), drop_suggestion(bigint) from public, anon, authenticated;
 grant execute on function recommend(text, text, text), drop_suggestion(bigint) to authenticated;
+
+-- the backup script (scripts/12_backup_members.py) reads with the secret key, which acts as service_role
+grant select on all tables in schema public to service_role;

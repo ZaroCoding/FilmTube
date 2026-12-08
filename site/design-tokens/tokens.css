@@ -4,6 +4,7 @@
   --color-panel: #1f252c;
   --color-raise: #2c3440;
   --color-line: #303840;
+  --color-edge: #5c6a78; /* outline of text boxes: 3:1 against the background */
   --color-text: #99aabb;
   --color-soft: #bbccdd;
   --color-bright: #ffffff;

@@ -8,10 +8,11 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
   <h1>Lists</h1>
   <h2>Your lists</h2>
   <form id="new-list" class="row" style="margin:0 0 16px">
-    <input class="field" name="name" required maxlength="60" placeholder="Name a new list, e.g. Watch before your first film" aria-label="New list name" style="flex:1;max-width:420px" />
+    <input class="field" name="name" required maxlength="60" placeholder="New list name, e.g. Before my first film" aria-label="New list name" style="flex:1;max-width:420px" />
     <button class="btn">Create list</button>
   </form>
   <p class="meta">Saved to your account, so they follow you to every device.</p>
+  <p id="none" hidden>No lists of your own yet. Name one above, then add videos from any video page.</p>
   <div class="lists" id="mine"></div>
   <h2>By topic</h2>
   <div class="lists">
@@ -32,6 +33,7 @@ const lists = TRACKS.map((track) => ({ track, videos: byTrack(track) })).sort((a
       mine.innerHTML = read().lists.map((l) => `<a href="/my-list/?id=${esc(l.key)}" data-progress="${esc(l.ids.join(' '))}">
         <div class="stack">${l.ids.slice(0, 3).map((id) => `<img src="${thumb(esc(id))}" alt="" loading="lazy">`).join('')}</div>
         <h3>${esc(l.name)}</h3><div class="meta">${l.ids.length} videos · <span data-count></span></div></a>`).join('');
+      document.getElementById('none').hidden = read().lists.length > 0;
       paint(mine);
     }
     draw();

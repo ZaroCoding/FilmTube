@@ -28,6 +28,7 @@ if (process.env.UPGRADE_FROM) {
   await db.exec(readFileSync(process.env.UPGRADE_FROM, 'utf8'));
   await db.exec(sql('./003_community_rules.sql'));
   await db.exec(sql('./004_suggestions.sql'));
+  await db.exec(sql('./005_keep_awake.sql'));
 } else {
   await db.exec(sql('./schema.sql'));
 }
@@ -48,10 +49,20 @@ const refused = async (name, run) => {
   } catch { passed++; }
 };
 
+// Supabase refuses an UPDATE or DELETE with no WHERE from the website, even inside our functions
+const careless = (await db.query(`select proname, prosrc from pg_proc where pronamespace = 'public'::regnamespace`)).rows
+  .filter((f) => f.prosrc.replace(/--.*$/gm, '').split(';').some((part) => {
+    const change = part.search(/(^|[^a-z_])(delete\s+from\s+\w+|update\s+\w+\s+set)\b/i);
+    return change >= 0 && !/\bwhere\b/i.test(part.slice(change));
+  })).map((f) => f.proname);
+const carelessNames = careless.join(', ');
+
 const agreed = (await db.query('select * from settings')).rows[0];
 const rules = [agreed.votes_to_add, agreed.votes_to_hide, agreed.reports_to_hide, agreed.vote_after_days, agreed.vote_after_watches, agreed.monthly_point_cap];
 // most checks are about other things, so voting is open at once until "earning the vote" below
 await db.exec('update settings set vote_after_days = 0, vote_after_watches = 0');
+
+ok(!carelessNames, `every change inside a function names its rows (${carelessNames})`);
 
 // ---------- people
 const names = ['asha', 'bo', 'chi', 'dev', 'eli', 'fay', 'gus', 'mod'];
@@ -293,6 +304,27 @@ try {
   failures.push(`004_suggestions.sql: ${error.message}`);
 }
 
+// ---------- keep awake (the exact call site/worker/index.js makes with the publishable key)
+const checksBefore = Number((await admin('select checks from keep_awake'))[0].checks);
+const awake = (await as(null, 'select keep_awake() at')).rows[0].at;
+const afterCheck = (await admin('select * from keep_awake'))[0];
+ok(awake && Number(afterCheck.checks) === checksBefore + 1, 'the keep-awake check works for signed-out callers and is counted');
+await refused('signed-out callers cannot read the keep-awake table', () => as(null, 'select * from keep_awake'));
+await refused('signed-out callers cannot change the keep-awake table', () => as(null, `update keep_awake set checks = 0`));
+await refused('members cannot change the keep-awake table', () => as(id.bo, `update keep_awake set last_check = now() - interval '1 year'`));
+await refused('signed-out callers still read no videos', () => as(null, 'select * from videos'));
+try {
+  await admin('select 1');
+  await db.exec(sql('./005_keep_awake.sql'));
+  await db.exec(sql('./005_keep_awake.sql'));
+  ok((await admin('select count(*)::int n from keep_awake'))[0].n === 1, '005 update can be run again and keeps one row');
+  ok((await as(null, 'select keep_awake() at')).rows[0].at, 'after 005: the keep-awake check still works');
+  await refused('after 005: signed-out callers still cannot read the table', () => as(null, 'select * from keep_awake'));
+  await refused('after 005: signed-out callers still cannot call member functions', () => as(null, 'select can_vote()'));
+} catch (error) {
+  failures.push(`005_keep_awake.sql: ${error.message}`);
+}
+
 // the one-off updates for the live project run cleanly on top of the full schema (and can be run twice)
 try {
   await admin('select 1');
@@ -315,6 +347,10 @@ try {
 } catch (error) {
   failures.push(`002_account_sync.sql: ${error.message}`);
 }
+
+// the backup can read every table; members' browsers gain nothing from that
+ok((await admin(`select bool_and(has_table_privilege('service_role', format('public.%I', tablename), 'select')) every from pg_tables where schemaname = 'public'`))[0].every, 'the backup role can read every table');
+ok((await admin(`select has_table_privilege('anon', 'public.profiles', 'select') p`))[0].p === false, 'signed-out visitors still cannot read profiles');
 
 // the real launch list loads cleanly
 try {

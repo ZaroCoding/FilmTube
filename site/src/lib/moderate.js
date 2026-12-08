@@ -70,7 +70,7 @@ export async function mountModeration(db, root) {
     const out = new Set(blocked.data.map((b) => b.user_id));
     fill('#members', members.data.map((m) => {
       const line = make('p', {}, make('span', { textContent: `${who(m)}${out.has(m.id) ? ' · blocked' : ''}` }));
-      const name = make('button', { type: 'button', className: 'textbtn', textContent: 'Full name' });
+      const name = make('button', { type: 'button', className: 'textbtn', textContent: 'Full name', ariaLabel: `Full name of ${who(m)}` });
       name.onclick = async () => {
         const { data } = await db.rpc('profile_with_name', { who: m.id });
         name.replaceWith(make('span', { className: 'textbtn', textContent: data?.[0]?.full_name ?? 'Not available' }));

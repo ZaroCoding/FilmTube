@@ -24,7 +24,7 @@ put online the same day, after the owner tested it. Saved videos sync to the acc
 `database/002_account_sync.sql` has been run on the live database.
 The two `PUBLIC_SUPABASE_*` values are Cloudflare build variables.
 
-## Community rules decided 2026-12-08 (watch counting, notes and comments live; suggesting and voting live; leaderboard and moderator page live)
+## Community rules decided 2026-12-08 (watch counting, notes and comments live; suggesting and voting live; leaderboard and moderator page live; house rules, phone fixes, keep-awake job and backup script published; Cloudflare secrets for the job still to be added)
 
 These replace anything below or in `database/schema.sql` that differs.
 
@@ -60,7 +60,7 @@ they do is saved and seen by others.
 ## The rules
 
 Confirmed by you (2026-12-07):
-- A suggested video is added when **5 members other than the suggester** vote yes.
+- A suggested video is added when **3 members other than the suggester** vote yes (changed 2026-12-08).
 - A video is **hidden when 5 members** ask to remove it. Moderators can restore it.
 - **Open sign-up** (owner, 2026-12-08, replaces invite only): anyone with the
   link signs in with any Google account and registers with name, nickname and
@@ -83,7 +83,7 @@ My choices for details we haven't discussed. Change any of them:
 | What you do | Points |
 |---|---|
 | Watch a video (at least 80% actually played) | 1 if under 20 minutes, 2 if 20-60, 3 if over an hour |
-| Your suggestion gets its 5 votes | 10 |
+| Your suggestion gets its 3 votes | 10 |
 | The same, in a thin topic (under 50 videos: producing, sound, lighting, post-production) | 20 |
 | Your video is later removed by vote | its points are taken back |
 | Comment or note on a video (30 characters or more) | 2, once per video |

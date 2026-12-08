@@ -3,6 +3,9 @@
 
 @layer base {
   [hidden] { display: none !important; }
+  /* keeps focused things and jump targets clear of the sticky top bar */
+  html { scroll-padding-top: 72px; scroll-padding-bottom: 16px; }
+  ::placeholder { color: var(--color-text); opacity: 1; }
   body { background: var(--color-bg); color: var(--color-text); font: 400 14px/1.5 var(--font-sans); }
   h1, h2, h3 { color: var(--color-bright); line-height: 1.25; }
   h1 { font-size: 24px; font-weight: 800; }
@@ -12,14 +15,18 @@
 }
 
 @layer components {
+  .skip { position: absolute; left: 8px; top: -60px; z-index: 20; padding: 8px 14px; border-radius: 4px; background: var(--color-green); color: #06210d; font-weight: 700; }
+  .skip:focus { top: 8px; }
+  main:focus { outline: none; }
   .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 10px 20px; background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
   .logo { font-size: 21px; font-weight: 800; color: var(--color-bright); letter-spacing: -.02em; }
   .logo span { color: var(--color-green); }
   .top form { flex: 1; max-width: 520px; margin: 0 auto; }
-  .field { background: var(--color-raise); border-radius: 4px; padding: 8px 12px; color: var(--color-bright); }
+  .field { background: var(--color-raise); border: 1px solid var(--color-edge); border-radius: 4px; padding: 8px 12px; color: var(--color-bright); }
   .top .field { width: 100%; border-radius: 30px; }
   .shell { display: grid; grid-template-columns: 150px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
-  .side { position: sticky; top: 58px; align-self: start; display: grid; gap: 2px; padding: 18px 10px; }
+  .side { position: sticky; top: 58px; align-self: start; display: grid; gap: 2px; padding: 18px 10px; max-height: calc(100vh - 58px); overflow-y: auto; }
+  .side .more { display: none; }
   .side a, .side button { padding: 9px 12px; border-radius: 6px; font-weight: 500; text-align: left; white-space: nowrap; }
   .side a:hover, .side button:hover { color: var(--color-bright); }
   .side a[aria-current] { background: var(--color-raise); color: var(--color-bright); }
@@ -36,7 +43,8 @@
   .time { position: absolute; right: 6px; bottom: 6px; z-index: 1; background: #000c; color: #fff; font-size: 11px; padding: 1px 5px; border-radius: 3px; }
   .acts { display: flex; gap: 4px; margin-top: 6px; }
   .acts button { padding: 3px 9px; font-size: 12px; border-radius: 4px; background: var(--color-panel); color: var(--color-soft); }
-  .card h3 { font-size: 14px; font-weight: 700; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card > a:not(.thumb) { display: block; padding: 4px 0; } /* a taller tap target for the title */
+  .card h3 { font-size: 14px; font-weight: 700; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .wall h3 { font-size: 13px; }
   .meta { font-size: 12px; }
   .rank { text-align: center; color: var(--color-bright); font-size: 13px; margin-top: 4px; }
@@ -48,7 +56,8 @@
   [data-act='dislike'][aria-pressed='true'] { background: var(--color-orange) !important; color: #241200 !important; }
 
   .watch { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
-  .player { aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+  /* never taller than the screen leaves room for, so the controls stay in view */
+  .player { aspect-ratio: 16 / 9; max-width: calc((100vh - 150px) * 16 / 9); margin: 0 auto; background: #000; border-radius: 6px; overflow: hidden; }
   .player iframe { width: 100%; height: 100%; border: 0; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
   .serif { font-family: var(--font-serif); font-size: 16px; color: var(--color-soft); }
@@ -64,6 +73,8 @@
   .bar { height: 5px; background: var(--color-raise); border-radius: 3px; max-width: 360px; margin: 10px 0 4px; }
   .bar i { display: block; height: 100%; width: 0; background: var(--color-green); border-radius: 3px; }
   .prose p { margin: 8px 0; max-width: 65ch; }
+  .prose a:not([class]) { color: var(--color-blue); } /* links in running text must not look like plain text */
+  .prose ul { margin: 8px 0; padding-left: 1.2em; list-style: disc; }
   .suggestion { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; margin-bottom: 20px; max-width: 760px; align-items: start; }
   .btn:disabled { opacity: .5; cursor: default; }
   .btn[data-period][aria-pressed='true'] { background: var(--color-green); color: #06210d; font-weight: 700; }
@@ -75,7 +86,7 @@
   .said { white-space: pre-wrap; overflow-wrap: anywhere; }
   .say { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; max-width: 65ch; margin-top: 8px; }
   .say textarea { width: 100%; resize: vertical; }
-  .textbtn { margin-left: 10px; font-size: 12px; color: var(--color-blue); }
+  .textbtn { margin-left: 6px; padding: 3px 4px; font-size: 12px; color: var(--color-blue); }
   span.textbtn { color: var(--color-text); }
   .meta.warn, span.textbtn.warn { color: var(--color-orange); }
   .prose .notice { font-size: 17px; font-weight: 700; color: var(--color-bright); }
@@ -89,12 +100,35 @@
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .watch { grid-template-columns: minmax(0, 1fr); }
 }
+/* Phones, and any screen too short for the side menu: menu becomes a bottom bar */
+@media (max-width: 700px), (max-height: 500px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 6; max-height: none; overflow: visible; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; padding: 6px 6px max(6px, env(safe-area-inset-bottom)); background: var(--color-panel); border-top: 1px solid var(--color-line); }
+  .side a, .side button { grid-column: span 2; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 6px; font-size: 12px; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+  .side .more { display: flex; }
+  .side:has(.extra[aria-current]) .more, .side .more[aria-expanded='true'] { background: var(--color-raise); color: var(--color-bright); }
+  /* the rest of the menu, two per row above the bar */
+  .side .extra { display: none; grid-column: span 5; order: -1; justify-content: flex-start; font-size: 14px; padding: 4px 14px; }
+  .side.open .extra { display: flex; }
+  .side a:first-child { grid-column: 1 / span 2; } /* the bar always starts its own row */
+  .side.open { box-shadow: 0 -12px 30px #000a; padding-top: 10px; }
+  .page { padding: 14px 14px 90px; }
+  html { scroll-padding-bottom: 72px; }
+}
+@media (max-height: 500px) {
+  .top { position: static; }
+  html { scroll-padding-top: 16px; }
+  .player { max-width: calc((100vh - 136px) * 16 / 9); }
+}
 @media (max-width: 700px) {
   .top { padding: 10px 14px; gap: 10px; }
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  .side { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 6; display: flex; overflow-x: auto; padding: 6px; background: var(--color-panel); }
-  .side a, .side button { font-size: 12px; padding: 8px 10px; }
-  .page { padding: 14px 14px 90px; }
   .grid-feed, .lists { grid-template-columns: minmax(0, 1fr); }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .suggestion { grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+}
+/* Touch screens: fingers need bigger targets than a mouse */
+@media (pointer: coarse) {
+  .acts button { min-height: 36px; min-width: 40px; font-size: 13px; }
+  .textbtn { padding: 8px 6px; }
+  .btn { min-height: 40px; }
 }
